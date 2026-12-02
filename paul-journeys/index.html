@@ -82,6 +82,7 @@ aside{background:var(--card);border:1px solid var(--line);border-radius:14px;dis
 aside .head{padding:16px 18px 10px;border-bottom:1px solid var(--line)}
 aside h2{margin:0;font-size:22px;line-height:1.2}
 aside .head p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.lv{display:flex;gap:6px;margin-top:12px}.lv button{flex:1;font:inherit;font-size:15px;min-height:44px;border-radius:10px;border:1px solid var(--jc);background:transparent;color:var(--jc);cursor:pointer}.lv button[aria-pressed=true]{background:var(--jc);color:light-dark(#fff,#0c151c);font-weight:600}
 ol{list-style:none;margin:0;padding:6px 8px 10px;overflow:auto}
 ol li button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:baseline;width:100%;padding:9px 10px;border-radius:9px;cursor:pointer;min-height:44px}
 ol li button:hover{background:light-dark(#f4f1ea,#1c2a34)}
@@ -140,7 +141,7 @@ ol li.cur .n,ol li.cur .r{color:inherit}
     <section class="card" id="card" aria-live="polite"></section>
   </main>
   <aside>
-    <div class="head"><h2 id="jt"></h2><p id="jd"></p></div>
+    <div class="head"><h2 id="jt"></h2><p id="jd"></p><div class="lv" id="lv" hidden role="group" aria-label="檢視方式"><button type="button" data-v="place" aria-pressed="true">從地點看著作</button><button type="button" data-v="book" aria-pressed="false">從著作看地點</button></div></div>
     <ol id="list"></ol>
     <div class="legend"><span><i></i>陸路</span><span><i class="d"></i>海路</span><span>點選任一站可直接跳到該處</span></div>
   </aside>
@@ -315,15 +316,22 @@ function drawJourney(){const j=J[jI];document.documentElement.style.setProperty(
   if(!seen.has(s.p)){seen.add(s.p);const q=P[s.p];pts.push(`<circle class="pt" id="pt-${s.p}" cx="${s.xy[0]}" cy="${s.xy[1]}"/>`);lb.push(label(s.xy,q[2],'',q[3]||'',s.p))}});
  $('pts').innerHTML=pts.join('');$('lbls').innerHTML=lb.join('');
  $('jt').textContent=`${j.n}　${j.ref}`;{const w=j.noRoute?[]:j.s.filter(x=>x.l).flatMap(x=>x.l);$('jd').textContent=(j.yr?j.yr+'。':'')+j.d+(w.length?`　本程著作：${w.join('、')}。`:'')}
- $('list').innerHTML=j.s.map((s,k)=>`<li id="li${k}"><button type="button" data-k="${k}"><span class="n">${k+1}</span><span>${esc(P[s.p][2])}${j.noRoute?`<br><small style="opacity:.85">${esc(s.l.join('、'))}</small>`:(s.l?`<br><small class="wr">✎ 寫${esc(s.l.join('、'))}</small>`:'')}</span><span class="r">${j.noRoute?`${esc((s.y||'').split('・')[0])}<br><small class="wr">${esc((s.y||'').split('・')[1]||'')}</small>`:esc(s.r)}</span></button></li>`).join('');
+ renderList();$('lv').hidden=!j.noRoute;
  [...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===jI));
  i=-1;narrated=false;markList();showIntro();camTo(fit(journeyPts(j),.08,300),1100)}
+let lview='place';
+const CANON=['羅馬書','哥林多前書','哥林多後書','加拉太書','以弗所書','腓立比書','歌羅西書','帖撒羅尼迦前書','帖撒羅尼迦後書','提摩太前書','提摩太後書','提多書','腓利門書','希伯來書'];
+function renderList(){const j=J[jI];
+ if(j.noRoute&&lview==='book'){const rows=[];j.s.forEach((s,k)=>s.l.forEach(b=>rows.push({b,k,s})));rows.sort((x,y)=>CANON.indexOf(x.b)-CANON.indexOf(y.b));
+  $('list').innerHTML=rows.map((r,n)=>`<li data-k="${r.k}"><button type="button" data-k="${r.k}"><span class="n">${n+1}</span><span>${esc(r.b)}<br><small style="opacity:.85">寫於${esc(P[r.s.p][2])}</small></span><span class="r">${esc((r.s.y||'').split('・')[0])}<br><small class="wr">${esc((r.s.y||'').split('・')[1]||'')}</small></span></button></li>`).join('')}
+ else $('list').innerHTML=j.s.map((s,k)=>`<li data-k="${k}"><button type="button" data-k="${k}"><span class="n">${k+1}</span><span>${esc(P[s.p][2])}${j.noRoute?`<br><small style="opacity:.85">${esc(s.l.join('、'))}</small>`:(s.l?`<br><small class="wr">✎ 寫${esc(s.l.join('、'))}</small>`:'')}</span><span class="r">${j.noRoute?`${esc((s.y||'').split('・')[0])}<br><small class="wr">${esc((s.y||'').split('・')[1]||'')}</small>`:esc(s.r)}</span></button></li>`).join('');
+ markList()}
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lview=b.dataset.v;[...$('lv').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()});
 function label(p,t,cls,a,id){const u='calc(9px*var(--u,1))';let x=p[0],y=p[1],anc='start',dx=u,dy='.35em';
  if(a.includes('l')){anc='end';dx=`calc(-9px*var(--u,1))`}if(a.includes('b')){dy='1.35em';dx='0';anc=a.includes('l')?'end':'middle'}if(a==='t'){dy='-.8em';dx='0';anc='middle'}
  return `<text class="lbl ${cls}" ${id?`id="lb-${id}"`:''} x="${x}" y="${y}" text-anchor="${anc}" style="transform:translate(${dx},0)" dy="${dy}">${esc(t)}</text>`}
 function showIntro(){const j=J[jI];$('card').innerHTML=`<div class="meta"><span class="ref">${esc(j.ref)}</span>${j.yr?`<span>${esc(j.yr)}</span>`:''}<span>共 ${j.s.length} ${j.noRoute?'處':'站'}</span></div><h2>${esc(j.n)}</h2><p>${esc(j.d)}</p>${j.bg?`<p class="bg"><b>時代背景</b>　${esc(j.bg)}</p>`:''}${j.co?`<p class="bg"><b>同行夥伴</b>　${esc(j.co)}</p>`:''}<p style="color:var(--mute);font-size:15px">按「播放」開始，路線會一站一站畫出並朗讀旁白；也可以在右側清單點選任一站。</p>`;$('prog').style.width='0'}
-function markList(){J[jI].s.forEach((s,k)=>{const li=$('li'+k);if(li)li.className=k<i?'done':k===i?'cur':''});
- const cur=$('li'+i);if(cur){const ol=$('list'),t=cur.offsetTop-ol.offsetTop-ol.clientHeight/2+cur.clientHeight/2;ol.scrollTo({top:t,behavior:'smooth'})}
+function markList(){let cur=null;document.querySelectorAll('#list li[data-k]').forEach(li=>{const k=+li.dataset.k;li.className=k<i?'done':k===i?'cur':'';if(k===i&&!cur)cur=li});if(cur){const ol=$('list'),t=cur.offsetTop-ol.offsetTop-ol.clientHeight/2+cur.clientHeight/2;ol.scrollTo({top:t,behavior:'smooth'})}
  document.querySelectorAll('#pts .pt').forEach(c=>c.classList.remove('on'));J[jI].s.slice(0,i+1).forEach(s=>$('pt-'+s.p)?.classList.add('on'));
  document.querySelectorAll('#lbls .cur').forEach(c=>c.classList.remove('cur'));if(i>=0)$('lb-'+J[jI].s[i].p)?.classList.add('cur')}
 function showCard(){const j=J[jI],s=j.s[i];
@@ -378,7 +386,7 @@ function setPlaying(p){playing=p;$('play').textContent=p?'❚❚ 暫停':'▶ �
 $('tabs').innerHTML=J.map((j,k)=>`<button type="button" data-j="${k}" style="--jc:var(${j.c})">${j.n}</button>`).join('')+`<button type="button" data-j="all" style="--jc:var(--ink)">四程總覽</button>`;
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setPlaying(false);
  if(b.dataset.j==='all'){overview();return}jI=+b.dataset.j;drawJourney()});
-function overview(){document.documentElement.style.setProperty('--jc','var(--ink)');[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.j==='all'));
+function overview(){$('lv').hidden=true;document.documentElement.style.setProperty('--jc','var(--ink)');[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.j==='all'));
  $('ghost').innerHTML=$('done').innerHTML=$('pts').innerHTML=$('lbls').innerHTML='';$('paul').style.display='none';i=-1;
  $('all').innerHTML=J.filter(j=>!j.noRoute).map(j=>j.s.slice(1).map(s=>`<path d="${s.d}" style="stroke:var(${j.c})"${s.m==='sea'?' stroke-dasharray="10 6"':''}/>`).join('')).join('');
  const big=['ant','jer','eph','cor','phi','ath','rom','tro','mal','cae','the'];
