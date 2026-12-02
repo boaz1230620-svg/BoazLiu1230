@@ -85,7 +85,9 @@ ol li button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:
 ol li button:hover{background:light-dark(#f4f1ea,#1c2a34)}
 ol li button:focus-visible{outline:3px solid var(--jc)}
 ol .n{font-size:13px;color:var(--mute);text-align:right}
-ol .r{font-size:13px;color:var(--mute);white-space:nowrap}
+ol .r{font-size:13px;color:var(--mute);white-space:nowrap;text-align:right}
+ol small.wr{color:var(--jc);font-weight:600}
+ol li.cur small.wr{color:inherit}
 ol li.done .n{color:var(--jc)}
 ol li.cur button{background:var(--jc);color:light-dark(#fff,#0c151c)}
 ol li.cur .n,ol li.cur .r{color:inherit}
@@ -241,15 +243,15 @@ const J=[
 {n:'書信寫作地',short:'書信',ref:'羅馬書–希伯來書',yr:'約主後54–67年（依恢復本書介）',c:'--c5',noRoute:1,
  d:'保羅的書信大多在盡職旅程途中或被囚時寫成。寫作時間和地點依照恢復本各卷書介。',
  s:[
- {p:'cor',y:'約主後54年・第二次盡職旅程',r:'徒18:1, 5；帖前3:6',l:['帖撒羅尼迦前書','帖撒羅尼迦後書','加拉太書'],t:'保羅第二次出外盡職，經過加拉太，來到哥林多，在那裡住了一年零六個月。西拉和提摩太從馬其頓下來，提摩太帶回帖撒羅尼迦人信心和愛心的好消息，保羅就寫了帖撒羅尼迦前書，接著又寫了後書。加拉太書也是這段時間在哥林多寫的。'},
- {p:'eph',y:'約主後59年・第三次盡職旅程',r:'林前16:8；徒20:31',l:['哥林多前書'],t:'保羅在以弗所住了三年，將近結束的時候，聽說哥林多召會中有分爭和種種難處，就寫了哥林多前書。信中說，他要在以弗所住到五旬節。'},
- {p:'mac',y:'約主後60年・羅馬書之前',r:'林後2:13；7:5-6；9:2',l:['哥林多後書'],t:'保羅離開以弗所往馬其頓去，在那裡遇見提多，得知哥林多人憂傷痛悔，大得安慰，就在馬其頓寫了哥林多後書。'},
- {p:'cor',y:'約主後60年・第三次盡職旅程',r:'羅15:25-32；徒19:21；20:1-3',l:['羅馬書'],t:'保羅來到希臘，在哥林多住了三個月，預備把馬其頓和亞該亞聖徒的捐項送到耶路撒冷，再往羅馬去。他在這時寫了羅馬書。'},
- {p:'rom',y:'約主後64年・第一次被囚',r:'弗3:1；腓1:13；西4:18；門9, 22；徒28:30',l:['以弗所書','腓立比書','歌羅西書','腓利門書'],t:'保羅在羅馬被囚期間，寫了以弗所書，之後寫了腓立比書。歌羅西書和腓利門書是同時寫的，由推基古和阿尼西謀帶去。寫腓利門書時，保羅快要獲釋了。'},
- {p:'mac',y:'約主後65年・第一次被囚獲釋後',r:'提前1:3',l:['提摩太前書'],t:'保羅第一次在羅馬被囚，獲釋之後，往馬其頓去，請提摩太留在以弗所。恢復本書介說，提摩太前書可能是在馬其頓寫的。'},
- {p:'nic',y:'約主後65年・第一次被囚獲釋後',r:'多1:5；3:12',l:['提多書'],t:'保羅經過革哩底，把提多留在那裡，要他在各城設立長老；然後保羅來到尼哥波立，定意在那裡過冬，並在那裡寫了提多書。'},
- {p:'mil',y:'或許約主後67年・獲釋之後',r:'來13:23-24；提後4:20',l:['希伯來書'],t:'恢復本書介認為，希伯來書的作者顯然是使徒保羅。這卷書或許是在他獲釋之後，在米利都寫的。信末說從義大利來的人問你們安，表明不是在羅馬寫的。'},
- {p:'rom',y:'約主後67年・第二次被囚',r:'提後1:16-17；4:6',l:['提摩太後書'],t:'保羅第二次被囚，在羅馬的監牢中寫了提摩太後書，這時已接近他殉道的時候。他自知已被澆奠，離世的時候到了。'}
+ {p:'cor',y:'約主後54年・第二次行程',r:'徒18:1, 5；帖前3:6',l:['帖撒羅尼迦前書','帖撒羅尼迦後書','加拉太書'],t:'保羅第二次出外盡職，經過加拉太，來到哥林多，在那裡住了一年零六個月。西拉和提摩太從馬其頓下來，提摩太帶回帖撒羅尼迦人信心和愛心的好消息，保羅就寫了帖撒羅尼迦前書，接著又寫了後書。加拉太書也是這段時間在哥林多寫的。'},
+ {p:'eph',y:'約主後59年・第三次行程',r:'林前16:8；徒20:31',l:['哥林多前書'],t:'保羅在以弗所住了三年，將近結束的時候，聽說哥林多召會中有分爭和種種難處，就寫了哥林多前書。信中說，他要在以弗所住到五旬節。'},
+ {p:'mac',y:'約主後60年・第三次行程',r:'林後2:13；7:5-6；9:2',l:['哥林多後書'],t:'保羅離開以弗所往馬其頓去，在那裡遇見提多，得知哥林多人憂傷痛悔，大得安慰，就在馬其頓寫了哥林多後書。'},
+ {p:'cor',y:'約主後60年・第三次行程',r:'羅15:25-32；徒19:21；20:1-3',l:['羅馬書'],t:'保羅來到希臘，在哥林多住了三個月，預備把馬其頓和亞該亞聖徒的捐項送到耶路撒冷，再往羅馬去。他在這時寫了羅馬書。'},
+ {p:'rom',y:'約主後64年・第四次行程・在羅馬被囚',r:'弗3:1；腓1:13；西4:18；門9, 22；徒28:30',l:['以弗所書','腓立比書','歌羅西書','腓利門書'],t:'保羅在羅馬被囚期間，寫了以弗所書，之後寫了腓立比書。歌羅西書和腓利門書是同時寫的，由推基古和阿尼西謀帶去。寫腓利門書時，保羅快要獲釋了。'},
+ {p:'mac',y:'約主後65年・獲釋之後・羅馬第一次被囚獲釋後',r:'提前1:3',l:['提摩太前書'],t:'保羅第一次在羅馬被囚，獲釋之後，往馬其頓去，請提摩太留在以弗所。恢復本書介說，提摩太前書可能是在馬其頓寫的。'},
+ {p:'nic',y:'約主後65年・獲釋之後・羅馬第一次被囚獲釋後',r:'多1:5；3:12',l:['提多書'],t:'保羅經過革哩底，把提多留在那裡，要他在各城設立長老；然後保羅來到尼哥波立，定意在那裡過冬，並在那裡寫了提多書。'},
+ {p:'mil',y:'或許約主後67年・獲釋之後・羅馬第一次被囚獲釋後',r:'來13:23-24；提後4:20',l:['希伯來書'],t:'恢復本書介認為，希伯來書的作者顯然是使徒保羅。這卷書或許是在他獲釋之後，在米利都寫的。信末說從義大利來的人問你們安，表明不是在羅馬寫的。'},
+ {p:'rom',y:'約主後67年・第二次被囚・在羅馬',r:'提後1:16-17；4:6',l:['提摩太後書'],t:'保羅第二次被囚，在羅馬的監牢中寫了提摩太後書，這時已接近他殉道的時候。他自知已被澆奠，離世的時候到了。'}
  ]}
 ];
 const REG=[['馬其頓',22.6,41.45],['亞該亞',21.9,37.55],['亞西亞',28.9,38.75],['加拉太',33.4,39.7],['基利家',34.6,37.25],['敘利亞',37.0,35.2],['居比路',33.3,35.0],['革哩底',24.7,35.35],['義大利',15.4,41.2],['西西里',14.1,37.55],['猶太',35.2,31.35],['大海（地中海）',19.6,33.8,1],['愛琴海',25.2,38.9,1]];
@@ -294,8 +296,8 @@ function drawJourney(){const j=J[jI];document.documentElement.style.setProperty(
  j.s.forEach(s=>{(s.via||[]).forEach(w=>{if(typeof w[2]==='string'&&!seen.has(w[2])){seen.add(w[2]);const p=xy(w);pts.push(`<circle class="mini" cx="${p[0]}" cy="${p[1]}"/>`);lb.push(label(p,w[2],'mini',''))}});
   if(!seen.has(s.p)){seen.add(s.p);const q=P[s.p];pts.push(`<circle class="pt" id="pt-${s.p}" cx="${s.xy[0]}" cy="${s.xy[1]}"/>`);lb.push(label(s.xy,q[2],'',q[3]||'',s.p))}});
  $('pts').innerHTML=pts.join('');$('lbls').innerHTML=lb.join('');
- $('jt').textContent=`${j.n}　${j.ref}`;$('jd').textContent=(j.yr?j.yr+'。':'')+j.d;
- $('list').innerHTML=j.s.map((s,k)=>`<li id="li${k}"><button type="button" data-k="${k}"><span class="n">${k+1}</span><span>${esc(P[s.p][2])}${j.noRoute?`<br><small style="opacity:.8">${esc(s.l.join('、'))}</small>`:''}</span><span class="r">${esc(j.noRoute?(s.y||'').split('・')[0]:s.r)}</span></button></li>`).join('');
+ $('jt').textContent=`${j.n}　${j.ref}`;{const w=j.noRoute?[]:j.s.filter(x=>x.l).flatMap(x=>x.l);$('jd').textContent=(j.yr?j.yr+'。':'')+j.d+(w.length?`　本程著作：${w.join('、')}。`:'')}
+ $('list').innerHTML=j.s.map((s,k)=>`<li id="li${k}"><button type="button" data-k="${k}"><span class="n">${k+1}</span><span>${esc(P[s.p][2])}${j.noRoute?`<br><small style="opacity:.85">${esc(s.l.join('、'))}</small>`:(s.l?`<br><small class="wr">✎ 寫${esc(s.l.join('、'))}</small>`:'')}</span><span class="r">${j.noRoute?`${esc((s.y||'').split('・')[0])}<br><small class="wr">${esc((s.y||'').split('・')[1]||'')}</small>`:esc(s.r)}</span></button></li>`).join('');
  [...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===jI));
  i=-1;narrated=false;markList();showIntro();camTo(fit(journeyPts(j),.08,300),1100)}
 function label(p,t,cls,a,id){const u='calc(9px*var(--u,1))';let x=p[0],y=p[1],anc='start',dx=u,dy='.35em';
