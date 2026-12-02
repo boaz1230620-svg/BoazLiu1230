@@ -73,6 +73,8 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--jc,#2a6f97);ou
 .card p{margin:10px 0 0;max-width:70ch;font-size:17px}
 blockquote{margin:14px 0 0;padding:12px 16px;border-radius:10px;background:light-dark(#f4f1ea,#0f1a21);font-family:"Noto Serif TC",serif;font-size:17px;max-width:72ch}
 blockquote cite{display:block;font-style:normal;font-family:"Noto Sans TC",sans-serif;font-size:13px;color:var(--mute);margin-top:6px}
+.ev{margin-top:6px;font-weight:600;color:var(--jc);font-size:17px}
+.bg{background:light-dark(#f4f1ea,#0f1a21);border-radius:10px;padding:10px 14px;font-size:16px!important}
 .books{font-family:"Noto Serif TC",serif;font-size:clamp(20px,2.4vw,26px);color:var(--jc);font-weight:600;margin-top:6px;line-height:1.3}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tags span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--jc);color:var(--jc)}
@@ -230,11 +232,11 @@ const J=[
  s:[
  {p:'cae',r:'徒23:23–26:32',t:'保羅在該撒利亞被拘禁兩年，先後在腓力斯、非斯都和亞基帕王面前申訴，並上告於該撒，於是被交給百夫長猶流，押往羅馬。'},
  {p:'sid',m:'sea',r:'徒27:3',t:'第二天到了西頓，猶流寬待保羅，准他往朋友那裡受照應。'},
- {p:'myr',m:'sea',via:[[35.25,34.6],[34.85,35.95],[32.8,35.78],[31.0,36.15]],r:'徒27:4-6',t:'因為風不順，就貼著居比路的背風處航行，渡過基利家、旁非利亞的海，到了呂家的每拉。百夫長在那裡找到一隻往義大利去的亞歷山大船。'},
+ {p:'myr',m:'sea',via:[[35.25,34.6],[34.85,35.95],[32.8,35.78],[31.0,36.15]],r:'徒27:4-6',t:'因為風不順，就貼著居比路的背風處航行，渡過基利家、旁非利亞的海，到了呂家的每拉。百夫長在那裡找到一隻往義大利去的亞力山大船。'},
  {p:'cni',m:'sea',r:'徒27:7',t:'一連多日船行得慢，好不容易才到了革尼土對面。'},
  {p:'fai',m:'sea',via:v('slm',[25.6,34.95]),r:'徒27:7-12',t:'因風攔阻，就貼著革哩底背風處，從撒摩尼對面航行，來到佳澳。保羅勸眾人不要開船，百夫長卻信從了掌船的和船主。'},
  {p:'mal',m:'sea',via:v('cla',[21.5,35.2],[17.5,35.6]),r:'徒27:13–28:10',t:'一場名叫友拉革羅的狂風撲下，多日不見日頭星辰，眾人得救的指望都絕了。主的使者站在保羅旁邊，告訴他神已將同船的人都賜給他。船擱淺破裂，二百七十六人全都上岸得救。在米利大，毒蛇咬住保羅的手，他卻毫無損傷，又醫好了島長部百流的父親。'},
- {p:'syr',m:'sea',r:'徒28:11-12',t:'過了三個月，坐上一隻在島上過冬的亞歷山大船，到了敘拉古，住了三天。'},
+ {p:'syr',m:'sea',r:'徒28:11-12',t:'過了三個月，坐上一隻在島上過冬的亞力山大船，到了敘拉古，住了三天。'},
  {p:'rhe',m:'sea',r:'徒28:13',t:'從那裡繞行來到利基翁。'},
  {p:'put',m:'sea',r:'徒28:13-14',t:'第二天起了南風，第三天就到了部丟利，在那裡遇見弟兄們，被請去同住了七天。'},
  {p:'thr',via:v('for'),r:'徒28:15',t:'羅馬的弟兄們聽見消息，出來到亞比烏市和三館迎接。保羅看見他們，就感謝神，壯起膽來。'},
@@ -254,6 +256,22 @@ const J=[
  {p:'rom',y:'約主後67年・第二次被囚・在羅馬',r:'提後1:16-17；4:6',l:['提摩太後書'],t:'保羅第二次被囚，在羅馬的監牢中寫了提摩太後書，這時已接近他殉道的時候。他自知已被澆奠，離世的時候到了。'}
  ]}
 ];
+const BG=[
+'當時是羅馬皇帝革老丟在位。安提阿是敘利亞省的首府，門徒在這裡首先被稱為基督徒（徒11:26）。居比路由羅馬方伯士求保羅治理。這次行程之後，耶路撒冷召會為外邦信徒是否要受割禮開會商議（徒15）。',
+'革老丟仍在位，他曾命令猶太人離開羅馬，亞居拉和百基拉因此來到哥林多（徒18:2）。亞該亞的方伯迦流不受理猶太人對保羅的控告，福音因此能在希臘繼續傳揚。',
+'革老丟死後，尼祿登基為羅馬皇帝。以弗所是亞西亞省的大城，以拜女神的大廟聞名，銀匠因生意受損而引起騷動。保羅也在各地為耶路撒冷貧窮的聖徒收集捐項（羅15:25-26）。',
+'猶太巡撫腓力斯、非斯都相繼在任，亞基帕王也聽了保羅的申訴（徒24–26）。保羅是羅馬公民，上告於該撒，當時的該撒是尼祿。開船時禁食的節期已經過了（徒27:9），地中海已進入危險的冬季航期。'];
+const CO=[
+'巴拿巴；約翰馬可作幫手，到別加離開回耶路撒冷（徒13:5, 13）。',
+'西拉（徒15:40）；提摩太在路司得加入（16:1-3）；路加從特羅亞起同行，經文改稱「我們」（16:10）；亞居拉、百基拉在哥林多同住同工，並同往以弗所（18:2, 18）。',
+'提摩太、以拉都（徒19:22）；該猶、亞里達古（19:29）；提多（林後7:6）。回程同往亞西亞的有所巴特、亞里達古、西公都、該猶、提摩太、推基古、特羅非摩（徒20:4）；路加從腓立比再度同行（20:5-6）。',
+'路加（經文仍稱「我們」）；帖撒羅尼迦的馬其頓人亞里達古（徒27:2）；由百夫長猶流押解。'];
+const EX=[
+[[,'聖靈差遣巴拿巴和掃羅'],,[,'在猶太人的各會堂傳講神的話'],[,'以呂馬被擊瞎，方伯信主；掃羅又名保羅'],[,'約翰馬可離開他們'],[,'轉向外邦人，主的話傳遍那地'],['住了多日（徒14:3）','行神蹟奇事，後遭逼迫'],[,'醫好生來瘸腿的；保羅被石頭打'],[,'使好些人作門徒'],[,'堅固門徒，在各召會選立長老'],,,['住了不少日子（徒14:28）','述說神為外邦人開了信心的門']],
+[[,'保羅與巴拿巴分開，揀選西拉同行'],[,'堅固眾召會'],,[,'提摩太加入同行'],[,'聖靈禁止在亞西亞講道'],[,'耶穌的靈不許往庇推尼去'],[,'馬其頓的異象；路加加入同行'],,,['住了幾天，後來多日（徒16:12, 18）','呂底亞全家受浸；監牢地震，禁卒全家信主'],['三個安息日（徒17:2）','許多人信主；耶孫的家被擾亂'],[,'庇哩亞人天天考查聖經'],[,'在亞略巴古講論創造萬有的神'],['一年零六個月（徒18:11）','主在異象中說不要怕；迦流不受理控告'],[,'因許過願剪了頭髮'],['不多日（徒18:20-21）','應許神若許必再回來'],,[,'上耶路撒冷問召會安'],],
+[['住了些日子（徒18:23）'],[,'挨次堅固眾門徒'],['三年（徒19:10；20:31）','主的話大大擴長；焚燒邪術的書；銀匠騷動'],[,'主開了門，卻因不見提多而心裡不安'],[,'遇見提多，大得安慰'],['三個月（徒20:3）','猶太人設計要害他'],[,'過了除酵節開船'],['七天（徒20:6）','猶推古從樓上掉下，又活過來'],[,'保羅步行到亞朔'],[,'囑咐以弗所的長老'],,['七天（徒21:4）','門徒勸他不要上耶路撒冷'],['一天（徒21:7）'],['多日（徒21:10）','亞迦布預言保羅要被捆綁'],[,'在聖殿被捉拿']],
+[['被拘禁兩年（徒24:27）','在腓力斯、非斯都和亞基帕王面前申訴'],[,'百夫長猶流寬待保羅'],[,'換上亞力山大的船'],,['好些日子（徒27:9）','保羅勸眾人不要開船'],['三個月（徒28:11）','遇友拉革羅狂風，船破，全船的人得救；毒蛇不能害他'],['三天（徒28:12）'],['一天（徒28:13）'],['七天（徒28:14）','與弟兄們相聚'],[,'羅馬的弟兄們出來迎接'],['足足兩年（徒28:30）','放膽宣揚神的國；寫監獄書信']]];
+EX.forEach((a,k)=>{J[k].bg=BG[k];J[k].co=CO[k];a.forEach((e,i)=>{if(e&&J[k].s[i]){if(e[0])J[k].s[i].st=e[0];if(e[1])J[k].s[i].ev=e[1]}})});
 const REG=[['馬其頓',22.6,41.45],['亞該亞',21.9,37.55],['亞西亞',28.9,38.75],['加拉太',33.4,39.7],['基利家',34.6,37.25],['敘利亞',37.0,35.2],['居比路',33.3,35.0],['革哩底',24.7,35.35],['義大利',15.4,41.2],['西西里',14.1,37.55],['猶太',35.2,31.35],['大海（地中海）',19.6,33.8,1],['愛琴海',25.2,38.9,1]];
 
 const $=id=>document.getElementById(id), svg=$('map'), NS='http://www.w3.org/2000/svg';
@@ -303,13 +321,13 @@ function drawJourney(){const j=J[jI];document.documentElement.style.setProperty(
 function label(p,t,cls,a,id){const u='calc(9px*var(--u,1))';let x=p[0],y=p[1],anc='start',dx=u,dy='.35em';
  if(a.includes('l')){anc='end';dx=`calc(-9px*var(--u,1))`}if(a.includes('b')){dy='1.35em';dx='0';anc=a.includes('l')?'end':'middle'}if(a==='t'){dy='-.8em';dx='0';anc='middle'}
  return `<text class="lbl ${cls}" ${id?`id="lb-${id}"`:''} x="${x}" y="${y}" text-anchor="${anc}" style="transform:translate(${dx},0)" dy="${dy}">${esc(t)}</text>`}
-function showIntro(){const j=J[jI];$('card').innerHTML=`<div class="meta"><span class="ref">${esc(j.ref)}</span>${j.yr?`<span>${esc(j.yr)}</span>`:''}<span>共 ${j.s.length} ${j.noRoute?'處':'站'}</span></div><h2>${esc(j.n)}</h2><p>${esc(j.d)}</p><p style="color:var(--mute);font-size:15px">按「播放」開始，路線會一站一站畫出並朗讀旁白；也可以在右側清單點選任一站。</p>`;$('prog').style.width='0'}
+function showIntro(){const j=J[jI];$('card').innerHTML=`<div class="meta"><span class="ref">${esc(j.ref)}</span>${j.yr?`<span>${esc(j.yr)}</span>`:''}<span>共 ${j.s.length} ${j.noRoute?'處':'站'}</span></div><h2>${esc(j.n)}</h2><p>${esc(j.d)}</p>${j.bg?`<p class="bg"><b>時代背景</b>　${esc(j.bg)}</p>`:''}${j.co?`<p class="bg"><b>同行夥伴</b>　${esc(j.co)}</p>`:''}<p style="color:var(--mute);font-size:15px">按「播放」開始，路線會一站一站畫出並朗讀旁白；也可以在右側清單點選任一站。</p>`;$('prog').style.width='0'}
 function markList(){J[jI].s.forEach((s,k)=>{const li=$('li'+k);if(li)li.className=k<i?'done':k===i?'cur':''});
  const cur=$('li'+i);if(cur){const ol=$('list'),t=cur.offsetTop-ol.offsetTop-ol.clientHeight/2+cur.clientHeight/2;ol.scrollTo({top:t,behavior:'smooth'})}
  document.querySelectorAll('#pts .pt').forEach(c=>c.classList.remove('on'));J[jI].s.slice(0,i+1).forEach(s=>$('pt-'+s.p)?.classList.add('on'));
  document.querySelectorAll('#lbls .cur').forEach(c=>c.classList.remove('cur'));if(i>=0)$('lb-'+J[jI].s[i].p)?.classList.add('cur')}
 function showCard(){const j=J[jI],s=j.s[i];
- $('card').innerHTML=`<div class="meta"><span>${j.noRoute?`書信寫作地・第 ${i+1} / ${j.s.length} 處`:`${esc(j.short)}行程・第 ${i+1} / ${j.s.length} 站`}</span><span class="ref">${esc(s.r)}</span>${s.y?`<span>${esc(s.y)}</span>`:''}${s.m==='sea'?'<span>海路抵達</span>':''}</div><h2>${esc(P[s.p][2])}</h2>${j.noRoute?`<div class="books">${s.l.map(esc).join('・')}</div>`:''}<p>${esc(s.t)}</p>`+
+ $('card').innerHTML=`<div class="meta"><span>${j.noRoute?`書信寫作地・第 ${i+1} / ${j.s.length} 處`:`${esc(j.short)}行程・第 ${i+1} / ${j.s.length} 站`}</span><span class="ref">${esc(s.r)}</span>${s.y?`<span>${esc(s.y)}</span>`:''}${s.m==='sea'?'<span>海路抵達</span>':''}${s.st?`<span>停留：${esc(s.st)}</span>`:''}</div><h2>${esc(P[s.p][2])}</h2>${s.ev?`<div class="ev">${esc(s.ev)}</div>`:''}${j.noRoute?`<div class="books">${s.l.map(esc).join('・')}</div>`:''}<p>${esc(s.t)}</p>`+
  (s.q?`<blockquote>${esc(s.q.t)}<cite>${esc(s.q.r)}（恢復本）</cite></blockquote>`:'')+(s.l&&!j.noRoute?`<div class="tags">${s.l.map(x=>`<span>約此時寫${esc(x)}</span>`).join('')}</div>`:'');
  $('prog').style.width=((i+1)/j.s.length*100)+'%'}
 function addDone(s){if(!s.d)return;const p=document.createElementNS(NS,'path');p.setAttribute('d',s.d);p.setAttribute('class','seg'+(s.m==='sea'?' sea':''));$('done').appendChild(p)}
@@ -333,7 +351,7 @@ function arrive(jump){const j=J[jI],s=j.s[i];placePaul(s.xy);markList();showCard
  if(i===j.s.length-1)setTimeout(()=>camTo(fit(journeyPts(j),.08,300),1400),400);
  if(playing)narrate()}
 function narrate(){const j=J[jI],s=j.s[i],tk=token;narrated=true;
- let txt=`${i===0?j.n+'。':''}${P[s.p][2]}。${j.noRoute?'在這裡寫了'+s.l.join('、')+'。':''}${s.t}`;if(s.l&&!j.noRoute)txt+=`保羅約在這段時間寫了${s.l.join('、')}。`;if(s.q)txt+=`${spokenRef(s.q.r)}：${s.q.t}`;
+ let txt=`${i===0?j.n+'。':''}${P[s.p][2]}。${i===0&&j.bg?'時代背景：'+j.bg+'同行夥伴：'+j.co:''}${j.noRoute?'在這裡寫了'+s.l.join('、')+'。':''}${s.st?'停留'+s.st.replace(/（.*?）/,'')+'。':''}${s.t}`;if(s.l&&!j.noRoute)txt+=`保羅約在這段時間寫了${s.l.join('、')}。`;if(s.q)txt+=`${spokenRef(s.q.r)}：${s.q.t}`;
  const done=()=>{if(tk!==token||!playing)return;timer=setTimeout(()=>{if(tk!==token)return;advance()},600/speed())};
  say(txt,done,tk)}
 function advance(){const j=J[jI];if(i<j.s.length-1){go(i+1);return}
