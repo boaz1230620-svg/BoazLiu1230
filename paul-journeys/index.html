@@ -110,10 +110,9 @@ h1,h2,.tabs button,.ctl button,.ctl label,.lv button,.ev,.books,ol li button,.le
 header{position:relative;padding-top:26px}
 header .deco{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 header .deco svg{position:absolute}
-h1{font-weight:400;font-size:clamp(36px,5.6vw,64px)!important;letter-spacing:.04em;line-height:1.15!important;
- 
- filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(2px 0 0 var(--outline)) drop-shadow(-2px 0 0 var(--outline)) drop-shadow(0 2px 0 var(--outline)) drop-shadow(0 -2px 0 var(--outline)) drop-shadow(0 5px 0 rgba(47,58,69,.18))}
-h1 .b{color:#9cc3ec}h1 .r{color:#ee8c7f}
+@media(max-width:700px){header .deco svg{display:none}header .deco svg:first-child{display:block;width:70px;height:34px;top:4px}}
+h1{font-weight:400;font-size:clamp(30px,8vw,60px)!important;letter-spacing:.04em;line-height:1.2!important;position:relative;z-index:1;text-shadow:0 0 0 #fff,3px 0 0 #fff,-3px 0 0 #fff,0 3px 0 #fff,0 -3px 0 #fff,2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 6px 0 rgba(47,58,69,.22)}
+h1 .b{color:#6fa6e0}h1 .r{color:#e8776a}
 header p{font-family:"Huninn",sans-serif;font-size:15px!important;color:var(--mute)}
 .tabs button,.ctl button,.ctl label{border:2px solid var(--outline)!important;border-radius:999px!important;box-shadow:0 3px 0 var(--outline);background:var(--card)}
 .tabs button:active,.ctl button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--outline)}
