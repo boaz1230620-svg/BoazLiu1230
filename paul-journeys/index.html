@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: 莊重、清楚，像一本研讀本聖經的彩色附圖，會動也會說話
@@ -100,13 +100,44 @@ ol li.cur .n,ol li.cur .r{color:inherit}
 .note{padding:0 max(3vw,14px) 30px;color:var(--mute);font-size:13px;max-width:900px}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}aside{max-height:none}.mapbox{height:58vh}}
 @media(max-width:600px){header{padding-top:14px}.mapbox{height:52vh;min-height:320px}.ctl label.spd span{display:none}.card{padding:14px 16px}}
+/* 主題：參考「領取機票折扣碼」貼紙風——奶油沙色底、粉藍與珊瑚紅、圓體字、深色描邊 */
+:root{--bg:light-dark(#f6e7c4,#241f18);--ink:light-dark(#2f3a45,#f4ead6);--mute:light-dark(#6b6355,#bfb39c);
+--sea:light-dark(#a8cff0,#1d3a52);--land:light-dark(#f7ebcf,#3a3328);--coast:light-dark(#7a705c,#8c7f66);
+--card:light-dark(#fffaf0,#2e2820);--line:light-dark(#2f3a45,#8c7f66);--outline:light-dark(#2f3a45,#0f0c08);
+--c1:light-dark(#e0685a,#ff8f80);--c2:light-dark(#3f83cf,#8ec2ff);--c3:light-dark(#e39a2d,#ffc25c);--c4:light-dark(#2f3a45,#f4ead6);--c5:light-dark(#2f9a8d,#5fd6c6)}
+body{background:var(--bg) radial-gradient(circle at 10% 0%,light-dark(#fbf1da,#2c261d) 0,transparent 45%)}
+h1,h2,.tabs button,.ctl button,.ctl label,.lv button,.ev,.books,ol li button,.legend,.card .meta{font-family:"Huninn","Noto Sans TC",sans-serif}
+header{position:relative;padding-top:26px}
+header .deco{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+header .deco svg{position:absolute}
+h1{font-weight:400;font-size:clamp(36px,5.6vw,64px)!important;letter-spacing:.04em;line-height:1.15!important;
+ 
+ filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(2px 0 0 var(--outline)) drop-shadow(-2px 0 0 var(--outline)) drop-shadow(0 2px 0 var(--outline)) drop-shadow(0 -2px 0 var(--outline)) drop-shadow(0 5px 0 rgba(47,58,69,.18))}
+h1 .b{color:#9cc3ec}h1 .r{color:#ee8c7f}
+header p{font-family:"Huninn",sans-serif;font-size:15px!important;color:var(--mute)}
+.tabs button,.ctl button,.ctl label{border:2px solid var(--outline)!important;border-radius:999px!important;box-shadow:0 3px 0 var(--outline);background:var(--card)}
+.tabs button:active,.ctl button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--outline)}
+.tabs button[aria-pressed=true],.ctl #play{color:#fff!important;-webkit-text-stroke:0}
+.mapbox,.card,aside{border:2.5px solid var(--outline)!important;border-radius:20px!important;box-shadow:0 5px 0 var(--outline)}
+.card{border-left-width:10px!important;border-left-color:var(--jc)!important}
+.card h2,aside h2{font-weight:400;letter-spacing:.03em}
+.lv button{border-width:2px!important;border-radius:999px!important}
+blockquote,.bg{border:2px dashed light-dark(#d9c49a,#5a4f3d)}
+.lbl{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400}
+.land{stroke-width:.9}
 </style>
 </head>
 <body>
 <header>
+<div class="deco" aria-hidden="true">
+<svg style="right:4%;top:6px" width="110" height="52" viewBox="0 0 110 52"><path d="M22 46h66a18 18 0 0 0 0-36 22 22 0 0 0-40-4 16 16 0 0 0-26 14 13 13 0 0 0 0 26z" fill="#fff" stroke="#2f3a45" stroke-width="2.5"/></svg>
+<svg style="right:30%;top:4px" width="80" height="40" viewBox="0 0 80 40"><path d="M16 34h48a13 13 0 0 0 0-26 16 16 0 0 0-29-3 12 12 0 0 0-19 10 9 9 0 0 0 0 19z" fill="#fff" stroke="#2f3a45" stroke-width="2.5"/></svg>
+<svg style="left:-14px;top:70px" width="64" height="34" viewBox="0 0 64 34"><path d="M12 30h38a11 11 0 0 0 0-22 13 13 0 0 0-24-2 10 10 0 0 0-14 9 7 7 0 0 0 0 15z" fill="#fff" stroke="#2f3a45" stroke-width="2.5"/></svg>
+<svg style="right:14%;top:58px;transform:rotate(-8deg)" width="70" height="58" viewBox="0 0 70 58"><path d="M8 40h54l-8 12H16z" fill="#ee8c7f" stroke="#2f3a45" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 6v32M34 8l20 26H34z" fill="#9cc3ec" stroke="#2f3a45" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 12L16 34h16z" fill="#fff" stroke="#2f3a45" stroke-width="2.5" stroke-linejoin="round"/></svg>
+</div>
   <div>
     <a href="../" style="color:var(--mute);text-decoration:none;font-size:14px">← 回首頁</a>
-    <h1>保羅的四次行程及著作</h1>
+    <h1><span class="b">保羅的四次行程</span><span class="r">及著作</span></h1>
     <p>動畫路線・中文旁白・恢復本經文（使徒行傳 13–28 章）</p>
   </div>
   <nav class="tabs" id="tabs" aria-label="選擇行程"></nav>
