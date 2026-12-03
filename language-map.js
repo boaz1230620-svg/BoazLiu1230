@@ -35,7 +35,8 @@
     "匈牙利語": ["hungarian/", "匈牙利語學習"],
     "斯洛維尼亞語": ["slovenian/", "斯洛維尼亞語學習"],
     "克羅埃西亞語": ["croatian/", "克羅埃西亞語學習"],
-    "塞爾維亞語": ["serbian/", "塞爾維亞語學習"]
+    "塞爾維亞語": ["serbian/", "塞爾維亞語學習"],
+    "波士尼亞語": ["bosnian/", "波士尼亞語學習"]
   };
   var NS = "http://www.w3.org/2000/svg", VW = 1000, VH = 520;
   var root = document.getElementById("langMap");
