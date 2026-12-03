@@ -30,7 +30,8 @@
     "義大利語": ["italian/", "義大利語學習"],
     "馬達加斯加語": ["malagasy/", "馬達加斯加語學習"],
     "烏爾都語": ["urdu/", "烏爾都語學習"],
-    "保加利亞語": ["bulgarian/", "保加利亞語學習"]
+    "保加利亞語": ["bulgarian/", "保加利亞語學習"],
+    "波蘭語": ["polish/", "波蘭語學習"]
   };
   var NS = "http://www.w3.org/2000/svg", VW = 1000, VH = 520;
   var root = document.getElementById("langMap");
