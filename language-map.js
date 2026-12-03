@@ -40,7 +40,11 @@
     "蒙特內哥羅語": ["montenegrin/", "蒙特內哥羅語學習"],
     "馬其頓語": ["macedonian/", "馬其頓語學習"],
     "阿爾巴尼亞語": ["albanian/", "阿爾巴尼亞語學習"],
-    "立陶宛語": ["lithuanian/", "立陶宛語學習"]
+    "立陶宛語": ["lithuanian/", "立陶宛語學習"],
+    "普什圖語": ["pashto/", "普什圖語學習"],
+    "達利語（波斯語）": ["persian/", "波斯語學習"],
+    "亞塞拜然語": ["azerbaijani/", "亞塞拜然語學習"],
+    "亞美尼亞語": ["armenian/", "亞美尼亞語學習"]
   };
   var NS = "http://www.w3.org/2000/svg", VW = 1000, VH = 520;
   var root = document.getElementById("langMap");
