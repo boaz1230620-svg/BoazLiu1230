@@ -147,6 +147,7 @@ function indic(s){
   return fin(strip(s));}
 L.hi=indic;L.ne=indic;
 L.bn=function(s){s=s.replace(/Dh/g,'dh').replace(/Th/g,'th').replace(/R/g,'r').replace(/T/g,'t').replace(/D/g,'d');return indic(s);};
+L.ur=function(s){s=s.replace(/oo/g,'u').replace(/Dh/g,'dh').replace(/Th/g,'th').replace(/R/g,'r').replace(/T/g,'t').replace(/D/g,'d').replace(/x/gi,'¤');return indic(s).replace(/¤/g,'x');};
 L.km=function(s){s=s.toLowerCase().replace(/['’]/g,'');
   s=rep(s,[/y/g,'Y',/v/g,'w',/aa/g,'a',/ii/g,'i',/uu/g,'u',/oo/g,'o',/oeu/g,'@',/ae/g,'e',/eu/g,'@',/ea/g,'ia',/ue/g,'@',/kh/g,'K',/th/g,'T',/ph/g,'P',/chh/g,'C',/ch/g,'J',/j/g,'J',/k/g,'g',/t/g,'d',/p/g,'b',/K/g,'k',/T/g,'t',/P/g,'p',/nh/g,'nY',/ng/g,'N']);
   return fin(strip(s));};
