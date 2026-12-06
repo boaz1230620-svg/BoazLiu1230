@@ -101,6 +101,20 @@ details.ans div{margin-top:6px;color:#2d5a1b;background:#F2F9EE;border-radius:8p
 .hint{display:inline-block;font-size:13px;border-radius:6px;padding:1px 7px;margin:4px 4px 0 0;line-height:1.5;font-weight:400}
 .hint b{margin-right:5px;font-size:12px}.hint.h{background:#FDF0E6;color:#8a4b14}.hint.e{background:#E8F1FB;color:#1d4f8a}.hint.m{background:#F1EAFB;color:#5b3a8f}
 .hscan{display:block;font-size:13px;color:#8a4b14;margin-top:3px}
+.tab.bible{border-color:#7a4fa0;color:#6b3f93}.tab.bible.on{background:#7a4fa0;color:#fff}
+.bgen{background:#fff;border:1px solid #eee;border-top:6px solid #7a4fa0;border-radius:16px;padding:18px;margin:14px 0}
+.bform{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+.bform label{display:flex;flex-direction:column;font-size:14px;color:#6b3f93;font-weight:700;gap:4px}
+.bform select,.bform input{font:inherit;font-size:16px;font-weight:400;color:#2b2b2b;border:1px solid #d9c8ea;border-radius:10px;padding:9px 10px;background:#fff;min-height:44px}
+.bpre{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.bres{background:#faf6fd;border-radius:12px;padding:14px 16px}
+.bbig .ko{font-size:clamp(24px,4vw,34px);font-weight:700}.bbig{margin-bottom:8px}
+.bline{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-top:1px solid #eee3f5;flex-wrap:wrap}
+.bline>span:first-child{flex:none;width:5.5em;color:#6b3f93;font-size:14px}.kor{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:18px}
+.bnum{display:inline-flex;flex-direction:column;background:#faf6fd;border-radius:10px;padding:6px 10px;margin:4px 6px 4px 0;font-size:14px;color:#6b3f93}
+.bnum .ko{font-size:17px}.bnum small{color:#666;font-size:12px}
+.btbl tr[data-bk]{cursor:pointer}.btbl tr[data-bk]:hover{background:#faf6fd}
+@media(max-width:600px){.bform{grid-template-columns:1fr 1fr}.bform label:first-child{grid-column:1/-1}.btbl th:nth-child(5),.btbl td:nth-child(5){display:none}}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:8px;display:none;font-size:14px}
 footer{text-align:center;color:#999;padding:24px;font-size:14px;line-height:1.8}
 @media(max-width:600px){h1{font-size:32px}.tbl td,.tbl th{font-size:14px;padding:8px}.ko{font-size:17px}.time{font-size:11px}.pr{white-space:normal}}
@@ -114,16 +128,17 @@ footer{text-align:center;color:#999;padding:24px;font-size:14px;line-height:1.8}
 <div id="toast"></div>
 <footer>「實際發音」欄的［ ］表示照音變規則實際唸出的韓文；空白表示照拼寫唸。羅馬拼音依實際發音標示（含緊音化，如 학교 → hak-kkyo），與官方拼寫法可能不同。<br>朗讀使用裝置內建的韓語語音（ko-KR），若沒有聲音，請在手機或電腦的語言設定中安裝韓語語音。</footer>
 <script src="../approx.js?v=20261128"></script>
-<script src="lessons-1.js?v=202611272234"></script>
-<script src="lessons-2.js?v=202611272234"></script>
-<script src="lessons-3.js?v=202611272234"></script>
-<script src="lessons-4.js?v=202611272234"></script>
-<script src="church.js?v=202611272234"></script>
-<script src="topics.js?v=202611272234"></script>
-<script src="church-prayer.js?v=202611272234"></script>
-<script src="hints.js?v=202611272234"></script>
-<script src="hangul-strokes.js?v=202611272234"></script>
-<script src="cards.js?v=202611272234"></script>
+<script src="lessons-1.js?v=202612060829"></script>
+<script src="lessons-2.js?v=202612060829"></script>
+<script src="lessons-3.js?v=202612060829"></script>
+<script src="lessons-4.js?v=202612060829"></script>
+<script src="church.js?v=202612060829"></script>
+<script src="topics.js?v=202612060829"></script>
+<script src="church-prayer.js?v=202612060829"></script>
+<script src="hints.js?v=202612060829"></script>
+<script src="bible.js?v=202612060829"></script>
+<script src="hangul-strokes.js?v=202612060829"></script>
+<script src="cards.js?v=202612060829"></script>
 <script>
 const LESSONS=window.LESSONS||[];
 const PER=15,TOTAL=60;
@@ -170,7 +185,7 @@ function home(lv){
   h+=`</div>`;
   app.innerHTML=h;window.scrollTo(0,0);
 }
-function tabs(cur){return `<div class="tabs">${LEVELS.map((l,i)=>`<button class="tab${i===cur?' on':''}" onclick="go('#lv${i}')">${l[0]}</button>`).join('')}<button class="tab church${cur==='ch'?' on':''}" onclick="go('#church')">⛪ 召會生活</button><button class="tab topic${cur==='tp'?' on':''}" onclick="go('#topics')">🧩 專題</button><a class="tab ai" href="https://claude.ai/artifact/X5EJsjaoube6uGWpc1JvCb" target="_blank" rel="noopener" style="text-decoration:none">🤖 AI 對話</a></div>`;}
+function tabs(cur){return `<div class="tabs">${LEVELS.map((l,i)=>`<button class="tab${i===cur?' on':''}" onclick="go('#lv${i}')">${l[0]}</button>`).join('')}<button class="tab church${cur==='ch'?' on':''}" onclick="go('#church')">⛪ 召會生活</button><button class="tab topic${cur==='tp'?' on':''}" onclick="go('#topics')">🧩 專題</button><button class="tab bible${cur==='bi'?' on':''}" onclick="go('#bible')">📖 聖經書卷</button><a class="tab ai" href="https://claude.ai/artifact/X5EJsjaoube6uGWpc1JvCb" target="_blank" rel="noopener" style="text-decoration:none">🤖 AI 對話</a></div>`;}
 function churchView(){
   const C=window.CHURCH||[];const total=C.reduce((a,g)=>a+g.items.length,0);
   const nT=C.filter(g=>g.sec!=='pray').reduce((a,g)=>a+g.items.length,0),nP=total-nT;
@@ -285,6 +300,7 @@ function route(){const h=location.hash;let m;
   if((m=h.match(/^#L(\d+)$/)))lesson(+m[1]);
   else if(h==='#church')churchView();
   else if(h==='#topics')topicsHome();
+  else if(h==='#bible')bibleView();
   else if((m=h.match(/^#tp(\d+)$/)))topicView(+m[1]);
   else if((m=h.match(/^#c([ws])(\d|ch|tp)(?:-(\d+))?$/))){cardsView(/^\d$/.test(m[2])?+m[2]:m[2],m[1],m[3]?+m[3]:0);window.scrollTo(0,0);}
   else if((m=h.match(/^#wr(\d|ch|tp)(?:\/(.+))?$/))){writerView(/^\d$/.test(m[1])?+m[1]:m[1],m[2]?decodeURIComponent(m[2]):'');window.scrollTo(0,0);}else if((m=h.match(/^#lv(\d)$/)))home(+m[1]);else home(0);}
