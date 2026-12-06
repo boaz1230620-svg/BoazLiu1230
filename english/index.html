@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>英語學習 English</title><style>
+body{margin:0;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:#F7F9FD;color:#2b2b2b}
+header{background:#E6EDF8;padding:56px 20px 40px;text-align:center;border-bottom:4px solid #2F5597}
+h1{font-size:44px;margin:0 0 12px;color:#1F3A68}p.lead{font-size:18px;color:#555;max-width:760px;margin:0 auto;line-height:1.7}
+main{max-width:1020px;margin:0 auto;padding:32px 20px 64px}
+a.back{color:#1F3A68;text-decoration:none}
+h2{font-size:28px;border-left:6px solid #1F3A68;padding-left:12px}
+h3{font-size:20px;color:#1F3A68;margin:28px 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.tab{border:2px solid #2F5597;background:#fff;color:#1F3A68;border-radius:999px;padding:8px 20px;font-size:17px;cursor:pointer;font-family:inherit}
+.tab.on{background:#2F5597;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e6eaf2;border-top:4px solid #2F5597;border-radius:14px;padding:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05);transition:transform .2s,box-shadow .2s}
+.card.pj{border-top-color:#C8102E}
+.card:hover{box-shadow:0 8px 20px rgba(0,0,0,.14);transform:translateY(-3px)}
+.card .k{font-size:15px;color:#1F3A68;font-weight:700}.card .t{font-size:18px;margin:6px 0}.card .d{font-size:14px;color:#666;line-height:1.6}
+.box{background:#fff;border:1px solid #e6eaf2;border-radius:14px;padding:18px 20px;line-height:1.8}
+.time{display:flex;border-radius:10px;overflow:hidden;font-size:13px;margin:10px 0}
+.time div{padding:8px 6px;text-align:center;color:#1F3A68;background:#E6EDF8;border-right:2px solid #fff}
+.time div:nth-child(even){background:#C9D7EE}
+.wrap{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e6eaf2}
+.tbl th{background:#E6EDF8;color:#1F3A68;text-align:left;padding:10px 12px;font-size:15px;white-space:nowrap}
+.tbl td{padding:10px 12px;border-top:1px solid #e3e9f3;font-size:16px;line-height:1.6;vertical-align:top}
+.en{font-size:19px;color:#1d3b8a;cursor:pointer;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}.en:hover{text-decoration:underline}
+.en::before{content:"🔊 ";font-size:13px}
+.en.playing{background:#FFF3B0;border-radius:4px}
+.ipa{color:#8a3a12;font-family:"Charis SIL","Doulos SIL","Lucida Sans Unicode","Segoe UI",sans-serif;white-space:nowrap}
+.play{border:1px solid #2F5597;background:#fff;color:#1F3A68;border-radius:999px;padding:3px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.play:hover{background:#2F5597;color:#fff}
+ul{margin:6px 0;padding-left:22px;line-height:1.8}
+.nav{display:flex;justify-content:space-between;margin-top:32px;gap:10px}
+.btn{border:1px solid #2F5597;background:#fff;color:#1F3A68;border-radius:10px;padding:10px 16px;cursor:pointer;font-size:15px;font-family:inherit}
+.btn:disabled{opacity:.35;cursor:default}
+.speed{display:flex;gap:8px;align-items:center;justify-content:flex-end;font-size:14px;color:#1F3A68;margin:0 0 6px;flex-wrap:wrap}
+.speed button{border:1px solid #2F5597;background:#fff;color:#1F3A68;border-radius:999px;padding:4px 12px;cursor:pointer;font-family:inherit}
+.speed button.on{background:#2F5597;color:#fff}
+.note{background:#FFF6E8;border-left:4px solid #C8102E;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:15px;line-height:1.7}
+.ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:8px 0 18px}
+.ov div{background:#fff;border:1px solid #e6eaf2;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;color:#555}
+.ov b{display:block;color:#1F3A68;font-size:16px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:8px;display:none;font-size:14px}
+footer{text-align:center;color:#999;padding:24px;font-size:14px;line-height:1.8}
+@media(max-width:600px){h1{font-size:32px}.tbl td,.tbl th{font-size:14px;padding:8px}.en{font-size:17px}.time{font-size:11px}.ipa{white-space:normal}}
+</style></head><body>
+<header><h1>英語學習</h1><p class="lead">入門、初級、中級、進階、專題式五個級別，各 15 堂，共 75 堂，每堂 45 分鐘。每個單字附國際音標（IPA，美式發音，與台灣常用的 KK 音標幾乎相同），藍色英文點一下就能聽發音。</p></header>
+<main>
+<p style="margin:0 0 16px"><a class="back" href="../">← 回首頁</a></p>
+<div class="speed">口音：<button data-a="us" class="on">美式</button><button data-a="gb">英式</button>　朗讀速度：<button data-r="0.6">慢</button><button data-r="0.8" class="on">中</button><button data-r="1">正常</button></div>
+<div id="app"></div>
+</main>
+<div id="toast"></div>
+<footer>音標中的 ˈ 標在主重音音節前，ˌ 為次重音；音標以美式發音為準。<br>朗讀使用裝置內建的英語語音，若沒有聲音，請在裝置設定中安裝英語語音。</footer>
+<script src="lessons-1.js"></script>
+<script src="lessons-2.js"></script>
+<script src="lessons-3.js"></script>
+<script src="lessons-4.js"></script>
+<script src="lessons-5.js"></script>
+<script>
+const LESSONS=window.LESSONS||[];
+const PER=15,TOTAL=75;
+const LEVELS=[
+ ["入門","第 1–15 堂：字母與自然發音、母音子音、問候、自我介紹、數字、家人、顏色、時間與日常物品"],
+ ["初級","第 16–30 堂：現在式、現在進行式、過去式、未來式，以及購物、問路、點餐、打電話等生活情境"],
+ ["中級","第 31–45 堂：現在完成式、比較級、情態動詞、被動語態、關係子句，以及旅行、看醫生、面試與工作 email"],
+ ["進階","第 46–60 堂：假設語氣、連音與語調、慣用語、表達意見與辯論、簡報、會議協商、新聞閱讀與說服寫作"],
+ ["專題式","第 61–75 堂：以專題任務整合聽說讀寫，每堂完成一個小成果：旅遊規劃、訪談、簡報、履歷、導覽、短講與期末發表"]];
+const TIME_STD=[["0–5","暖身複習"],["5–15","發音／語法重點"],["15–27","詞彙"],["27–33","例句"],["33–40","對話練習"],["40–45","練習與作業"]];
+const W_STD=[5,10,12,6,7,5];
+const TIME_PJ=[["0–5","暖身"],["5–12","任務說明與語言重點"],["12–20","關鍵詞彙"],["20–25","實用句型"],["25–38","小組製作與演練"],["38–45","發表與回饋"]];
+const W_PJ=[5,7,8,5,13,7];
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let voice=null,rate=0.8,accent='us';
+function pickVoice(){
+  if(!('speechSynthesis' in window))return;
+  const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  const want=accent=='us'?['en-us']:['en-gb'];
+  const norm=v=>v.lang.toLowerCase().replace('_','-');
+  const c=vs.filter(v=>want.includes(norm(v)));
+  voice=c.find(v=>/natural|neural|google|samantha|daniel|aria|jenny|libby|sonia/i.test(v.name))||c[0]||vs[0]||null;
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2500);}
+function utter(text){
+  const u=new SpeechSynthesisUtterance(text.replace(/\s*\/\s*/g,', ').replace(/[（(].*?[)）]/g,'').replace(/…/g,', '));
+  u.lang=voice?voice.lang:(accent=='us'?'en-US':'en-GB');u.rate=rate;if(voice)u.voice=voice;return u;
+}
+function speak(text){
+  if(!('speechSynthesis' in window)){toast('這個瀏覽器不支援語音朗讀');return;}
+  speechSynthesis.cancel();
+  if(!voice)toast('找不到英語語音，可能用其他語音朗讀');
+  speechSynthesis.speak(utter(text));
+}
+function playAll(id){
+  if(!('speechSynthesis' in window)){toast('這個瀏覽器不支援語音朗讀');return;}
+  speechSynthesis.cancel();
+  const els=[...document.querySelectorAll('#'+id+' .en')];
+  els.forEach(el=>{const u=utter(el.dataset.say||el.textContent);
+    u.onstart=()=>{els.forEach(x=>x.classList.remove('playing'));el.classList.add('playing');};
+    u.onend=()=>el.classList.remove('playing');
+    speechSynthesis.speak(u);});
+}
+document.querySelectorAll('.speed button[data-r]').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;document.querySelectorAll('.speed button[data-r]').forEach(x=>x.classList.toggle('on',x===b));});
+document.querySelectorAll('.speed button[data-a]').forEach(b=>b.onclick=()=>{accent=b.dataset.a;pickVoice();document.querySelectorAll('.speed button[data-a]').forEach(x=>x.classList.toggle('on',x===b));});
+app.addEventListener('click',e=>{const v=e.target.closest('.en');if(v)speak(v.dataset.say||v.textContent);});
+const en=t=>`<span class="en" data-say="${esc(t)}">${esc(t)}</span>`;
+const pa=id=>`<button class="play" onclick="playAll('${id}')">▶ 全部播放</button>`;
+
+function home(lv){
+  lv=lv||0;
+  let h=`<div class="tabs">${LEVELS.map((l,i)=>`<button class="tab${i==lv?' on':''}" onclick="go('#lv${i}')">${l[0]}</button>`).join('')}</div>`;
+  h+=`<h2>${LEVELS[lv][0]}</h2><p style="color:#666">${LEVELS[lv][1]}</p>`;
+  if(lv==0)h+=overview()+soundTable();
+  if(lv==4)h+=`<div class="box" style="margin-bottom:16px">專題式課程每堂都有一個「任務成果」。上課流程：暖身 → 說明任務與語言重點 → 學關鍵詞彙與句型 → 小組製作與演練 → 發表與互評。建議學員先完成中級課程，再進入專題式。</div>`;
+  h+=`<div class="grid">`;
+  for(let i=lv*PER;i<lv*PER+PER;i++){const L=LESSONS[i];if(!L)continue;
+    h+=`<div class="card${lv==4?' pj':''}" onclick="go('#L${i+1}')"><div class="k">第 ${i+1} 堂</div><div class="t">${esc(L.t)}</div><div class="d">${esc(L.g)}</div></div>`;}
+  h+=`</div>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function overview(){
+  return `<h3>課程總覽</h3><div class="ov">${LEVELS.map((l,i)=>`<div><b>${l[0]}（第 ${i*PER+1}–${i*PER+PER} 堂）</b>${esc(l[1].replace(/^第 [0-9–]+ 堂：/,''))}</div>`).join('')}</div>`;
+}
+function soundTable(){
+  const T=[
+   ["th（無聲）","think、three","θ","舌尖輕放上下齒間，送氣不振動","不要唸成 s 或 f：think ≠ sink"],
+   ["th（有聲）","this、mother","ð","同上，但喉嚨振動","不要唸成 z 或 d：they ≠ day"],
+   ["v","very、five","v","上齒輕咬下唇，喉嚨振動","不要唸成 w 或 b：vest ≠ west"],
+   ["r","red、car","r","舌尖往後捲但不碰上顎，嘴唇略圓","美式字尾 r 也要捲：car、teacher"],
+   ["l","light、feel","l／ɫ","字首舌尖頂上齒齦；字尾舌根抬起（暗 L）","feel 字尾的 l 不要省略"],
+   ["短 i 與長 i","ship、sheep","ɪ／i","ɪ 放鬆短促；i 嘴角拉開、拉長","ship 與 sheep 意思完全不同"],
+   ["æ 與 ɛ","bad、bed","æ／ɛ","æ 嘴巴張大、嘴角往兩邊；ɛ 張口較小","man ≠ men"],
+   ["schwa 弱音","about、banana","ə","嘴巴放鬆，輕而短的「ㄜ」","英文最常出現的母音，出現在不重讀音節"],
+   ["字尾子音","cat、bag、rice","t／g／s","字尾子音要輕輕發出，不加母音","bag 不唸成 bag-ㄜ；rice 不唸成 rice-ㄙ"],
+   ["子音串","street、spring","str／spr","子音之間不插入母音","street 是 1 個音節，不是 su-tree"]];
+  return `<h3>台灣學習者常見發音重點 ${pa('snd')}</h3><div class="wrap" id="snd"><table class="tbl"><thead><tr><th>音</th><th>例字</th><th>IPA</th><th>發音方法</th><th>注意</th></tr></thead><tbody>${T.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1].split('、').map(en).join('　')}</td><td class="ipa">/${r[2]}/</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody></table></div><br>`;
+}
+function lesson(n){
+  const L=LESSONS[n-1];if(!L)return home(0);const lv=Math.floor((n-1)/PER);const pj=lv==4;
+  const TIME=pj?TIME_PJ:TIME_STD,W=pj?W_PJ:W_STD;
+  const H=pj?["一、暖身（5 分鐘）","二、任務說明與語言重點（7 分鐘）","三、關鍵詞彙（8 分鐘）","四、實用句型（5 分鐘）","五、示範對話與小組製作（13 分鐘）","六、發表、回饋與作業（7 分鐘）"]
+           :["一、暖身複習（5 分鐘）","二、發音／語法重點（10 分鐘）","三、詞彙（12 分鐘）","四、例句（6 分鐘）","五、對話練習（7 分鐘）","六、練習與作業（5 分鐘）"];
+  let h=`<p><a class="back" href="#lv${lv}">← ${LEVELS[lv][0]}課程列表</a></p>`;
+  h+=`<h2>第 ${n} 堂　${esc(L.t)}</h2><div class="box"><b>級別：</b>${LEVELS[lv][0]}<br><b>學習目標：</b>${esc(L.g)}<br><b>時間：</b>45 分鐘</div>`;
+  h+=`<h3>時間分配</h3><div class="time">${TIME.map((t,i)=>`<div style="flex:${W[i]}">${t[0]} 分<br>${t[1]}</div>`).join('')}</div>`;
+  const warm=n==1?'老師用英文說 Hello! Nice to meet you!，請學員猜意思並回應；介紹本課程：五個級別、75 堂、每堂 45 分鐘，以及如何點藍色英文聽發音。'
+    :(L.w||('複習第 '+(n-1)+' 堂的詞彙，全班跟讀一次；抽 3 人用上一堂的句型口頭造句。'));
+  h+=`<h3>${H[0]}</h3><div class="box">${esc(warm)}${L.c?`<div class="note"><b>${pj?'任務成果：':'小知識：'}</b>${esc(L.c)}</div>`:''}</div>`;
+  h+=`<h3>${H[1]}</h3><div class="box"><ul>${L.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  h+=`<h3>${H[2]} ${pa('v'+n)}</h3><div class="wrap" id="v${n}"><table class="tbl"><thead><tr><th>英文</th><th>IPA（美式）</th><th>中文意思</th></tr></thead><tbody>${L.v.map(r=>`<tr><td>${en(r[0])}</td><td class="ipa">/${esc(r[2])}/</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>`;
+  h+=`<h3>${H[3]} ${pa('s'+n)}</h3><div class="wrap" id="s${n}"><table class="tbl"><thead><tr><th>英文</th><th>中文</th></tr></thead><tbody>${L.s.map(r=>`<tr><td>${en(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>`;
+  h+=`<h3>${H[4]} ${pa('d'+n)}</h3><div class="wrap" id="d${n}"><table class="tbl"><thead><tr><th>角色</th><th>英文</th><th>中文</th></tr></thead><tbody>${L.d.map(r=>`<tr><td>${esc(r[0])}</td><td>${en(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div><p style="color:#666;font-size:14px">${pj?'先聽示範對話並跟讀，再分組依任務製作自己的版本。':'先全體跟讀，再兩人一組互換角色練習。'}</p>`;
+  h+=`<h3>${H[5]}</h3><div class="box"><b>${pj?'製作與發表步驟':'課堂練習'}</b><ul>${L.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><b>回家作業：</b>${esc(L.h)}</div>`;
+  h+=`<div class="nav"><button class="btn" ${n==1?'disabled':''} onclick="go('#L${n-1}')">← 上一堂</button><button class="btn" ${n==TOTAL?'disabled':''} onclick="go('#L${n+1}')">下一堂 →</button></div>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function go(h){location.hash=h;}
+function route(){const h=location.hash;let m;
+  if((m=h.match(/^#L(\d+)$/)))lesson(+m[1]);else if((m=h.match(/^#lv(\d)$/)))home(+m[1]);else home(0);}
+window.addEventListener('hashchange',route);route();
+</script>
+</body></html>
