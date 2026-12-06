@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聆聽主話</title>
+<style>
+body{margin:0;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:#FFFDF5;color:#2b2b2b}
+header{background:#FFF6DE;padding:48px 20px 32px;text-align:center;border-bottom:4px solid #E8B84B}
+h1{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:40px;letter-spacing:6px;margin:0 0 12px;color:#5C3D00}
+p.lead{font-size:17px;color:#555;max-width:680px;margin:0 auto;line-height:1.7}
+.back{display:inline-block;margin-top:10px;color:#86641A;text-decoration:none}
+nav{position:sticky;top:0;z-index:10;background:#86641A;padding:10px 12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+nav a{color:#FFF6DE;text-decoration:none;font-size:16px;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,246,222,.55)}
+nav a:hover{background:#FFF6DE;color:#86641A}
+main{max-width:1020px;margin:0 auto;padding:8px 20px 64px}
+section.testament{border-radius:20px;padding:26px 24px 28px;margin-top:28px;border:1px solid rgba(0,0,0,.06);box-shadow:0 4px 16px rgba(0,0,0,.06)}
+section.ot{background:#FBF1E4}
+section.nt{background:#F2F6E9}
+.t-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.t-head h2{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:32px;letter-spacing:6px;margin:0}
+.ot .t-head h2{color:#8A4B12}
+.nt .t-head h2{color:#4A6428}
+.t-head .en{color:#888;font-size:15px;letter-spacing:1px}
+.t-head .count{background:#86641A;color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:2px 10px}
+.book{background:#fff;border:1px solid #eee;border-radius:16px;padding:20px;margin-top:20px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.book h3{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:26px;letter-spacing:3px;margin:0;color:#5C3D00}
+.book .en-title{color:#7A6A4A;font-size:15px;margin:4px 0 0;letter-spacing:1px}
+.book p.desc{color:#555;font-size:15px;line-height:1.7;margin:10px 0 0}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,320px));gap:20px;margin-top:16px;justify-content:start}
+figure.v{margin:0;background:#FFFDF8;border:1px solid #eee;border-radius:14px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.ot figure.v{border-top:4px solid #C08A4A}
+.nt figure.v{border-top:4px solid #7A9A4A}
+figure.v video{width:100%;aspect-ratio:9/16;border-radius:8px;background:#F7F1E3;display:block}
+figure.v figcaption{margin-top:10px;font-size:15px;line-height:1.6;color:#666}
+figure.v figcaption b{color:#2b2b2b;font-size:16px}
+footer{text-align:center;color:#999;padding:24px;font-size:14px}
+html{scroll-behavior:smooth}
+@media(max-width:600px){h1{font-size:32px;letter-spacing:4px}.t-head h2{font-size:26px}section.testament{padding:20px 14px}.book{padding:16px 12px}.videos{grid-template-columns:1fr;justify-items:center}figure.v{width:100%;max-width:360px;box-sizing:border-box}}
+</style></head><body>
+<header><h1>聆聽主話</h1><p class="lead">三分鐘陪你讀聖經。每卷書一段短片，有中文與英文版本，分舊約、新約排列。</p><a class="back" href="../">← 回首頁</a></header>
+<nav><a href="#ot">舊約</a><a href="#nt">新約</a></nav>
+<main>
+
+<!-- 新增一卷書：在對應的舊約或新約 section 裡複製一個 <div class="book">，改標題、說明與影片檔名，並更新 count -->
+
+<section class="testament ot" id="ot">
+<div class="t-head"><h2>舊約</h2><span class="en">Old Testament</span><span class="count">1</span></div>
+
+<div class="book" id="song-of-songs">
+<h3>雅歌</h3>
+<p class="en-title">Song of Songs</p>
+<p class="desc">歌中的歌：所羅門王與書拉密女的愛，描繪基督與愛祂的新婦相互享受的愛；從尋求者的各個階段，看見與主個人的、情深的、私下的、屬靈的關係。</p>
+<div class="videos">
+<figure class="v"><video controls playsinline preload="metadata" poster="videos/song-of-songs-zh.jpg"><source src="videos/song-of-songs-zh.mp4" type="video/mp4"></video><figcaption><b>中文版</b><br>約 5 分 40 秒</figcaption></figure>
+<figure class="v"><video controls playsinline preload="metadata" poster="videos/song-of-songs-en.jpg"><source src="videos/song-of-songs-en.mp4" type="video/mp4"></video><figcaption><b>English</b><br>About 5½ minutes</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="testament nt" id="nt">
+<div class="t-head"><h2>新約</h2><span class="en">New Testament</span><span class="count">1</span></div>
+
+<div class="book" id="thessalonians">
+<h3>帖撒羅尼迦前後書</h3>
+<p class="en-title">1 &amp; 2 Thessalonians</p>
+<p class="desc">保羅寫給一個才建立不久的年輕召會的兩封信：他什麼時候到帖撒羅尼迦、信在哪裡寫的、這是怎樣的一座城，以及兩封書信的啟示。</p>
+<div class="videos">
+<figure class="v"><video controls playsinline preload="metadata" poster="../bible-3min/videos/thessalonians-zh.jpg"><source src="../bible-3min/videos/thessalonians-zh.mp4" type="video/mp4"></video><figcaption><b>中文版</b><br>約 3 分鐘</figcaption></figure>
+<figure class="v"><video controls playsinline preload="metadata" poster="../bible-3min/videos/thessalonians-en.jpg"><source src="../bible-3min/videos/thessalonians-en.mp4" type="video/mp4"></video><figcaption><b>English</b><br>About 3 minutes</figcaption></figure>
+</div>
+</div>
+</section>
+
+</main>
+<footer>Boaz的禾場</footer>
+</body></html>
