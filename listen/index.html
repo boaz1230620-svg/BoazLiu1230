@@ -32,6 +32,12 @@ figure.v{margin:0;background:#FFFDF8;border:1px solid #eee;border-top:4px solid 
 figure.v video{width:100%;aspect-ratio:9/16;border-radius:8px;background:#F7F1E3;display:block}
 figure.v figcaption{margin-top:10px;font-size:15px;line-height:1.6;color:#666}
 figure.v figcaption b{color:#2b2b2b;font-size:16px}
+.group{margin:14px 0 0;color:var(--c);font-weight:700;font-size:16px;letter-spacing:2px}
+.group span{font-weight:400;color:#888;font-size:14px;letter-spacing:0}
+.picker a.wip{border-style:dashed;color:#999;border-color:#bbb}
+.picker a.wip.on{background:#bbb;color:#fff}
+.book p.note{color:#888;font-size:14px;margin:6px 0 0}
+.book p.soon{margin:14px 0 4px;color:#999;font-size:16px;letter-spacing:2px}
 .js section.cat:not(.show),.js .book:not(.show){display:none}
 footer{text-align:center;color:#999;padding:24px;font-size:14px}
 @media(max-width:600px){h1{font-size:32px;letter-spacing:4px}.c-head h2{font-size:26px}section.cat{padding:20px 14px}.book{padding:16px 12px}.videos{grid-template-columns:1fr;justify-items:center}figure.v{width:100%;max-width:360px;box-sizing:border-box}}
@@ -39,7 +45,7 @@ footer{text-align:center;color:#999;padding:24px;font-size:14px}
 <script>document.documentElement.className+=' js'</script>
 </head><body>
 <header><h1>聆聽主話</h1><p class="lead">三分鐘陪你讀聖經。每段短片都有中文與英文版本，先選舊約、新約或專題，再選要看的書卷或主題。</p><a class="back" href="../">← 回首頁</a></header>
-<nav class="cats"><a href="#ot" data-cat="ot">舊約<span>1</span></a><a href="#nt" data-cat="nt">新約<span>2</span></a><a href="#topics" data-cat="topics">專題<span>1</span></a></nav>
+<nav class="cats"><a href="#ot" data-cat="ot">舊約<span>1</span></a><a href="#nt" data-cat="nt">新約<span>14</span></a><a href="#topics" data-cat="topics">專題<span>1</span></a></nav>
 <main>
 
 <!-- 新增書卷或專題：在對應的 section 裡複製一個 <div class="book">（id 不可重複），再在該 section 的 .picker 加一個 <a href="#新id">，並更新上方 nav 的數字與首頁卡片 -->
@@ -61,7 +67,38 @@ footer{text-align:center;color:#999;padding:24px;font-size:14px}
 
 <section class="cat nt" id="nt">
 <div class="c-head"><h2>新約</h2><span class="en">New Testament</span></div>
-<div class="picker"><a href="#philippians">腓立比書</a><a href="#thessalonians">帖撒羅尼迦前後書</a></div>
+<p class="group">保羅的十四封書信 <span>（灰色為製作中）</span></p>
+<div class="picker"><a href="#romans" class="wip">羅馬書</a><a href="#1-corinthians" class="wip">哥林多前書</a><a href="#2-corinthians" class="wip">哥林多後書</a><a href="#galatians" class="wip">加拉太書</a><a href="#ephesians" class="wip">以弗所書</a><a href="#philippians">腓立比書</a><a href="#colossians" class="wip">歌羅西書</a><a href="#1-thessalonians">帖撒羅尼迦前書</a><a href="#2-thessalonians">帖撒羅尼迦後書</a><a href="#1-timothy" class="wip">提摩太前書</a><a href="#2-timothy" class="wip">提摩太後書</a><a href="#titus" class="wip">提多書</a><a href="#philemon" class="wip">腓利門書</a><a href="#hebrews" class="wip">希伯來書</a></div>
+
+<div class="book wip" id="romans">
+<h3>羅馬書</h3>
+<p class="en-title">Romans</p>
+<p class="soon">製作中，敬請期待</p>
+</div>
+
+<div class="book wip" id="1-corinthians">
+<h3>哥林多前書</h3>
+<p class="en-title">1 Corinthians</p>
+<p class="soon">製作中，敬請期待</p>
+</div>
+
+<div class="book wip" id="2-corinthians">
+<h3>哥林多後書</h3>
+<p class="en-title">2 Corinthians</p>
+<p class="soon">製作中，敬請期待</p>
+</div>
+
+<div class="book wip" id="galatians">
+<h3>加拉太書</h3>
+<p class="en-title">Galatians</p>
+<p class="soon">製作中，敬請期待</p>
+</div>
+
+<div class="book wip" id="ephesians">
+<h3>以弗所書</h3>
+<p class="en-title">Ephesians</p>
+<p class="soon">製作中，敬請期待</p>
+</div>
 
 <div class="book" id="philippians">
 <h3>腓立比書</h3>
@@ -73,14 +110,62 @@ footer{text-align:center;color:#999;padding:24px;font-size:14px}
 </div>
 </div>
 
-<div class="book" id="thessalonians">
-<h3>帖撒羅尼迦前後書</h3>
-<p class="en-title">1 &amp; 2 Thessalonians</p>
+<div class="book wip" id="colossians">
+<h3>歌羅西書</h3>
+<p class="en-title">Colossians</p>
+<p class="soon">製作中，敬請期待</p>
+</div>
+
+<div class="book" id="1-thessalonians">
+<h3>帖撒羅尼迦前書</h3>
+<p class="en-title">1 Thessalonians</p>
 <p class="desc">保羅寫給一個才建立不久的年輕召會的兩封信：他什麼時候到帖撒羅尼迦、信在哪裡寫的、這是怎樣的一座城，以及兩封書信的啟示。</p>
+<p class="note">這段影片是帖撒羅尼迦前後書合在一起講解（也可點「帖撒羅尼迦後書」）。</p>
 <div class="videos">
 <figure class="v"><video controls playsinline preload="metadata" poster="../bible-3min/videos/thessalonians-zh.jpg"><source src="../bible-3min/videos/thessalonians-zh.mp4" type="video/mp4"></video><figcaption><b>中文版</b><br>約 3 分鐘</figcaption></figure>
 <figure class="v"><video controls playsinline preload="metadata" poster="../bible-3min/videos/thessalonians-en.jpg"><source src="../bible-3min/videos/thessalonians-en.mp4" type="video/mp4"></video><figcaption><b>English</b><br>About 3 minutes</figcaption></figure>
 </div>
+</div>
+
+<div class="book" id="2-thessalonians">
+<h3>帖撒羅尼迦後書</h3>
+<p class="en-title">2 Thessalonians</p>
+<p class="desc">保羅寫給一個才建立不久的年輕召會的兩封信：他什麼時候到帖撒羅尼迦、信在哪裡寫的、這是怎樣的一座城，以及兩封書信的啟示。</p>
+<p class="note">這段影片是帖撒羅尼迦前後書合在一起講解（也可點「帖撒羅尼迦前書」）。</p>
+<div class="videos">
+<figure class="v"><video controls playsinline preload="metadata" poster="../bible-3min/videos/thessalonians-zh.jpg"><source src="../bible-3min/videos/thessalonians-zh.mp4" type="video/mp4"></video><figcaption><b>中文版</b><br>約 3 分鐘</figcaption></figure>
+<figure class="v"><video controls playsinline preload="metadata" poster="../bible-3min/videos/thessalonians-en.jpg"><source src="../bible-3min/videos/thessalonians-en.mp4" type="video/mp4"></video><figcaption><b>English</b><br>About 3 minutes</figcaption></figure>
+</div>
+</div>
+
+<div class="book wip" id="1-timothy">
+<h3>提摩太前書</h3>
+<p class="en-title">1 Timothy</p>
+<p class="soon">製作中，敬請期待</p>
+</div>
+
+<div class="book wip" id="2-timothy">
+<h3>提摩太後書</h3>
+<p class="en-title">2 Timothy</p>
+<p class="soon">製作中，敬請期待</p>
+</div>
+
+<div class="book wip" id="titus">
+<h3>提多書</h3>
+<p class="en-title">Titus</p>
+<p class="soon">製作中，敬請期待</p>
+</div>
+
+<div class="book wip" id="philemon">
+<h3>腓利門書</h3>
+<p class="en-title">Philemon</p>
+<p class="soon">製作中，敬請期待</p>
+</div>
+
+<div class="book wip" id="hebrews">
+<h3>希伯來書</h3>
+<p class="en-title">Hebrews</p>
+<p class="soon">製作中，敬請期待</p>
 </div>
 </section>
 
@@ -106,11 +191,12 @@ footer{text-align:center;color:#999;padding:24px;font-size:14px}
   var cats=[].slice.call(document.querySelectorAll('section.cat'));
   function pauseAll(){[].forEach.call(document.querySelectorAll('video'),function(v){v.pause()})}
   function show(id){
+    if(id==='thessalonians')id='1-thessalonians';
     var cat=null,book=null,el=id&&document.getElementById(id);
     if(el&&el.classList.contains('cat')){cat=el}
     else if(el&&el.classList.contains('book')){book=el;cat=el.closest('section.cat')}
     if(!cat)cat=cats[0];
-    if(!book)book=cat.querySelector('.book');
+    if(!book)book=cat.querySelector('.book:not(.wip)')||cat.querySelector('.book');
     pauseAll();
     cats.forEach(function(c){c.classList.toggle('show',c===cat)});
     [].forEach.call(cat.querySelectorAll('.book'),function(b){b.classList.toggle('show',b===book)});
