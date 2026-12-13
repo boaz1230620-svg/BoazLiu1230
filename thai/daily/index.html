@@ -73,7 +73,8 @@ section[hidden]{display:none}
   <button class="tab" role="tab" data-t="review" aria-selected="false">複習</button>
   <button class="tab" role="tab" data-t="road" aria-selected="false">路線圖</button>
 </nav>
-<div class="warn" id="ttsWarn">這個瀏覽器找不到泰語語音。iPhone／iPad 請到「設定 › 輔助使用 › 朗讀內容 › 聲音」下載泰語語音；電腦請改用 Chrome 或 Edge 開啟。</div>
+<p class="vstat" id="vstat">🔊 正在找泰語語音…</p><p class="note" style="margin:4px 0 0">沒聲音時：<a id="gtLink" href="https://translate.google.com/?sl=th&tl=zh-TW" style="color:var(--pine)">用 Google 翻譯聽剛才點的那句 ↗</a></p>
+<div class="warn" id="ttsWarn" hidden>這個瀏覽器找不到泰語語音。iPhone／iPad 請到「設定 › 輔助使用 › 朗讀內容 › 聲音」下載泰語語音；電腦請改用 Chrome 或 Edge 開啟。</div>
 
 <style>
 h2{font-size:20px;margin:26px 0 10px}
@@ -103,6 +104,7 @@ td .w{font-size:18px}
 .chk input{width:22px;height:22px;accent-color:var(--pine)}
 .due{display:flex;gap:8px;flex-wrap:wrap}
 .note{font-size:14px;color:var(--soft)}
+.vstat{font-size:14px;margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--chip)}.vstat.ok{color:var(--pine)}.vstat.bad{color:var(--red);line-height:1.7}
 .warn{display:none;background:var(--chip);padding:10px 14px;border-radius:10px;font-size:14px;margin-top:10px}
 .phase{display:grid;grid-template-columns:5.5em 1fr;gap:6px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .phase b{font-size:15px}.phase.cur b{color:var(--red)}
@@ -280,20 +282,37 @@ const todayN = Math.floor((new Date(new Date().getFullYear(),new Date().getMonth
 let cur = Math.min(Math.max(1, todayN), MAXDAY);
 const phaseOf = n => PHASES.find(p => n>=p.from && n<=p.to) || PHASES[0];
 
-/* speech: the browser's Thai voice */
-let thVoice = null, voicesLoaded = false;
-const pickVoice = () => { try{ const vs = speechSynthesis.getVoices(); if (vs.length) voicesLoaded = true; thVoice = vs.find(v=>/^th/i.test(v.lang)) || null; }catch(e){} };
-if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+/* speech: the device's Thai voice (no recorded audio) */
+let thVoice = null, voicesLoaded = false, lastU = null, lastText = '';
+const pickVoice = () => { try{ const vs = speechSynthesis.getVoices(); if (vs.length) voicesLoaded = true;
+  const th = vs.filter(v=>/^th(-|_|$)/i.test(v.lang));
+  thVoice = th.find(v=>/premwadee|niwat|kanya|google/i.test(v.name)) || th[0] || null; voiceStatus(); }catch(e){} };
+function voiceStatus(){
+  const el = $('vstat'); if (!el) return;
+  if (!('speechSynthesis' in window)) { el.innerHTML = '🔇 這個瀏覽器不能朗讀。請用 Safari（iPhone）或 Chrome（Android／電腦）開啟。'; el.className='vstat bad'; return; }
+  if (!voicesLoaded) { el.textContent = '🔊 正在找泰語語音…點任何泰文試試看。'; el.className='vstat'; return; }
+  if (thVoice) { el.textContent = `🔊 泰語語音：${thVoice.name}`; el.className='vstat ok'; return; }
+  el.innerHTML = '🔇 這台裝置沒有泰語語音，所以沒有聲音。<br><b>iPhone／iPad</b>：設定 › 輔助使用 › 朗讀與語音內容 › 聲音 › 泰文 › 下載 Kanya。<br><b>Android</b>：設定 › 系統 › 語言 › 文字轉語音 › Google 語音引擎 › 安裝語音資料 › 泰文。<br>下載完重新打開 App。暫時可以點下面的「用 Google 翻譯聽」。';
+  el.className='vstat bad';
+}
+if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; setTimeout(pickVoice, 800); setTimeout(()=>{ voicesLoaded = true; pickVoice(); }, 2500); }
 function say(text, rate, el, cb){
   const done = () => { if (el) el.classList.remove('say'); if (cb) cb(); };
-  if (!('speechSynthesis' in window)) { $('ttsWarn').style.display='block'; done(); return; }
-  if (voicesLoaded && !thVoice) $('ttsWarn').style.display='block';
+  text = text.replace(/[!?.,]/g,''); lastText = text;
+  const gt = $('gtLink'); if (gt) gt.href = 'https://translate.google.com/?sl=th&tl=zh-TW&op=translate&text=' + encodeURIComponent(text);
+  if (!('speechSynthesis' in window)) { voiceStatus(); done(); return; }
   try{
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text.replace(/[!?.,]/g,'')); u.lang='th-TH'; u.rate = (rate||1)*0.85; if (thVoice) u.voice = thVoice;
-    if (el) el.classList.add('say');
-    u.onend = u.onerror = done; speechSynthesis.speak(u);
-  }catch(e){ $('ttsWarn').style.display='block'; done(); }
+    if (!thVoice) pickVoice();
+    const go = () => {
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'th-TH'; u.rate = (rate||1)*0.85; if (thVoice) u.voice = thVoice;
+      lastU = u; // keep a reference: some browsers drop an utterance that is garbage-collected
+      if (el) el.classList.add('say');
+      u.onend = u.onerror = () => { lastU = null; done(); };
+      speechSynthesis.speak(u);
+      if (speechSynthesis.paused) speechSynthesis.resume();
+    };
+    if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(go, 120); } else go();
+  }catch(e){ voiceStatus(); done(); }
 }
 /* Thai has no spaces between words: build the sentence from its word list, keep the spaces that mark pauses */
 function words(s){
