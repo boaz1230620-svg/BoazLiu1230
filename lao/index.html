@@ -11,10 +11,15 @@ section{margin-bottom:48px}h2{font-size:28px;border-left:6px solid #86641A;paddi
 .tbl td.lao{font-size:18px}.tbl td.phon{color:#555}
 footer{text-align:center;color:#999;padding:24px;font-size:14px;line-height:1.8}
 @media(max-width:600px){h1{font-size:32px}.tbl td,.tbl th{font-size:14px;padding:10px}}
+.say{border:1px solid #E8B84B;background:#FFF6DE;color:#86641A;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer;margin-right:8px;vertical-align:middle;flex:none}
+.say.on{background:#E8B84B;color:#fff}td.lao{white-space:nowrap}td.lao .t{white-space:normal}
+.bar{position:sticky;top:0;z-index:5;background:#FFFDF5;padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #f0e9d6;margin-bottom:16px}
+.bar button,.bar select{border:1px solid #E8B84B;background:#fff;color:#86641A;border-radius:18px;padding:6px 14px;font-size:15px;cursor:pointer}
+tr.playing td{background:#FFF6DE}
 </style></head><body>
 <header><h1>寮語</h1><p class="lead">人生的奧祕中文寮文對照句子：中文、寮語原文、英文發音標示、中文近似音，共 61 句。</p></header>
 <main><p style="margin:0 0 16px"><a href="../" style="color:#86641A;text-decoration:none">← 回首頁</a></p>
-<section><h2>第一部分</h2><div class="wrap"><table class="tbl"><thead><tr><th>中文意義</th><th>寮語原文</th><th>英文發音標示</th><th>中文/注音近似音</th></tr></thead><tbody>
+<div class="bar"><button id="all">▶ 全部播放</button><button id="stop">■ 停止</button><label style="color:#555">速度 <select id="rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></label><label style="color:#555"><input type="checkbox" id="rep"> 每句重複 2 次</label></div><section><h2>第一部分</h2><div class="wrap"><table class="tbl"><thead><tr><th>中文意義</th><th>寮語原文</th><th>英文發音標示</th><th>中文/注音近似音</th></tr></thead><tbody>
 <tr><td>人生的奧祕</td><td class="lao">ຄວາມລີ້ລັບແຫ່ງຊີວິດມະນຸດ</td><td class="phon">Khouam-Lee-Lap-Haeng-See-Vit-Ma-Nut</td><td class="phon">狂-利-蠟-橫-夕-V-嘛-努</td></tr>
 <tr><td>(創世記一26上)</td><td class="lao">(ປະຖົມມະການ 1:26)</td><td class="phon">Pa-Thom-Ma-Kan-Boti-Neung-Koti-Sao-Hok</td><td class="phon">巴-統-嘛-甘-波踢能-摳踢韶厚</td></tr>
 <tr><td>「神說，</td><td class="lao">&quot;ແລ້ວພຣະເຈົ້າກ່າວວ່າ</td><td class="phon">Laeo-Phra-Chao-Kao-Va</td><td class="phon">啪照-告-哇</td></tr>
@@ -28,7 +33,7 @@ footer{text-align:center;color:#999;padding:24px;font-size:14px;line-height:1.8}
 <tr><td>體</td><td class="lao">ກາຍ</td><td class="phon">Kay</td><td class="phon">蓋</td></tr>
 </tbody></table></div></section>
 <section><h2>第二部分</h2><div class="wrap"><table class="tbl"><thead><tr><th>中文意義</th><th>寮語原文</th><th>英文發音標示</th><th>中文/注音近似音</th></tr></thead><tbody>
-<tr><td>神要進到人的靈裡，</td><td class="lao">ພຣະເຈົ້າຕ້ອງການເຂົ້າສູ່ພາຍໃນວິນຍานມະນຸດ</td><td class="phon">Phra-Chao-Tong-Kan-Khao-Sou-Phay-Nai-Vin-Yan-Ma-Nut</td><td class="phon">啪照-棟甘-考速-拍耐-Vin央-嘛怒</td></tr>
+<tr><td>神要進到人的靈裡，</td><td class="lao">ພຣະເຈົ້າຕ້ອງການເຂົ້າສູ່ພາຍໃນວິນຍານມະນຸດ</td><td class="phon">Phra-Chao-Tong-Kan-Khao-Sou-Phay-Nai-Vin-Yan-Ma-Nut</td><td class="phon">啪照-棟甘-考速-拍耐-Vin央-嘛怒</td></tr>
 <tr><td>作人的內容，</td><td class="lao">ເພື່ອເປັນເນື້ອຫາສາລະ</td><td class="phon">Pheua-Pen-Neua-Ha-San-La</td><td class="phon">撇痾邊-內哈撒拉</td></tr>
 <tr><td>成為人的滿足。</td><td class="lao">ແລະຄວາມອີ່ມໃຈຂອງມະນຸດ</td><td class="phon">Lae-Khouam-Im-Chai-Khong-Ma-Nut</td><td class="phon">類-框印宅-空嘛怒</td></tr>
 <tr><td>帖撒羅尼迦前書五23</td><td class="lao">(1 ເທຊະໂລນິກ 5:23)</td><td class="phon">Neung-Tay-Sa-Lo-Nik-Ha-Sao-Sam</td><td class="phon">能-得-撒-洛-尼-哈-勺裳</td></tr>
@@ -85,4 +90,22 @@ footer{text-align:center;color:#999;padding:24px;font-size:14px;line-height:1.8}
 <tr><td>作為生命</td><td class="lao">ເປັນຊີວິດ</td><td class="phon">Pen-See-Vit</td><td class="phon">邊-夕-Ｖ</td></tr>
 <tr><td>和我的救主</td><td class="lao">ແລະພຣະຜູ້ຊ່ວຍຂອງຂ້າພະເຈົ້າ</td><td class="phon">Lae-Phra-Phu-Suay-Khong-Kha-Pha-Chao</td><td class="phon">萊-啪布-摔-空-咔-帕-照</td></tr>
 </tbody></table></div></section>
-</main><footer>內容取自試算表「人生的奧祕寮語中文」，原文與發音標示依原表呈現。</footer></body></html>
+</main><footer>內容取自試算表「人生的奧祕寮語中文」，原文與發音標示依原表呈現。</footer><script>
+(function(){
+var cells=[].slice.call(document.querySelectorAll('td.lao')),a=new Audio(),q=[],cur=null;
+function pad(n){return n<10?'0'+n:''+n}
+cells.forEach(function(td,i){var b=document.createElement('button');b.className='say';b.textContent='🔊';b.title='播放';
+ var t=document.createElement('span');t.className='t';while(td.firstChild)t.appendChild(td.firstChild);td.appendChild(b);td.appendChild(t);
+ b.onclick=function(){auto=false;times=0;play(i)}});
+function mark(i){document.querySelectorAll('.say.on').forEach(function(x){x.classList.remove('on')});document.querySelectorAll('tr.playing').forEach(function(x){x.classList.remove('playing')});
+ if(i!=null){cells[i].querySelector('.say').classList.add('on');var tr=cells[i].parentNode;tr.classList.add('playing');if(q.length||auto)tr.scrollIntoView({block:'center',behavior:'smooth'})}}
+var auto=false,times=0;
+function play(i){cur=i;a.src='audio/'+pad(i+1)+'.mp3';a.playbackRate=+document.getElementById('rate').value;mark(i);a.play()}
+a.onended=function(){var rep=document.getElementById('rep').checked;
+ if(rep&&times<1){times++;setTimeout(function(){play(cur)},500);return}times=0;
+ if(auto&&cur<cells.length-1){setTimeout(function(){play(cur+1)},700)}else{auto=false;mark(null)}};
+document.getElementById('all').onclick=function(){auto=true;times=0;play(cur!=null&&cur<cells.length-1?cur:0)};
+document.getElementById('stop').onclick=function(){auto=false;times=0;a.pause();mark(null)};
+document.getElementById('rate').onchange=function(){a.playbackRate=+this.value};
+})();
+</script></body></html>
