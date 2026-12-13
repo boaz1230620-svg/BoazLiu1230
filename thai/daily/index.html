@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#86641a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="每日十句泰語">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>每日十句泰語</title>
+<meta name="claude:search" content="每日十句泰語是一個每天學十句泰語的口說練習 app，分生活用語與召會生活用語。每句有泰文、羅馬拼音、聲調說明、逐詞解釋、造句階梯、五步跟讀練習與小插圖，點泰文就能聽發音。另有自測、已會句型、間隔複習與半年路線圖，像一本口袋泰語會話手冊。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: a temple-gold study card — each day is a card, each sentence a line you tap to hear
+   COLOUR: warm paper / ink, gold-brown seal (the site's Thai colour), teal support */
+:root{color-scheme:light dark;--bg:light-dark(#f8f3e8,#15130e);--card:light-dark(#fffdf6,#201d16);--ink:light-dark(#1d1a14,#efe9dc);--soft:light-dark(#6b6253,#a39b8b);--line:light-dark(#e5dcc8,#37322a);--red:light-dark(#86641a,#e0b75a);--pine:light-dark(#1f6f78,#6fc0c8);--chip:light-dark(#f2ead8,#2b271f);--hl:light-dark(#ffe45c,#8f7a12);--hlbg:light-dark(#fff6c2,#3a3315)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.th{font-family:"Noto Sans Thai Looped","Noto Sans Thai",Tahoma,"Leelawadee UI",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) calc(80px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+header{padding:28px 0 16px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.seal{width:104px;height:104px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;line-height:1.05;box-shadow:0 6px 18px light-dark(#86641a33,#0006);transform:rotate(-3deg)}
+.seal b{font-size:44px;display:block;font-weight:700}.seal small{font-size:13px;letter-spacing:.04em}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--soft);font-size:14px;margin:0}
+.strip{display:flex;gap:2px;margin:14px 0 4px;height:10px}.strip i{flex:1;background:var(--line);border-radius:2px}.strip i.on{background:var(--pine)}.strip i.now{background:var(--red)}
+.daynav{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.btn:focus-visible,.tab:focus-visible,.w:focus-visible,.play:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:default}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 -16px;padding:6px 16px;overflow-x:auto}
+.tab{flex:none;min-height:44px;padding:0 14px;border:0;background:none;border-bottom:3px solid transparent;color:var(--soft)}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--red);font-weight:700}
+section[hidden]{display:none}
+</style>
+<header>
+  <div class="seal" aria-live="polite"><div><small>DAY</small><b id="dayNum">1</b><small>/ 180</small></div></div>
+  <div>
+    <h1 id="dayTitle">每日十句泰語</h1>
+    <p class="sub" id="daySub">階段 1・初級鞏固</p>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <div class="daynav">
+      <button class="btn" id="prev">← 前一天</button>
+      <button class="btn" id="next">後一天 →</button>
+      <span class="note" id="todayNote"></span>
+      <a class="back" href="../" id="backLink">← 泰語學習</a>
+    </div>
+  </div>
+</header>
+<style>
+.inst{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--chip);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:14px}
+.inst.on{display:flex}.inst b{color:var(--red)}.inst .btn{min-height:40px}
+.back{font-size:14px;color:var(--pine);text-decoration:none}
+</style>
+<div class="inst" id="inst"><span id="instTxt"></span><button class="btn" id="instBtn" hidden>📲 安裝到手機</button><button class="btn" id="instX" aria-label="關閉">✕</button></div>
+<nav class="tabs" role="tablist">
+  <button class="tab" role="tab" data-t="today" aria-selected="true">今日十句</button>
+  <button class="tab" role="tab" data-t="quiz" aria-selected="false">自測</button>
+  <button class="tab" role="tab" data-t="patterns" aria-selected="false">已會句型</button>
+  <button class="tab" role="tab" data-t="review" aria-selected="false">複習</button>
+  <button class="tab" role="tab" data-t="road" aria-selected="false">路線圖</button>
+</nav>
+<div class="warn" id="ttsWarn">這個瀏覽器找不到泰語語音。iPhone／iPad 請到「設定 › 輔助使用 › 朗讀內容 › 聲音」下載泰語語音；電腦請改用 Chrome 或 Edge 開啟。</div>
+
+<style>
+h2{font-size:20px;margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.top{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:13px;color:var(--soft)}
+.play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--pine);color:#fff;font-size:18px}
+.play.slow{background:var(--chip);color:var(--ink);font-size:12px}
+.sent{font-size:24px;line-height:1.7;margin:0}
+.w{border:0;background:none;padding:2px 2px;margin:0;border-radius:6px;font:inherit}
+.w:hover,.w.say{background:var(--chip)}
+.zh{font-weight:500;margin:4px 0 0}.rom{color:var(--soft);font-size:14px;margin:2px 0 0;font-style:italic}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--chip);margin:10px 0 0}
+.tag.ch{color:var(--red)}
+mark.hl{background:linear-gradient(transparent 45%,var(--hl) 45%);color:inherit;padding:0 1px;border-radius:2px}
+.wt{width:100%;margin:6px 0 10px;font-size:14px}.wt td{padding:6px 4px;vertical-align:top}.wt tr.core td{background:var(--hlbg)}.wt .gt{color:var(--soft);font-size:12.5px}.wt .w{font-size:18px}
+.legend{font-size:13px;color:var(--soft);margin:6px 0 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--pine);font-weight:500;min-height:32px}
+details ul{margin:6px 0 0;padding-left:20px}
+.cmp{border-left:4px solid var(--red);background:var(--card);padding:12px 16px;border-radius:0 12px 12px 0;margin:12px 0}
+.cmp b{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--soft);font-weight:500}
+td .w{font-size:18px}
+.mast{min-width:44px;min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.chk label{display:flex;gap:10px;align-items:center;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--pine)}
+.due{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--soft)}
+.warn{display:none;background:var(--chip);padding:10px 14px;border-radius:10px;font-size:14px;margin-top:10px}
+.phase{display:grid;grid-template-columns:5.5em 1fr;gap:6px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.phase b{font-size:15px}.phase.cur b{color:var(--red)}
+.phase p{margin:0;font-size:14px}
+textarea{width:100%;min-height:80px;font:16px/1.6 "Noto Sans Thai Looped","Noto Sans TC",sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.gold{background:var(--red);color:#fff;border:0}.gold .sent{font-size:28px}.gold .zh,.gold .note,.gold .rom{color:#fffd}.gold .play{background:#fff;color:#86641a}
+.gold .lbl{font-size:13px;letter-spacing:.08em;opacity:.85;margin:0 0 6px}
+.fs{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.fs-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fs-h b{color:var(--pine)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.step{min-height:40px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.step[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.step.done:not([aria-pressed=true])::after{content:" ✓";color:var(--pine)}
+.stage{background:var(--chip);border-radius:12px;padding:12px 14px;font-size:15px}
+.stage .sent{font-size:22px}.stage p{margin:4px 0}
+.stage .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ladder{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.ladder li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.ladder li::before{content:"▸";color:var(--pine)}
+.ladder .w{font-size:18px}.ladder .note{font-size:13px}
+.card.hidek .sent,.card.hidek .rom{filter:blur(7px);user-select:none}
+.card.hidez .zh{filter:blur(7px)}
+.tip{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}.tip .x{color:var(--soft);text-decoration:line-through}.tip .o{color:var(--pine);font-weight:700}
+.tones{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tones span{font-size:13px;padding:2px 8px;border-radius:8px;background:var(--chip)}
+@media(max-width:600px){.seal{width:84px;height:84px}.seal b{font-size:34px}.sent{font-size:22px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--soft)}}
+.scene{display:block;width:100%;max-width:420px;height:auto;margin:0 auto 12px;border-radius:12px;border:1px solid var(--line)}
+</style>
+<section id="today"></section>
+<section id="quiz" hidden></section>
+<section id="patterns" hidden></section>
+<section id="review" hidden></section>
+<section id="road" hidden></section>
+</div>
+
+<script>
+{
+const START = new Date(2026, 11, 13);
+const PHASES = [
+ {n:1,from:1,to:30,name:'初級鞏固',lv:'CEFR A1–A2',g:'句尾 ครับ/ค่ะ/คะ、ไม่、ไหม、จะ、แล้ว、อยาก、กำลัง、ได้、เคย、กัน/ด้วยกัน、แต่、ที่（在）',c:'迎接聖徒、聚會時間、呼求主名、簡單禱告'},
+ {n:2,from:31,to:60,name:'初中級銜接',lv:'CEFR A2→B1',g:'ถ้า…ก็、เพราะ…จึง、ตั้งแต่、ต้อง、ควร、ให้、關係詞 ที่、เลย、กว่า／ที่สุด、量詞',c:'接待聖徒、愛筵、交通近況、讀經'},
+ {n:3,from:61,to:90,name:'中級',lv:'CEFR B1',g:'被動 ถูก/โดน、ทำให้、เพื่อ、ว่า（轉述）、คงจะ、เกือบ、ยิ่ง…ยิ่ง、…มา／ไป（趨向）',c:'轉述信息、分享、福音邀約'},
+ {n:4,from:91,to:120,name:'中高級',lv:'CEFR B1→B2',g:'แม้ว่า…ก็、ทั้งที่、ไม่เพียงแต่…แต่ยัง、กลับ、เสีย、王室語與敬語入門',c:'見證、特會訓練、照顧新人'},
+ {n:5,from:121,to:150,name:'高級',lv:'CEFR B2',g:'書面語 ซึ่ง、อันเป็น、ดังนั้น、อย่างไรก็ตาม、成語 สำนวน',c:'申言、職事信息摘要'},
+ {n:6,from:151,to:180,name:'頂級',lv:'CEFR C1',g:'正式演講句式、抽象詞彙、論述文寫作',c:'信息講論、真理交通、正式致詞'}
+];
+// s: k 泰文（空格＝語段停頓）, w 逐詞 [詞, 解釋, 詞性, 核心?, 拼音], l 造句階梯, a 對話 A 句, z 中文, r 拼音, p 句型, t 類別, e 說明
+const DAYS = {
+ 1:{title:'初級的自信起步',
+  gold:{i:2,why:'開啟話題最好用的一句。把「這個週末」換掉，就能問 คืนนี้อยากทำอะไร（今晚想做什麼？）、อยากกินอะไร（想吃什麼？）。'},
+  mine:['用 อยาก＋動詞 或 V＋กันไหม 寫一句自己的句子','เช่น: พรุ่งนี้อยากไปประชุมด้วยกันไหม'],
+  s:[
+  {k:'วันนี้อากาศดีมาก',z:'今天天氣很好。',r:'wan-níi aa-kàat dii mâak',p:'N＋形容詞＋มาก',t:'生活',
+   w:[['วันนี้','今天','時間名詞',0,'wan-níi'],['อากาศ','天氣','名詞',0,'aa-kàat'],['ดี','好（形容詞直接當謂語，不需要「是」）','形容詞',1,'dii'],['มาก','很、非常（放在形容詞後面）','副詞',1,'mâak']],
+   l:[['ดี','好'],['ดีมาก','很好'],['อากาศดีมาก','天氣很好'],['วันนี้อากาศดีมาก','今天天氣很好']],a:['วันนี้อากาศเป็นยังไง','今天天氣怎麼樣？'],
+   e:['泰語形容詞直接當謂語：อากาศดี＝天氣好，中間不加 เป็น（是）。','程度副詞放在形容詞「後面」：ดีมาก＝很好，順序和中文相反。','聲調：ดี 中平調；มาก 降調（低音子音＋長母音＋清尾 k）。','對人說話時句尾加 ครับ（男）／ค่ะ（女）：วันนี้อากาศดีมากครับ。']},
+  {k:'เมื่อวานผมกินข้าวกับเพื่อน',z:'昨天我和朋友吃飯。',r:'mʉ̂a-waan phǒm kin khâao kàp phʉ̂an',p:'時間詞表過去（動詞不變化）',t:'生活',
+   w:[['เมื่อวาน','昨天','時間名詞',1,'mʉ̂a-waan'],['ผม','我（男性自稱）','代名詞',0,'phǒm'],['กิน','吃','動詞',1,'kin'],['ข้าว','飯','名詞',0,'khâao'],['กับ','和、跟','介詞',0,'kàp'],['เพื่อน','朋友','名詞',0,'phʉ̂an']],
+   l:[['กินข้าว','吃飯'],['กินข้าวกับเพื่อน','和朋友吃飯'],['ผมกินข้าวกับเพื่อน','我和朋友吃飯'],['เมื่อวานผมกินข้าวกับเพื่อน','昨天我和朋友吃飯']],a:['เมื่อวานทำอะไรครับ','昨天做了什麼？'],
+   e:['泰語動詞沒有時態變化：有 เมื่อวาน（昨天）就知道是過去。','กินข้าว 字面是「吃米飯」，就是「吃飯、用餐」。','女生說：เมื่อวานฉันกินข้าวกับเพื่อนค่ะ。','發音：ข้าว（飯，降調）和 ขาว（白，升調）要分清楚。']},
+  {k:'เสาร์อาทิตย์นี้อยากทำอะไร',z:'這個週末想做什麼？',r:'sǎo-aa-thít níi yàak tham à-rai',p:'อยาก＋V（想要…）',t:'生活',
+   w:[['เสาร์อาทิตย์','週末（星期六、日）','名詞',0,'sǎo-aa-thít'],['นี้','這（放在名詞後）','指示詞',0,'níi'],['อยาก','想要','助動詞',1,'yàak'],['ทำ','做','動詞',1,'tham'],['อะไร','什麼（放在句尾）','疑問詞',1,'à-rai']],
+   l:[['ทำ','做'],['ทำอะไร','做什麼'],['อยากทำอะไร','想做什麼'],['เสาร์อาทิตย์นี้อยากทำอะไร','這週末想做什麼']],a:['เสาร์อาทิตย์นี้ผมว่างครับ','這個週末我有空。'],
+   e:['อยาก＋動詞＝想要做…：อยากกิน（想吃）、อยากไป（想去）。','疑問詞 อะไร 留在原位（句尾），語序和陳述句一樣。','นี้ 放在名詞後面：เสาร์อาทิตย์นี้＝這個週末。','問長輩可加稱呼和句尾：พี่อยากทำอะไรครับ。']},
+  {k:'ไปดื่มกาแฟกันไหม',z:'要不要一起去喝咖啡？',r:'pai dʉ̀ʉm kaa-fɛɛ kan mǎi',p:'V＋กันไหม（要不要一起…）',t:'生活',
+   w:[['ไป','去','動詞',0,'pai'],['ดื่ม','喝','動詞',0,'dʉ̀ʉm'],['กาแฟ','咖啡','名詞',0,'kaa-fɛɛ'],['กัน','一起、彼此','副詞',1,'kan'],['ไหม','嗎（是非問句）','疑問語氣詞',1,'mǎi']],
+   l:[['ดื่มกาแฟ','喝咖啡'],['ไปดื่มกาแฟ','去喝咖啡'],['ไปดื่มกาแฟกัน','一起去喝咖啡'],['ไปดื่มกาแฟกันไหม','要不要一起去喝咖啡？']],a:['เหนื่อยจังเลย','好累喔。'],
+   e:['V＋กันไหม：要不要一起…？最常用的邀約句。答應：ไปสิ（走啊）；婉拒：ไม่เป็นไร ขอบคุณ。','泰語動詞可以直接連用：ไป＋ดื่ม＝去喝。','ไหม 口語常唸成高調 [mái]，寫法不變。','ดื่ม 較正式，口語也常說 กินกาแฟ。']},
+  {k:'พรุ่งนี้ผมจะตื่นเช้า',z:'明天我會早起。',r:'phrûng-níi phǒm cà tʉ̀ʉn cháao',p:'จะ＋V（將要）',t:'生活',
+   w:[['พรุ่งนี้','明天','時間名詞',0,'phrûng-níi'],['ผม','我（男）','代名詞',0,'phǒm'],['จะ','將、會（未來）','助動詞',1,'cà'],['ตื่น','醒、起床','動詞',1,'tʉ̀ʉn'],['เช้า','早','形容詞',0,'cháao']],
+   l:[['ตื่น','起床'],['ตื่นเช้า','早起'],['จะตื่นเช้า','會早起'],['พรุ่งนี้ผมจะตื่นเช้า','明天我會早起']],a:['พรุ่งนี้เช้ามีประชุมใช่ไหม','明天早上有聚會對吧？'],
+   e:['จะ＋動詞＝將要、會（未來、打算）。有 พรุ่งนี้ 時可省略，加上語意更清楚。','ตื่นเช้า＝早起；ตื่นสาย＝晚起。','女生說：พรุ่งนี้ฉันจะตื่นเช้าค่ะ。','發音：จะ 低調短音 [cà]，口語常唸得很輕。']},
+  {k:'พี่ครับ ยินดีต้อนรับครับ',z:'弟兄（姊妹），歡迎歡迎！',r:'phîi khráp, yin-dii tɔ̂ɔn-ráp khráp',p:'ยินดีต้อนรับ（歡迎）',t:'召會',
+   w:[['พี่','哥哥／姊姊；稱呼比自己年長的弟兄姊妹','稱謂',0,'phîi'],['ครับ','男性禮貌語尾（叫人時也用）','語氣詞',0,'khráp'],['ยินดีต้อนรับ','歡迎（ยินดี 樂意＋ต้อนรับ 接待）','動詞片語',1,'yin-dii tɔ̂ɔn-ráp'],['ครับ','男性禮貌語尾','語氣詞',0,'khráp']],
+   l:[['ต้อนรับ','接待'],['ยินดีต้อนรับ','歡迎'],['ยินดีต้อนรับครับ','歡迎（禮貌）'],['พี่ครับ ยินดีต้อนรับครับ','弟兄，歡迎歡迎']],a:['สวัสดีครับ ผมมาครั้งแรกครับ','你好，我第一次來。'],
+   e:['泰國聖徒彼此常用 พี่（年長者）／น้อง（年幼者）稱呼，不分男女；統稱弟兄姊妹是 พี่น้อง。','女生說：พี่คะ ยินดีต้อนรับค่ะ（叫人用 คะ，陳述用 ค่ะ）。','迎接時配上合十禮 ไหว้ 更親切。','發音：ครับ 口語常唸 [kháp]，r 音省略。']},
+  {k:'คืนนี้มีประชุมบ้านครับ',z:'今晚有家聚會。',r:'khʉʉn-níi mii prà-chum bâan khráp',p:'มี＋N（有…）',t:'召會',
+   w:[['คืนนี้','今晚','時間名詞',0,'khʉʉn-níi'],['มี','有','動詞',1,'mii'],['ประชุมบ้าน','家聚會（主恢復用語）','名詞',1,'prà-chum bâan'],['ครับ','男性禮貌語尾','語氣詞',0,'khráp']],
+   l:[['ประชุม','聚會'],['ประชุมบ้าน','家聚會'],['มีประชุมบ้าน','有家聚會'],['คืนนี้มีประชุมบ้านครับ','今晚有家聚會']],a:['คืนนี้ว่างไหมครับ','今晚有空嗎？'],
+   e:['มี＋N：有某事、某物。時間詞放句首：คืนนี้มี…。','ประชุม＝聚會；ประชุมบ้าน＝家聚會（《中老英泰屬靈用語對照表》用詞）。','主日聚會：ประชุมวันขององค์พระผู้เป็นเจ้า。','發音：ประชุม 第一音節短而輕 [prà]。']},
+  {k:'โอ้ องค์พระเยซูเจ้า ข้าพระองค์รักพระองค์',z:'哦主耶穌，我愛祢！',r:'ôo, ong-phrá-yee-suu-câo, khâa-phrá-ong rák phrá-ong',p:'對主說話的尊稱',t:'召會',
+   w:[['โอ้','哦（感嘆）','感嘆詞',0,'ôo'],['องค์พระเยซูเจ้า','主耶穌','名詞（尊稱）',0,'ong-phrá-yee-suu-câo'],['ข้าพระองค์','我（對神說話時的謙稱）','代名詞',1,'khâa-phrá-ong'],['รัก','愛','動詞',0,'rák'],['พระองค์','祢（稱呼神、主）','代名詞',1,'phrá-ong']],
+   l:[['รัก','愛'],['รักพระองค์','愛祢'],['ข้าพระองค์รักพระองค์','我愛祢'],['โอ้ องค์พระเยซูเจ้า ข้าพระองค์รักพระองค์','哦主耶穌，我愛祢']],a:['มาร้องออกพระนามด้วยกันครับ','我們一起來呼求主名。'],
+   e:['禱告時自稱 ข้าพระองค์（我，謙稱），稱主 พระองค์（祢）。','呼求主名：ร้องออกพระนามขององค์พระผู้เป็นเจ้า（主恢復用語）。','也常聽到 ลูกรักพระองค์（孩子愛祢），各地習慣不同，可向泰國聖徒確認。','發音：พระ 唸 [phrá]，口語常輕讀成 [phá]。']},
+  {k:'ประชุมเสร็จแล้ว เรามาสามัคคีธรรมกันนะ',z:'聚會結束後，我們來交通吧。',r:'prà-chum sèt lɛ́ɛo, rao maa sǎa-mák-khii-tham kan ná',p:'…เสร็จแล้ว（…完之後）',t:'召會',
+   w:[['ประชุม','聚會','名詞',0,'prà-chum'],['เสร็จแล้ว','結束了（เสร็จ 完成＋แล้ว 已經）','動詞＋助詞',1,'sèt lɛ́ɛo'],['เรา','我們','代名詞',0,'rao'],['มา','來（邀約：來…吧）','動詞',0,'maa'],['สามัคคีธรรม','交通、團契交流','名詞／動詞',1,'sǎa-mák-khii-tham'],['กัน','一起','副詞',0,'kan'],['นะ','吧、喔（柔和語氣）','語氣詞',1,'ná']],
+   l:[['สามัคคีธรรม','交通'],['สามัคคีธรรมกัน','一起交通'],['เรามาสามัคคีธรรมกันนะ','我們來交通吧'],['ประชุมเสร็จแล้ว เรามาสามัคคีธรรมกันนะ','聚會結束後我們來交通吧']],a:['ประชุมเสร็จแล้วจะทำอะไรครับ','聚會結束後要做什麼？'],
+   e:['…เสร็จแล้ว：做完了、結束了；後面接下一句就是「…完之後」。','สามัคคีธรรม＝交通、團契（泰國基督徒通用詞），召會中的慣用說法請向泰國聖徒確認。','มา＋V＋กันนะ：我們來一起…吧（溫和邀請）。','นะ 讓語氣柔和，像中文的「喔、吧」。']},
+  {k:'พี่คะ ไปทานข้าวด้วยกันนะคะ',z:'姊妹，我們一起去吃飯吧！',r:'phîi khá, pai thaan khâao dûai-kan ná khá',p:'V＋ด้วยกันนะ（一起…吧）',t:'召會',
+   w:[['พี่','稱呼年長的姊妹（或弟兄）','稱謂',0,'phîi'],['คะ','女性叫人、問句的語尾（高調）','語氣詞',1,'khá'],['ไป','去','動詞',0,'pai'],['ทานข้าว','吃飯（กินข้าว 的客氣說法）','動詞片語',1,'thaan khâao'],['ด้วยกัน','一起','副詞',1,'dûai-kan'],['นะคะ','吧（女性柔和語尾）','語氣詞',0,'ná khá']],
+   l:[['ทานข้าว','吃飯'],['ไปทานข้าว','去吃飯'],['ไปทานข้าวด้วยกัน','一起去吃飯'],['พี่คะ ไปทานข้าวด้วยกันนะคะ','姊妹，一起去吃飯吧']],a:['หิวแล้วค่ะ','我餓了。'],
+   e:['ด้วยกัน＝一起（比 กัน 更明確）；V＋ด้วยกันนะ：一起…吧。','ทาน 是 กิน 的客氣說法，對長輩、客人用 ทาน。','女生語尾：叫人、問句用 คะ（高調），陳述句用 ค่ะ（降調）。','愛筵在召會中的泰文說法，請向泰國聖徒確認。']}
+  ],
+  tips:[
+   ['你好嗎？','คุณเป็นอย่างไรบ้าง','สบายดีไหม','課本直翻的 คุณเป็นอย่างไรบ้าง 聽起來很正式；日常問候說 สบายดีไหม，熟人間也常問 กินข้าวหรือยัง（吃飯了沒）。'],
+   ['我（男生說）','ฉัน','ผม','中文「我」不分男女；泰語男生說 ผม，女生日常說 ฉัน、正式說 ดิฉัน。句尾也要配對：ผม…ครับ、ฉัน…ค่ะ。']
+  ],
+  cmp:[
+   ['ครับ／ค่ะ／คะ','男生一律用 ครับ。女生陳述句用 ค่ะ（降調）：ใช่ค่ะ；問句和叫人用 คะ（高調）：ไปไหมคะ、พี่คะ。寫的時候差一個聲調符號，說的時候差一個調，泰國人聽得很清楚。'],
+   ['V＋กันไหม vs V＋ด้วยกันนะ','กันไหม 是問句「要不要一起…？」，對方可以拒絕；ด้วยกันนะ 是溫和的提議「一起…吧」，已經帶著期待。想更堅定就用 กันเถอะ（Day 2）。']
+  ],
+  v:[['อากาศ','aa-kàat','天氣'],['ดี','dii','好'],['มาก','mâak','很、非常'],['เมื่อวาน','mʉ̂a-waan','昨天'],['เพื่อน','phʉ̂an','朋友'],['เสาร์อาทิตย์','sǎo-aa-thít','週末'],['อยาก','yàak','想要'],['กาแฟ','kaa-fɛɛ','咖啡'],['พรุ่งนี้','phrûng-níi','明天'],['ตื่น','tʉ̀ʉn','起床'],['พี่','phîi','哥哥姊姊；年長者'],['ยินดีต้อนรับ','yin-dii tɔ̂ɔn-ráp','歡迎'],['ประชุมบ้าน','prà-chum bâan','家聚會'],['องค์พระเยซูเจ้า','ong-phrá-yee-suu-câo','主耶穌'],['ข้าพระองค์','khâa-phrá-ong','我（禱告時）'],['สามัคคีธรรม','sǎa-mák-khii-tham','交通'],['ทานข้าว','thaan khâao','吃飯（客氣）']],
+  q:[
+   ['這個週末要不要一起吃飯？','เสาร์อาทิตย์นี้ไปกินข้าวกันไหม','V＋กันไหม 邀約；時間詞放句首。'],
+   ['今天很熱。（ร้อน 熱）','วันนี้ร้อนมาก','形容詞直接當謂語，มาก 放後面。'],
+   ['明天晚上有家聚會。（女生說）','พรุ่งนี้เย็นมีประชุมบ้านค่ะ','มี＋N；女生陳述句用 ค่ะ。'],
+   ['昨天我和弟兄們一起交通了。','เมื่อวานผมสามัคคีธรรมกับพี่น้อง','動詞不變化，靠 เมื่อวาน 表過去。'],
+   ['姊妹，你想吃什麼？','พี่อยากทานอะไรคะ','อยาก＋V；客氣用 ทาน；女生問句用 คะ。']
+  ]},
+ 2:{title:'自我介紹，聽不懂也不怕',
+  gold:{i:8,why:'聽不懂時的救命句。泰國聖徒講太快時就說這句；把 อีกครั้ง 換成 ช้าๆ หน่อย（慢一點），就是「可以說慢一點嗎？」'},
+  mine:['用 แต่ 或 V＋ได้ไหม 寫一句自己的句子','เช่น: ภาษาไทยยากแต่ผมเรียนทุกวัน'],
+  s:[
+  {k:'วันเสาร์ปกติผมพักผ่อนอยู่ที่บ้าน',z:'星期六我通常在家休息。',r:'wan-sǎo pà-kà-tì phǒm phák-phɔ̀n yùu thîi bâan',p:'V＋อยู่ที่＋地點',t:'生活',
+   w:[['วันเสาร์','星期六','名詞',0,'wan-sǎo'],['ปกติ','通常','副詞',0,'pà-kà-tì'],['ผม','我（男）','代名詞',0,'phǒm'],['พักผ่อน','休息','動詞',0,'phák-phɔ̀n'],['อยู่ที่','在（某地）','介詞片語',1,'yùu thîi'],['บ้าน','家','名詞',1,'bâan']],
+   l:[['พักผ่อน','休息'],['พักผ่อนอยู่ที่บ้าน','在家休息'],['ผมพักผ่อนอยู่ที่บ้าน','我在家休息'],['วันเสาร์ปกติผมพักผ่อนอยู่ที่บ้าน','星期六我通常在家休息']],a:['วันเสาร์ปกติทำอะไรครับ','星期六通常做什麼？'],
+   e:['V＋(อยู่)ที่＋地點：在某地做某事。地點放在動詞「後面」，和中文順序相反。','ปกติ 可以放句首，也可以放主語後。','單說「我在家」：ผมอยู่ที่บ้าน（อยู่ 在）。','發音：ปกติ [pà-kà-tì] 三個短音。']},
+  {k:'ภาษาไทยยากแต่สนุก',z:'泰語雖然難，但是很有趣。',r:'phaa-sǎa thai yâak tɛ̀ɛ sà-nùk',p:'A แต่ B（但是）',t:'生活',
+   w:[['ภาษาไทย','泰語','名詞',0,'phaa-sǎa thai'],['ยาก','難','形容詞',1,'yâak'],['แต่','但是','連接詞',1,'tɛ̀ɛ'],['สนุก','有趣、好玩','形容詞',1,'sà-nùk']],
+   l:[['ยาก','難'],['ยากแต่สนุก','難但有趣'],['ภาษาไทยยากแต่สนุก','泰語難但有趣']],a:['เรียนภาษาไทยเป็นยังไงบ้าง','學泰語學得怎麼樣？'],
+   e:['A แต่ B：A 但是 B。前面不需要「雖然」；要強調可說 ถึงจะยาก แต่ก็สนุก。','形容詞直接當謂語（Day 1）：ภาษาไทยยาก＝泰語難。','聲調：ยาก 降調、แต่ 低調、สนุก [sà-nùk] 兩個低調。']},
+  {k:'ดึกแล้ว นั่งแท็กซี่กันเถอะ',z:'已經很晚了，我們搭計程車吧。',r:'dʉ̀k lɛ́ɛo, nâng thɛ́k-sîi kan thə̀',p:'…แล้ว（已經）／V＋กันเถอะ（…吧）',t:'生活',
+   w:[['ดึก','夜深、很晚','形容詞',0,'dʉ̀k'],['แล้ว','已經、了','助詞',1,'lɛ́ɛo'],['นั่ง','坐、搭乘','動詞',0,'nâng'],['แท็กซี่','計程車','名詞',0,'thɛ́k-sîi'],['กันเถอะ','（我們一起）…吧','語氣詞',1,'kan thə̀']],
+   l:[['ดึกแล้ว','很晚了'],['นั่งแท็กซี่','搭計程車'],['นั่งแท็กซี่กันเถอะ','我們搭計程車吧'],['ดึกแล้ว นั่งแท็กซี่กันเถอะ','很晚了，我們搭計程車吧']],a:['สี่ทุ่มแล้วนะ','已經晚上十點了喔。'],
+   e:['形容詞／動詞＋แล้ว：已經…了（狀態改變）：ดึกแล้ว、หิวแล้ว、ถึงแล้ว。','V＋กันเถอะ：我們…吧（提議，比 กันไหม 更確定）。','搭交通工具用 นั่ง（坐）：นั่งรถไฟฟ้า（搭捷運）、นั่งรถเมล์（搭公車）。','聲調：แล้ว 高調；เถอะ 低調短音。']},
+  {k:'ผมกินเผ็ดไม่ค่อยได้',z:'我不太能吃辣。',r:'phǒm kin phèt mâi khɔ̂i dâi',p:'V＋ไม่ค่อยได้（不太能）',t:'生活',
+   w:[['ผม','我（男）','代名詞',0,'phǒm'],['กิน','吃','動詞',0,'kin'],['เผ็ด','辣','形容詞',0,'phèt'],['ไม่ค่อย','不太','副詞',1,'mâi khɔ̂i'],['ได้','能夠（放在動詞後面）','助動詞',1,'dâi']],
+   l:[['กินเผ็ด','吃辣'],['กินเผ็ดได้','能吃辣'],['กินเผ็ดไม่ค่อยได้','不太能吃辣'],['ผมกินเผ็ดไม่ค่อยได้','我不太能吃辣']],a:['ต้มยำนี้เผ็ดนะครับ','這個冬蔭湯很辣喔。'],
+   e:['V＋ได้：能做 V（ได้ 放句尾）；V＋ไม่ได้：不能。','ไม่ค่อย＝不太，語氣比 ไม่ 柔和：ไม่ค่อยหิว（不太餓）。','點餐常說：ไม่เผ็ดนะครับ（不要辣喔）、เผ็ดน้อย（小辣）。','聲調：เผ็ด 低調短音；ได้ 降調。']},
+  {k:'ถ่ายรูปที่นี่ได้ไหมครับ',z:'這裡可以拍照嗎？',r:'thàai rûup thîi-nîi dâi mǎi khráp',p:'V＋ได้ไหม（可以…嗎）',t:'生活',
+   w:[['ถ่ายรูป','拍照','動詞片語',0,'thàai rûup'],['ที่นี่','這裡','地點代名詞',0,'thîi-nîi'],['ได้ไหม','可以嗎','助動詞＋疑問',1,'dâi mǎi'],['ครับ','男性禮貌語尾','語氣詞',0,'khráp']],
+   l:[['ถ่ายรูป','拍照'],['ถ่ายรูปได้ไหม','可以拍照嗎'],['ถ่ายรูปที่นี่ได้ไหมครับ','這裡可以拍照嗎']],a:['นี่คือห้องประชุมของเราครับ','這是我們的會所。'],
+   e:['V＋ได้ไหม：可以…嗎？（請求許可）。回答：ได้ครับ（可以）／ไม่ได้ครับ（不行）。','禁止說 ห้าม＋V：ห้ามถ่ายรูป（禁止拍照）。','ที่นี่（這裡）、ที่นั่น（那裡）、ที่โน่น（遠處那裡）。']},
+  {k:'ขอโทษครับ พี่ชื่ออะไรครับ',z:'不好意思，請問怎麼稱呼？',r:'khɔ̌ɔ-thôot khráp, phîi chʉ̂ʉ à-rai khráp',p:'…ชื่ออะไร（叫什麼名字）',t:'召會',
+   w:[['ขอโทษ','不好意思、對不起','動詞',0,'khɔ̌ɔ-thôot'],['ครับ','男性禮貌語尾','語氣詞',0,'khráp'],['พี่','您（稱年長者）','稱謂',0,'phîi'],['ชื่อ','名字；名叫','名詞／動詞',1,'chʉ̂ʉ'],['อะไร','什麼','疑問詞',1,'à-rai'],['ครับ','男性禮貌語尾','語氣詞',0,'khráp']],
+   l:[['ชื่ออะไร','叫什麼名字'],['พี่ชื่ออะไรครับ','您叫什麼名字'],['ขอโทษครับ พี่ชื่ออะไรครับ','不好意思，請問您怎麼稱呼']],a:['สวัสดีครับ ยินดีที่ได้รู้จักครับ','你好，很高興認識你。'],
+   e:['…ชื่ออะไร：叫什麼名字？ชื่อ 也是動詞「名叫」：ผมชื่อหมิง（我叫阿明）。','用 พี่／น้อง 代替「你」比 คุณ 更親切；陌生或正式場合用 คุณ。','泰國人多有小名 ชื่อเล่น，可以接著問：ชื่อเล่นชื่ออะไรครับ。','更客氣：ไม่ทราบว่าชื่ออะไรครับ（不知道您貴姓大名）。']},
+  {k:'ผมมาจากไต้หวันครับ',z:'我是從台灣來的。',r:'phǒm maa càak tâi-wǎn khráp',p:'มาจาก＋地點（來自）',t:'召會',
+   w:[['ผม','我（男）','代名詞',0,'phǒm'],['มาจาก','從…來（มา 來＋จาก 從）','動詞＋介詞',1,'maa càak'],['ไต้หวัน','台灣','專有名詞',0,'tâi-wǎn'],['ครับ','男性禮貌語尾','語氣詞',0,'khráp']],
+   l:[['มาจาก','從…來'],['มาจากไต้หวัน','從台灣來'],['ผมมาจากไต้หวันครับ','我是從台灣來的']],a:['พี่มาจากไหนครับ','您從哪裡來？'],
+   e:['มาจาก＋地點：來自…；問句：มาจากไหน（從哪裡來）。','介紹自己的召會：ผมมาจากคริสตจักรในไถจง（我來自台中的召會）。','聲調：ไต้หวัน 降調＋升調 [tâi-wǎn]。']},
+  {k:'เรามาอธิษฐานด้วยกันเถอะ',z:'我們一起禱告吧。',r:'rao maa à-thít-thǎan dûai-kan thə̀',p:'มา＋V＋ด้วยกันเถอะ（我們來…吧）',t:'召會',
+   w:[['เรา','我們','代名詞',0,'rao'],['มา','來（邀約）','動詞',0,'maa'],['อธิษฐาน','禱告','動詞',1,'à-thít-thǎan'],['ด้วยกัน','一起','副詞',0,'dûai-kan'],['เถอะ','吧','語氣詞',1,'thə̀']],
+   l:[['อธิษฐาน','禱告'],['อธิษฐานด้วยกัน','一起禱告'],['เรามาอธิษฐานด้วยกันเถอะ','我們一起來禱告吧']],a:['ตอนนี้เริ่มประชุมนะครับ','現在開始聚會喔。'],
+   e:['มา＋V＋(ด้วย)กันเถอะ：我們來…吧，帶領大家時常用。','兩兩禱告：อธิษฐานสองต่อสอง（主恢復用語）。','對長輩一對一說，句尾加 ครับ／ค่ะ 更客氣：…เถอะครับ。']},
+  {k:'ขอโทษครับ ช่วยพูดอีกครั้งได้ไหมครับ',z:'不好意思，可以請你再說一次嗎？',r:'khɔ̌ɔ-thôot khráp, chûai phûut ìik khráng dâi mǎi khráp',p:'ช่วย＋V＋ได้ไหม（請幫忙…好嗎）',t:'召會',
+   w:[['ขอโทษ','不好意思','動詞',0,'khɔ̌ɔ-thôot'],['ครับ','男性禮貌語尾','語氣詞',0,'khráp'],['ช่วย','請（幫忙）','助動詞',1,'chûai'],['พูด','說','動詞',0,'phûut'],['อีกครั้ง','再一次','副詞',0,'ìik khráng'],['ได้ไหม','可以嗎','助動詞＋疑問',1,'dâi mǎi'],['ครับ','男性禮貌語尾','語氣詞',0,'khráp']],
+   l:[['พูดอีกครั้ง','再說一次'],['ช่วยพูดอีกครั้ง','請再說一次'],['ช่วยพูดอีกครั้งได้ไหมครับ','可以請你再說一次嗎'],['ขอโทษครับ ช่วยพูดอีกครั้งได้ไหมครับ','不好意思，可以請你再說一次嗎']],a:['พรุ่งนี้หกโมงครึ่งเจอกันที่ห้องประชุมนะครับ','明天六點半在會所見喔。'],
+   e:['ช่วย＋V＋หน่อย／ได้ไหม：請幫我…（禮貌請求）。','說太快時：ช่วยพูดช้าๆ หน่อยได้ไหมครับ（可以說慢一點嗎）。','อีกครั้ง＝再一次；口語也說 อีกที。']},
+  {k:'ดีใจที่ได้พบพี่ครับ',z:'很高興見到您。',r:'dii-cai thîi dâi phóp phîi khráp',p:'ดีใจที่ได้＋V（很高興能…）',t:'召會',
+   w:[['ดีใจ','高興','形容詞',1,'dii-cai'],['ที่ได้','能夠（ที่ 引出原因＋ได้ 得以）','連接詞＋助動詞',1,'thîi dâi'],['พบ','見面','動詞',0,'phóp'],['พี่','您（年長者）','稱謂',0,'phîi'],['ครับ','男性禮貌語尾','語氣詞',0,'khráp']],
+   l:[['พบพี่','見到您'],['ได้พบพี่','能見到您'],['ดีใจที่ได้พบพี่ครับ','很高興見到您']],a:['ผมชื่อสมชายครับ มาจากเชียงใหม่','我叫頌猜，從清邁來。'],
+   e:['ดีใจที่ได้＋V：很高興能…：ดีใจที่ได้รู้จัก（很高興認識你）。','พบ 較正式，口語說 เจอ：ดีใจที่ได้เจอพี่。','第一次見面的固定說法：ยินดีที่ได้รู้จักครับ。']}
+  ],
+  tips:[
+   ['你叫什麼名字？（問聖徒、長輩）','คุณชื่ออะไร','พี่ชื่ออะไรครับ／ไม่ทราบว่าชื่ออะไรครับ','คุณชื่ออะไร 文法沒錯，但對長輩、聖徒用 พี่ 更親切；想更客氣就加 ไม่ทราบว่า（不知道…）。'],
+   ['好久不見','ไม่ได้เห็นนาน','ไม่ได้เจอกันนานเลย','「見面」口語用 เจอ，不用 เห็น（看見）；句尾加 เลย 加強語氣。']
+  ],
+  cmp:[
+   ['ได้ 放在哪裡？','ได้ 放在動詞「前面」表示「得以、有機會」：ได้พบ（能見到）、ได้ไป（去成了）；放在動詞片語「後面」表示「能力、許可」：กินเผ็ดได้（能吃辣）、ถ่ายรูปได้ไหม（可以拍照嗎）。'],
+   ['กันไหม／กันเถอะ／กันนะ','กันไหม 是詢問（要不要一起…？）；กันเถอะ 是帶頭提議（我們…吧！）；กันนะ 是溫和地說好（就一起…喔）。帶領聚會常用 มา…กันเถอะ。']
+  ],
+  v:[['วันเสาร์','wan-sǎo','星期六'],['ปกติ','pà-kà-tì','通常'],['พักผ่อน','phák-phɔ̀n','休息'],['บ้าน','bâan','家'],['ภาษาไทย','phaa-sǎa thai','泰語'],['ยาก','yâak','難'],['สนุก','sà-nùk','有趣'],['ดึก','dʉ̀k','夜深'],['แท็กซี่','thɛ́k-sîi','計程車'],['เผ็ด','phèt','辣'],['ถ่ายรูป','thàai rûup','拍照'],['ชื่อ','chʉ̂ʉ','名字'],['ไต้หวัน','tâi-wǎn','台灣'],['อธิษฐาน','à-thít-thǎan','禱告'],['ช่วย','chûai','幫忙；請'],['พูด','phûut','說'],['ดีใจ','dii-cai','高興']],
+  q:[
+   ['星期天我通常在會所。','วันอาทิตย์ปกติผมอยู่ที่ห้องประชุม','อยู่ที่＋地點；ห้องประชุม＝會所、聚會廳。'],
+   ['這個很貴，但是很好吃。（แพง 貴、อร่อย 好吃）','อันนี้แพงแต่อร่อย','A แต่ B；形容詞直接當謂語。'],
+   ['姊妹，我可以坐這裡嗎？（女生說）','พี่คะ นั่งที่นี่ได้ไหมคะ','V＋ได้ไหม；女生叫人、問句都用 คะ。'],
+   ['已經很晚了，我們回家吧。（กลับบ้าน 回家）','ดึกแล้ว กลับบ้านกันเถอะ','…แล้ว＋V＋กันเถอะ。'],
+   ['可以請你說慢一點嗎？','ช่วยพูดช้าๆ หน่อยได้ไหมครับ','ช่วย＋V＋หน่อย＋ได้ไหม；ช้าๆ＝慢慢地。']
+  ]}
+};
+const MAXDAY = Math.max(...Object.keys(DAYS).map(Number));
+const store = {get(k,d){try{const v=localStorage.getItem('t10:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('t10:'+k,JSON.stringify(v))}catch(e){}}};
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const todayN = Math.floor((new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()) - START)/864e5)+1;
+let cur = Math.min(Math.max(1, todayN), MAXDAY);
+const phaseOf = n => PHASES.find(p => n>=p.from && n<=p.to) || PHASES[0];
+
+/* speech: the browser's Thai voice */
+let thVoice = null, voicesLoaded = false;
+const pickVoice = () => { try{ const vs = speechSynthesis.getVoices(); if (vs.length) voicesLoaded = true; thVoice = vs.find(v=>/^th/i.test(v.lang)) || null; }catch(e){} };
+if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text, rate, el, cb){
+  const done = () => { if (el) el.classList.remove('say'); if (cb) cb(); };
+  if (!('speechSynthesis' in window)) { $('ttsWarn').style.display='block'; done(); return; }
+  if (voicesLoaded && !thVoice) $('ttsWarn').style.display='block';
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/[!?.,]/g,'')); u.lang='th-TH'; u.rate = (rate||1)*0.85; if (thVoice) u.voice = thVoice;
+    if (el) el.classList.add('say');
+    u.onend = u.onerror = done; speechSynthesis.speak(u);
+  }catch(e){ $('ttsWarn').style.display='block'; done(); }
+}
+/* Thai has no spaces between words: build the sentence from its word list, keep the spaces that mark pauses */
+function words(s){
+  if (!s.w) return `<button class="w th" data-say="${esc(s.k)}">${esc(s.k)}</button>`;
+  let pos = 0, out = '';
+  s.w.forEach(x=>{ const i = s.k.indexOf(x[0], pos); if (i<0) return; if (s.k.slice(pos,i).includes(' ')) out += ' ';
+    const b = `<button class="w th" data-say="${esc(x[0])}">${esc(x[0])}</button>`; out += x[3]?`<mark class="hl">${b}</mark>`:b; pos = i + x[0].length; });
+  return out;
+}
+const wordTable = s => s.w ? `<table class="wt">${s.w.filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i).map(x=>`<tr class="${x[3]?'core':''}"><td><button class="w th" data-say="${esc(x[0])}">${x[3]?`<mark class="hl">${esc(x[0])}</mark>`:esc(x[0])}</button><br><span class="gt">${esc(x[4]||'')}</span></td><td>${esc(x[1])}<br><span class="gt">${esc(x[2])}</span></td></tr>`).join('')}</table>` : '';
+
+const STEPS = ['只聽','看字跟讀','不看字跟讀','看中文說','角色對話'];
+const sayN = (t, n, gap) => { let i=0; const go=()=>{ if(i++<n) say(t,1,null,()=>setTimeout(go,gap||900)); }; go(); };
+const ladder = s => s.l ? `<p class="note" style="margin:8px 0 0">造句階梯：由短到長，每一階都要<b>開口說</b>一次（點一下聽）</p><ol class="ladder">${s.l.map(x=>`<li><button class="w th" data-say="${esc(x[0])}">${esc(x[0])}</button><span class="note">${esc(x[1])}</span></li>`).join('')}</ol>` : '';
+function stageHtml(s, i, st){
+  const P = (t,lab,extra='') => `<button class="btn" data-say="${esc(t)}" ${extra}>${lab}</button>`;
+  if (st===0) return `<p><b>1 只聽</b>：先不看字，專心聽 3 遍，聽出每個音節的聲調。</p><div class="row"><button class="btn" data-say3="${esc(s.k)}">▶ 連播 3 遍</button>${P(s.k,'慢速','data-rate="0.7"')}</div>`;
+  if (st===1) return `<p><b>2 看字跟讀</b>：看著泰文和拼音，播一句、停下來大聲跟讀一句，共 3 次。</p><p class="sent th">${esc(s.k)}</p><p class="rom">${esc(s.r)}</p><div class="row">${P(s.k,'▶ 播放')}${P(s.k,'慢速','data-rate="0.7"')}</div>`;
+  if (st===2) return `<p><b>3 不看字跟讀</b>：上面的泰文已遮住。只靠耳朵跟讀（shadowing），特別模仿聲調高低。</p><div class="row">${P(s.k,'▶ 播放')}<button class="btn" data-say3="${esc(s.k)}">▶ 連播 3 遍</button></div>`;
+  if (st===3) return `<p><b>4 看中文說</b>：只看中文，自己說出泰文，再按「對答案」。</p><p style="font-size:18px"><b>${esc(s.z)}</b></p><details class="rv"><summary>對答案</summary><p class="sent th">${esc(s.k)}</p><p class="rom">${esc(s.r)}</p><div class="row">${P(s.k,'▶ 播放')}</div></details>`;
+  return `<p><b>5 角色對話</b>：App 說 A，你用今天這句回答 B。</p><p>A：<span class="th" style="font-size:19px">${esc(s.a[0])}</span> <span class="note">${esc(s.a[1])}</span></p><div class="row">${P(s.a[0],'▶ 聽 A 說')}</div><p style="margin-top:8px">B（你）：<b>${esc(s.z)}</b></p><details class="rv"><summary>對答案</summary><p class="sent th">${esc(s.k)}</p><div class="row">${P(s.k,'▶ 播放')}</div></details>`;
+}
+function practice(s, i){
+  if (!s.l) return '';
+  const fs = store.get('fs'+cur,{}); const dn = fs[i]||[];
+  return `<div class="fs" data-fs="${i}"><div class="fs-h"><b>🗣 五步練習</b><span class="note">完成 ${dn.length}/5</span></div>${ladder(s)}
+   <div class="steps" role="group" aria-label="五步練習">${STEPS.map((x,k)=>`<button class="step ${dn.includes(k)?'done':''}" data-step="${k}" aria-pressed="false">${k+1} ${x}</button>`).join('')}</div>
+   <div class="stage" hidden></div></div>`;
+}
+function openStep(box, k){
+  const i = Number(box.dataset.fs), s = DAYS[cur].s[i], card = box.closest('.card');
+  box.querySelectorAll('.step').forEach(b=>b.setAttribute('aria-pressed', Number(b.dataset.step)===k));
+  card.classList.toggle('hidek', k===0||k===2||k===3||k===4); card.classList.toggle('hidez', k===0);
+  const sg = box.querySelector('.stage'); sg.hidden = false; sg.innerHTML = stageHtml(s, i, k) + `<div class="row" style="margin-top:10px"><button class="btn" data-fin="${k}">${k<4?'完成，下一步 →':'完成五步 ✓'}</button><button class="btn" data-close="1">收起</button></div>`;
+  if (k===0) sayN(s.k,3);
+}
+
+function header(){
+  const d = DAYS[cur], ph = phaseOf(cur);
+  $('dayNum').textContent = cur;
+  $('dayTitle').textContent = `Day ${cur}｜${d.title}`;
+  const date = new Date(START); date.setDate(START.getDate()+cur-1);
+  $('daySub').textContent = `${date.getFullYear()}/${date.getMonth()+1}/${date.getDate()}・階段 ${ph.n} ${ph.name}（${ph.lv}）・已學句型 ${patternList().length} 個`;
+  $('strip').innerHTML = Array.from({length:30},(_,i)=>{const n=ph.from+i;return `<i class="${n===cur?'now':n<cur?'on':''}"></i>`}).join('');
+  $('prev').disabled = cur<=1; $('next').disabled = cur>=MAXDAY;
+  $('todayNote').textContent = todayN>MAXDAY ? `今天是 Day ${todayN}，新的一天還沒更新進來` : (todayN===cur?'今天':'');
+}
+// ===== 插圖 =====
+const SC_BG = {
+  sky:   c=>`<rect width="320" height="170" fill="#bfe3f7"/><circle cx="270" cy="34" r="18" fill="#ffd34d"/><g fill="#fff"><ellipse cx="70" cy="34" rx="26" ry="10"/><ellipse cx="90" cy="28" rx="18" ry="10"/><ellipse cx="190" cy="46" rx="20" ry="8"/></g><rect y="140" width="320" height="30" fill="#9ed37a"/>`,
+  night: c=>`<rect width="320" height="170" fill="#27325a"/><circle cx="266" cy="34" r="15" fill="#f6eec1"/><circle cx="272" cy="30" r="13" fill="#27325a"/><g fill="#f6eec1">${[[40,30],[90,18],[150,40],[210,20],[120,70],[300,80]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6"/>`).join('')}</g><rect y="140" width="320" height="30" fill="#3d4a73"/>`,
+  home:  c=>`<rect width="320" height="170" fill="#f6e7cf"/><rect x="128" y="18" width="64" height="50" rx="4" fill="#bfe3f7" stroke="#c49a6c" stroke-width="4"/><line x1="160" y1="18" x2="160" y2="68" stroke="#c49a6c" stroke-width="3"/><rect y="140" width="320" height="30" fill="#d9b48a"/>`,
+  bed:   c=>`<rect width="320" height="170" fill="#e8e1f3"/><rect x="128" y="18" width="64" height="44" rx="4" fill="#bfe3f7" stroke="#a48fc6" stroke-width="4"/><rect y="140" width="320" height="30" fill="#c8b6e2"/><rect x="200" y="112" width="110" height="30" rx="6" fill="#fff" stroke="#a48fc6" stroke-width="3"/><rect x="204" y="104" width="30" height="14" rx="6" fill="#f1d6e6"/>`,
+  street:c=>`<rect width="320" height="170" fill="#cfe8f6"/><g fill="#b7c3cf"><rect x="10" y="40" width="40" height="100"/><rect x="56" y="60" width="34" height="80"/><rect x="230" y="30" width="36" height="110"/><rect x="272" y="56" width="40" height="84"/></g><rect y="140" width="320" height="30" fill="#8b949c"/><g fill="#fff">${[20,80,140,200,260].map(x=>`<rect x="${x}" y="153" width="30" height="4"/>`).join('')}</g>`,
+  hall:  c=>`<rect width="320" height="170" fill="#f3ead8"/><g transform="translate(${SC_N==2?0:100},${SC_N==2?42:0})"><rect x="104" y="10" width="112" height="26" rx="5" fill="#86641a"/><text x="160" y="29" text-anchor="middle" font-size="14" fill="#fff" font-weight="700" font-family="'Noto Sans Thai Looped','Noto Sans TC',sans-serif">${c||'召會 ห้องประชุม'}</text></g><rect y="140" width="320" height="30" fill="#c9a77c"/><g fill="#9a6b45">${[12,44,276,300].map(x=>`<rect x="${x}" y="122" width="18" height="18" rx="3"/>`).join('')}</g>`,
+  cafe:  c=>`<rect width="320" height="170" fill="#efe0cc"/><g transform="translate(${SC_N==2?0:96},${SC_N==2?36:0})"><rect x="104" y="12" width="112" height="40" rx="5" fill="#3c3a36"/><text x="160" y="29" text-anchor="middle" font-size="11" fill="#fff" font-family="'Noto Sans Thai Looped',sans-serif">MENU · เมนู</text><text x="160" y="45" text-anchor="middle" font-size="11" fill="#ffd34d" font-family="'Noto Sans Thai Looped',sans-serif">${c||'กาแฟ · ชา'}</text></g><rect y="140" width="320" height="30" fill="#a77b52"/>`,
+  table: c=>`<rect width="320" height="170" fill="#fbe9d6"/><rect x="128" y="18" width="64" height="40" rx="4" fill="#bfe3f7" stroke="#d6a77a" stroke-width="4"/><rect y="150" width="320" height="20" fill="#d9b48a"/><rect x="70" y="128" width="180" height="12" rx="4" fill="#b07a4f"/><rect x="84" y="138" width="8" height="20" fill="#8a5d3b"/><rect x="228" y="138" width="8" height="20" fill="#8a5d3b"/>`,
+  temple:c=>`<rect width="320" height="170" fill="#ffe9c2"/><g transform="translate(${SC_N==2?0:100},0)"><path d="M160 6 L188 44 L132 44Z" fill="#c8462f"/><path d="M160 22 L200 62 L120 62Z" fill="#e0b13a"/><rect x="130" y="62" width="60" height="30" fill="#fff3da" stroke="#c8462f" stroke-width="2"/></g><rect y="140" width="320" height="30" fill="#e8c98c"/>`,
+  plain: c=>`<rect width="320" height="170" fill="#f4efe4"/><rect y="140" width="320" height="30" fill="#e2d8c4"/>`,
+};
+let SC_N = 0;
+const SC_SKIN = '#f1c9a5', SC_LINE = '#4a3a2c';
+const SC_WHO = {m:{hair:'#2b211b',shirt:'#1f6f78'}, w:{hair:'#3a2418',shirt:'#e07a8f',long:1}, o:{hair:'#bdbdbd',shirt:'#86641a'}, g:{hair:'#cfcfcf',shirt:'#9b7bc0',long:1}, k:{hair:'#2b211b',shirt:'#f2a541',small:1}};
+function scPerson(x, who, mood){
+  const P = SC_WHO[who]||SC_WHO.m, s = P.small?0.78:1, gy = 140, hy = gy - 70*s, r = 17*s;
+  let o = `<g><rect x="${x-17*s}" y="${hy+r-2}" width="${34*s}" height="${gy-hy-r+2}" rx="${12*s}" fill="${P.shirt}"/>`;
+  if (mood==='pray') o += `<path d="M${x-12*s} ${hy+r+14*s} L${x} ${hy+r+4*s} L${x+12*s} ${hy+r+14*s}" stroke="${SC_SKIN}" stroke-width="${6*s}" fill="none" stroke-linecap="round"/>`;
+  else if (mood==='wave') o += `<path d="M${x+15*s} ${hy+r+8*s} L${x+28*s} ${hy-6*s}" stroke="${P.shirt}" stroke-width="${8*s}" stroke-linecap="round"/><circle cx="${x+29*s}" cy="${hy-9*s}" r="${5*s}" fill="${SC_SKIN}"/>`;
+  else if (mood==='wai') o += `<path d="M${x-6*s} ${hy+r+16*s} L${x} ${hy+r-2*s} L${x+6*s} ${hy+r+16*s}" stroke="${SC_SKIN}" stroke-width="${6*s}" fill="none" stroke-linecap="round"/>`;
+  if (P.long) o += `<rect x="${x-r-2}" y="${hy-4}" width="${2*r+4}" height="${r+16*s}" rx="${8*s}" fill="${P.hair}"/>`;
+  o += `<circle cx="${x}" cy="${hy}" r="${r}" fill="${SC_SKIN}"/><path d="M${x-r} ${hy-1} Q${x-r} ${hy-r-4} ${x} ${hy-r-3} Q${x+r} ${hy-r-4} ${x+r} ${hy-1} Q${x+4} ${hy-r+4} ${x-r} ${hy-1}Z" fill="${P.hair}"/>`;
+  const ey = hy+2*s, ex = 6.5*s;
+  if (mood==='pray'||mood==='sleep'||mood==='smile'||mood==='wai') o += `<path d="M${x-ex-3} ${ey} q3 -3 6 0 M${x+ex-3} ${ey} q3 -3 6 0" stroke="${SC_LINE}" stroke-width="1.8" fill="none"/>`;
+  else if (mood==='wow') o += `<circle cx="${x-ex}" cy="${ey}" r="2.6" fill="${SC_LINE}"/><circle cx="${x+ex}" cy="${ey}" r="2.6" fill="${SC_LINE}"/>`;
+  else o += `<circle cx="${x-ex}" cy="${ey}" r="2" fill="${SC_LINE}"/><circle cx="${x+ex}" cy="${ey}" r="2" fill="${SC_LINE}"/>`;
+  if (mood!=='sad') o += `<circle cx="${x-11*s}" cy="${ey+6*s}" r="2.5" fill="#f3a3a3" opacity=".6"/><circle cx="${x+11*s}" cy="${ey+6*s}" r="2.5" fill="#f3a3a3" opacity=".6"/>`;
+  const my = hy+9*s;
+  if (mood==='talk'||mood==='wave') o += `<ellipse cx="${x}" cy="${my}" rx="3.4" ry="2.6" fill="#b94a4a"/>`;
+  else if (mood==='wow') o += `<circle cx="${x}" cy="${my+1}" r="3" fill="#b94a4a"/>`;
+  else if (mood==='sad') o += `<path d="M${x-4} ${my+2} q4 -4 8 0" stroke="${SC_LINE}" stroke-width="1.8" fill="none"/>`;
+  else if (mood==='eat') o += `<path d="M${x-4} ${my-1} q4 5 8 0" fill="#b94a4a"/>`;
+  else if (mood==='sleep'||mood==='pray') o += `<path d="M${x-3} ${my} h6" stroke="${SC_LINE}" stroke-width="1.8"/>`;
+  else o += `<path d="M${x-4} ${my-1} q4 4 8 0" stroke="${SC_LINE}" stroke-width="1.8" fill="none"/>`;
+  if (mood==='sleep') o += `<text x="${x+r}" y="${hy-r}" font-size="14" fill="#6a6aa8" font-weight="700">z z</text>`;
+  if (mood==='think') o += `<text x="${x+r-2}" y="${hy-r+2}" font-size="16" fill="#c0703a" font-weight="700">?</text>`;
+  if (mood==='pray') o += `<text x="${x-r-14}" y="${hy-r+4}" font-size="12">✨</text>`;
+  return o + `</g>`;
+}
+function scBubble(cx, text, flip){
+  const w = Math.min(160, 20 + [...text].reduce((a,ch)=>a+(/[ัิ-ฺ็-๎]/.test(ch)?0:/[฀-๿]/.test(ch)?8:/[一-鿿]/.test(ch)?13:/\p{Extended_Pictographic}/u.test(ch)?16:7),0));
+  const x = Math.max(4, Math.min(316-w, cx - w/2)), y = 6, h = 30;
+  const tx = Math.max(x+10, Math.min(x+w-10, cx + (flip?-6:6)));
+  return `<g><path d="M${tx-6} ${y+h-1} L${cx} ${y+h+12} L${tx+6} ${y+h-1}Z" fill="#fff" stroke="#3a3a3a" stroke-width="1.5"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#fff" stroke="#3a3a3a" stroke-width="1.5"/><rect x="${tx-5}" y="${y+h-3}" width="10" height="5" fill="#fff"/><text x="${x+w/2}" y="${y+20}" text-anchor="middle" font-size="13" fill="#222" font-family="'Noto Sans Thai Looped','Noto Sans TC',sans-serif">${esc(text)}</text></g>`;
+}
+function scene(g){
+  if (!g) return '';
+  SC_N = (g.c||[]).length;
+  const bg = (SC_BG[g.bg]||SC_BG.plain)(g.cap?esc(g.cap):'');
+  const cs = g.c||[], n = cs.length;
+  const xs = n===1 ? [(g.p&&g.p.length)||g.big?110:160] : n===2 ? [78,242] : [60,160,260];
+  let o = bg;
+  if (g.big) o += `<text x="${n?210:160}" y="${n?118:112}" text-anchor="middle" font-size="${n?50:64}">${g.big}</text>`;
+  cs.forEach((c,i)=>{ o += scPerson(xs[i], c[0], c[1]); });
+  const ps = g.p||[];
+  if (ps.length){ const cx = n===1 ? 215 : 160, sz = ps.length>3?22:28, step = sz+4, x0 = cx - (ps.length-1)*step/2;
+    ps.forEach((e,i)=>{ o += `<text x="${x0+i*step}" y="${n===1?126:124}" text-anchor="middle" font-size="${sz}">${e}</text>`; }); }
+  (g.say||[]).forEach((t,i)=>{ if (t) o += scBubble(xs[i]||160, t, i>0); });
+  return `<svg class="scene" viewBox="0 0 320 170" role="img" aria-label="插圖">${o}</svg>`;
+}
+const SCENES = {
+"วันนี้อากาศดีมาก":{bg:"sky",c:[["w","wave"]],say:["อากาศดีมาก!"],big:"☀️"},
+"เมื่อวานผมกินข้าวกับเพื่อน":{bg:"table",c:[["m","eat"],["w","smile"]],p:["🍚","🍲","🥢"],say:["อร่อยมาก","เมื่อวาน!"]},
+"เสาร์อาทิตย์นี้อยากทำอะไร":{bg:"home",c:[["m","talk"],["w","think"]],p:["📅"],say:["อยากทำอะไร?",""]},
+"ไปดื่มกาแฟกันไหม":{bg:"cafe",c:[["m","talk"],["w","smile"]],p:["☕","☕"],say:["ไปกันไหม?","ไปสิ!"]},
+"พรุ่งนี้ผมจะตื่นเช้า":{bg:"bed",c:[["m","smile"]],p:["⏰"],say:["จะตื่นเช้า!"]},
+"พี่ครับ ยินดีต้อนรับครับ":{bg:"hall",c:[["m","wai"],["o","wai"]],say:["ยินดีต้อนรับครับ",""]},
+"คืนนี้มีประชุมบ้านครับ":{bg:"night",c:[["m","talk"]],p:["🏠","🕖"],say:["มีประชุมบ้าน!"]},
+"โอ้ องค์พระเยซูเจ้า ข้าพระองค์รักพระองค์":{bg:"hall",c:[["w","pray"]],p:["❤️"],say:["โอ้ องค์พระเยซูเจ้า!"]},
+"ประชุมเสร็จแล้ว เรามาสามัคคีธรรมกันนะ":{bg:"hall",c:[["m","talk"],["o","smile"]],p:["💬"],say:["สามัคคีธรรมกันนะ","ได้ครับ"]},
+"พี่คะ ไปทานข้าวด้วยกันนะคะ":{bg:"street",c:[["w","talk"],["g","smile"]],p:["🍜"],say:["ไปทานข้าวกันนะคะ",""]},
+"วันเสาร์ปกติผมพักผ่อนอยู่ที่บ้าน":{bg:"home",c:[["m","sleep"]],p:["🛋️","📺"],say:["พักผ่อนอยู่ที่บ้าน"]},
+"ภาษาไทยยากแต่สนุก":{bg:"home",c:[["w","think"]],p:["📖","ก","😄"],say:["ยากแต่สนุก!"]},
+"ดึกแล้ว นั่งแท็กซี่กันเถอะ":{bg:"night",c:[["m","talk"],["w","smile"]],p:["🚕"],say:["นั่งแท็กซี่กันเถอะ","ได้!"]},
+"ผมกินเผ็ดไม่ค่อยได้":{bg:"table",c:[["m","sad"],["w","eat"]],p:["🌶️","🍲"],say:["ไม่ค่อยได้…",""]},
+"ถ่ายรูปที่นี่ได้ไหมครับ":{bg:"temple",c:[["m","talk"],["w","smile"]],p:["📷"],say:["ถ่ายรูปได้ไหม?","ได้ค่ะ"]},
+"ขอโทษครับ พี่ชื่ออะไรครับ":{bg:"hall",c:[["m","talk"],["o","smile"]],say:["ชื่ออะไรครับ?","ชื่อสมชายครับ"]},
+"ผมมาจากไต้หวันครับ":{bg:"hall",c:[["m","talk"],["o","wow"]],p:["🇹🇼","✈️"],say:["มาจากไต้หวัน",""]},
+"เรามาอธิษฐานด้วยกันเถอะ":{bg:"hall",c:[["m","pray"],["w","pray"],["o","pray"]],say:["","อธิษฐานกันเถอะ",""]},
+"ขอโทษครับ ช่วยพูดอีกครั้งได้ไหมครับ":{bg:"hall",c:[["m","think"],["o","talk"]],say:["อีกครั้งได้ไหม?","…"]},
+"ดีใจที่ได้พบพี่ครับ":{bg:"hall",c:[["m","wai"],["o","smile"]],p:["🤝"],say:["ดีใจที่ได้พบ!",""]},
+};
+
+function renderToday(){
+  const d = DAYS[cur]; const done = store.get('chk'+cur,{});
+  let h = '';
+  if (d.gold){ const g = d.s[d.gold.i]; h += `<article class="card gold"><p class="lbl">今日金句</p><div class="top"><div style="flex:1"><p class="sent th">${esc(g.k)}</p><p class="rom">${esc(g.r)}</p><p class="zh">${esc(g.z)}</p><p class="note">${esc(d.gold.why)}</p></div><button class="play" data-say="${esc(g.k)}" aria-label="播放">▶</button></div></article>
+   <p class="note">每一句都照「五步練習」走：只聽 → 看字跟讀 → 不看字跟讀 → 看中文說 → 角色對話。一句大約 2 分鐘。點任何泰文都能聽發音。</p>`; }
+  ['生活','召會'].forEach(t=>{
+    h += `<h2>${t==='生活'?'生活用語':'召會生活用語'}</h2>`;
+    d.s.forEach((s,i)=>{ if(s.t!==t) return;
+      h += `<article class="card">${scene(s.g||SCENES[s.k])}<div class="top"><span class="num">${i+1}</span><div style="flex:1">
+        <p class="sent th">${words(s)}</p><p class="rom">${esc(s.r)}</p><p class="zh">${esc(s.z)}</p>
+        <span class="tag ${t==='召會'?'ch':''}">${esc(s.p)}</span></div>
+        <div style="display:grid;gap:6px"><button class="play" data-say="${esc(s.k)}" aria-label="播放">▶</button><button class="play slow" data-say="${esc(s.k)}" data-rate="0.7" aria-label="慢速播放">慢</button></div></div>
+        <details><summary>逐詞解釋・句型・發音重點</summary><p class="legend"><mark class="hl">螢光色</mark> = 這句要學的核心</p>${wordTable(s)}<ul>${s.e.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>${practice(s,i)}</article>`;
+    });
+  });
+  h += `<h2>易混文法對比</h2>` + d.cmp.map(c=>`<div class="cmp"><b>${esc(c[0])}</b><br>${esc(c[1])}</div>`).join('');
+  if (d.tips) h += `<h2>中文直翻 vs 泰國人說法</h2>` + d.tips.map(t=>`<div class="card tip"><span class="note">中文</span><b>${esc(t[0])}</b><span class="note">直翻</span><span class="th x">${esc(t[1])}</span><span class="note">泰國人說</span><span><button class="w th o" data-say="${esc(t[2])}">${esc(t[2])}</button></span><span></span><span class="note">${esc(t[3])}</span></div>`).join('');
+  h += `<h2>單字表</h2><p class="note">點泰文聽發音。拼音上的符號是聲調：無號＝中平、à 低、â 降、á 高、ǎ 升。</p><table class="stack"><thead><tr><th>泰文</th><th>拼音</th><th>中文</th></tr></thead><tbody>${d.v.map(v=>`<tr><td><button class="w th" data-say="${esc(v[0])}">${esc(v[0])}</button></td><td>${esc(v[1])}</td><td>${esc(v[2])}</td></tr>`).join('')}</tbody></table>`;
+  h += `<h2>今日檢核</h2><div class="card chk">${['10 句各完成五步練習','遮住泰文，看中文說出 8 句以上','手寫自造句 1 句（練寫泰文字母）','自測 5 題至少對 4 題'].map((x,i)=>`<label><input type="checkbox" data-c="${i}" ${done[i]?'checked':''}> ${x}</label>`).join('')}
+    <p class="note" style="margin-top:10px">自造句草稿（${esc(d.mine[0])}，記得也手寫一次）：</p><textarea id="mine" placeholder="${esc(d.mine[1])}">${esc(store.get('mine'+cur,''))}</textarea>
+    <p class="note">勾選與草稿只存在這台裝置的瀏覽器裡。</p></div>`;
+  $('today').innerHTML = h;
+}
+function renderQuiz(){
+  const d = DAYS[cur];
+  $('quiz').innerHTML = `<h2>中翻泰自測</h2><p class="note">先自己說出來，再展開看答案。</p>` + d.q.map((q,i)=>`<div class="card"><b>${i+1}. ${esc(q[0])}</b>
+    <details><summary>看答案</summary><p class="sent th" style="font-size:21px">${esc(q[1])} <button class="play" data-say="${esc(q[1])}" aria-label="播放" style="vertical-align:middle;width:36px;height:36px;font-size:14px">▶</button></p><p class="note">${esc(q[2])}</p></details></div>`).join('');
+}
+function patternList(){
+  const out=[]; Object.keys(DAYS).map(Number).filter(n=>n<=cur).forEach(n=>DAYS[n].s.forEach(s=>{ if(!out.find(o=>o.p===s.p)) out.push({p:s.p,day:n,ex:s.k,z:s.z}); })); return out;
+}
+const MS=['⬜','🟨','🟩'], MSL=['剛學','看中文說得出','能自造新句'];
+function renderPatterns(){
+  const m = store.get('mast',{}); const list = patternList();
+  const cnt=[0,0,0]; list.forEach(p=>cnt[m[p.p]||0]++);
+  $('patterns').innerHTML = `<h2>已會句型（${list.length} 個）</h2><p class="note">點方塊切換熟練度：⬜ 剛學 → 🟨 看中文說得出 → 🟩 能自造新句。目前 🟩 ${cnt[2]}・🟨 ${cnt[1]}・⬜ ${cnt[0]}</p>
+  <table class="stack"><thead><tr><th>熟練</th><th>句型</th><th>例句</th><th>首次</th></tr></thead><tbody>${list.map(p=>`<tr><td><button class="mast" data-m="${esc(p.p)}" aria-label="${MSL[m[p.p]||0]}">${MS[m[p.p]||0]}</button></td><td class="th"><b>${esc(p.p)}</b></td><td><button class="w th" data-say="${esc(p.ex)}">${esc(p.ex)}</button><br><span class="note">${esc(p.z)}</span></td><td>Day ${p.day}</td></tr>`).join('')}</tbody></table>`;
+}
+function renderReview(){
+  const n = Math.max(todayN,1);
+  const due = [1,3,7,14,30].map(g=>n-g).filter(x=>x>=1);
+  const week = n%7===0, phase = n%30===0;
+  $('review').innerHTML = `<h2>今天（Day ${n}）要複習</h2>
+   ${due.length?`<div class="due">${due.map(x=>`<button class="btn" data-go="${x}" ${DAYS[x]?'':'disabled'}>Day ${x}</button>`).join('')}</div>`:`<p>今天是第一天，還沒有要複習的。明天回來複習 Day 1。</p>`}
+   ${week?'<div class="cmp"><b>今天是週複習日</b><br>不學新句，從本週挑 20 句做口說測驗，再寫一段 3～5 句短文。</div>':''}
+   ${phase?'<div class="cmp"><b>今天是階段檢核</b><br>做一份對應程度的小測，確認可進下一階段。</div>':''}
+   <h2>複習方法</h2><div class="card"><ol style="margin:0;padding-left:20px"><li>打開要複習的那天，只看中文，說出泰文。</li><li>按 ▶ 對照發音，聲調不對的句子再跟讀 3 次。</li><li>熟練度有進步的，到「已會句型」把方塊往上調。</li></ol>
+   <p class="note">間隔：學完後隔天、第 3、7、14、30 天各複習一次。每 7 天是週複習日，每 30 天做階段檢核。</p></div>`;
+}
+function renderRoad(){
+  const ph = phaseOf(cur);
+  $('road').innerHTML = `<h2>半年路線圖：初級 → 高級</h2>` + PHASES.map(p=>`<div class="phase ${p===ph?'cur':''}"><b>階段 ${p.n}<br><span class="note">Day ${p.from}–${p.to}</span></b><div><p><b>${p.name}・${p.lv}</b>${p===ph?'　← 目前':''}</p><p class="th">${esc(p.g)}</p><p class="note">召會主題：${esc(p.c)}</p></div></div>`).join('') +
+  `<p class="note" style="margin-top:14px">泰語沒有像 TOPIK 這樣的通用分級，這裡用 CEFR（A1–C1）對照程度。每日十句是口語與句型的主幹，再搭配每天 10～15 分鐘聽力、每週練寫泰文字母與短文。召會用語依《中老英泰屬靈用語對照表》，各地說法可能不同，請向泰國聖徒確認。</p>`;
+}
+function renderAll(){ header(); renderToday(); renderQuiz(); renderPatterns(); renderReview(); renderRoad(); }
+
+document.addEventListener('click', e=>{
+  const s3 = e.target.closest('[data-say3]'); if (s3){ sayN(s3.dataset.say3,3); return; }
+  const sp = e.target.closest('[data-step]'); if (sp){ openStep(sp.closest('.fs'), Number(sp.dataset.step)); return; }
+  const fn = e.target.closest('[data-fin]'); if (fn){ const box=fn.closest('.fs'), i=box.dataset.fs, k=Number(fn.dataset.fin); const fs=store.get('fs'+cur,{}); fs[i]=[...new Set([...(fs[i]||[]),k])]; store.set('fs'+cur,fs); box.querySelector(`[data-step="${k}"]`).classList.add('done'); box.querySelector('.fs-h .note').textContent=`完成 ${fs[i].length}/5`; if(k<4) openStep(box,k+1); else { box.querySelector('.stage').hidden=true; box.closest('.card').classList.remove('hidek','hidez'); box.querySelectorAll('.step').forEach(b=>b.setAttribute('aria-pressed',false)); } return; }
+  const cl = e.target.closest('[data-close]'); if (cl){ const box=cl.closest('.fs'); box.querySelector('.stage').hidden=true; box.closest('.card').classList.remove('hidek','hidez'); box.querySelectorAll('.step').forEach(b=>b.setAttribute('aria-pressed',false)); return; }
+  const b = e.target.closest('[data-say]'); if (b){ say(b.dataset.say, Number(b.dataset.rate)||1, b.classList.contains('w')?b:null); return; }
+  const t = e.target.closest('.tab'); if (t){ document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected', x===t)); document.querySelectorAll('section').forEach(s=>s.hidden = s.id!==t.dataset.t); location.hash = t.dataset.t; return; }
+  const m = e.target.closest('[data-m]'); if (m){ const st=store.get('mast',{}); st[m.dataset.m]=((st[m.dataset.m]||0)+1)%3; store.set('mast',st); renderPatterns(); return; }
+  const g = e.target.closest('[data-go]'); if (g){ cur=Number(g.dataset.go); renderAll(); document.querySelector('[data-t=today]').click(); scrollTo(0,0); }
+});
+document.addEventListener('change', e=>{ if (e.target.dataset.c!=null){ const d=store.get('chk'+cur,{}); d[e.target.dataset.c]=e.target.checked; store.set('chk'+cur,d); }});
+document.addEventListener('input', e=>{ if (e.target.id==='mine') store.set('mine'+cur, e.target.value); });
+$('prev').onclick = ()=>{ if(cur>1 && DAYS[cur-1]){cur--;renderAll();} };
+$('next').onclick = ()=>{ if(DAYS[cur+1]){cur++;renderAll();} };
+renderAll();
+
+/* ===== 安裝成 App ===== */
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if (standalone) $('backLink').hidden = true;
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+const instOff = store.get('instOff', false);
+let deferred = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (!standalone && !instOff){ $('instTxt').innerHTML = '把<b>每日十句泰語</b>裝到手機桌面，每天一點開就能練。'; $('instBtn').hidden = false; $('inst').classList.add('on'); } });
+$('instBtn').onclick = async () => { if (!deferred) return; deferred.prompt(); try{ await deferred.userChoice; }catch(e){} deferred = null; $('inst').classList.remove('on'); };
+$('instX').onclick = () => { $('inst').classList.remove('on'); store.set('instOff', true); };
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (ios && !standalone && !instOff){ $('instTxt').innerHTML = '裝成 App：在 Safari 點下方 <b>分享 ⬆️</b> → <b>加入主畫面</b>。'; $('inst').classList.add('on'); }
+const h0 = location.hash.slice(1); const tb = document.querySelector(`.tab[data-t="${h0}"]`); if (tb) tb.click();
+}
+</script>
+</body>
+</html>
