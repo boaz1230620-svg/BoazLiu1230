@@ -262,7 +262,9 @@ footer{font-family:var(--serif);font-weight:500}
   [].forEach.call(document.querySelectorAll('details.grp'),function(d){d.addEventListener('toggle',function(){if(d.open)[].forEach.call(document.querySelectorAll('details.grp'),function(o){if(o!==d)o.open=false})})});
   window.addEventListener('hashchange',fromHash);
   fromHash();
-  (function(){var b=document.querySelector('.book.show');if(b&&location.hash.length>1&&!document.getElementById(location.hash.slice(1)).classList.contains('cat')){setTimeout(function(){var y=b.getBoundingClientRect().top+window.pageYOffset-(document.querySelector('nav.cats').offsetHeight+12);window.scrollTo(0,y)},60)}})();
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  function toBook(){var b=document.querySelector('.book.show'),h=decodeURIComponent(location.hash.slice(1)),el=h&&document.getElementById(h);if(!b||!el||el.classList.contains('cat'))return;var y=b.getBoundingClientRect().top+window.pageYOffset-(document.querySelector('nav.cats').offsetHeight+12);window.scrollTo(0,y)}
+  setTimeout(toBook,50);window.addEventListener('load',function(){setTimeout(toBook,150)});
 })();
 </script>
 </body></html>
