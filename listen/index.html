@@ -108,7 +108,7 @@ footer{font-family:var(--serif);font-weight:500}
 <section class="cat nt" id="nt">
 <div class="c-head"><h2>新約</h2><span class="en">New Testament</span></div>
 <p class="group">保羅的十四封書信 <span class="progress" aria-label="已完成 3 / 14"><i style="--p:21%"></i></span><span>已完成 3 / 14，虛線為製作中</span></p>
-<div class="groups"><details class="grp"><summary><b>教義書信</b><span class="g-en">Doctrinal</span><span class="g-n">4 卷</span></summary><div class="picker"><a href="#romans" class="wip">羅馬書</a><a href="#1-corinthians" class="wip">哥林多前書</a><a href="#2-corinthians" class="wip">哥林多後書</a><a href="#galatians" class="wip">加拉太書</a></div></details><details class="grp"><summary><b>獄中書信</b><span class="g-en">Prison Epistles</span><span class="g-n">4 卷・已完成 1</span></summary><div class="picker"><a href="#ephesians" class="wip">以弗所書</a><a href="#philippians">腓立比書</a><a href="#colossians" class="wip">歌羅西書</a><a href="#philemon" class="wip">腓利門書</a></div></details><details class="grp"><summary><b>帖撒羅尼迦書信</b><span class="g-en">Thessalonians</span><span class="g-n">2 卷・已完成 2</span></summary><div class="picker"><a href="#1-thessalonians">帖撒羅尼迦前書</a><a href="#2-thessalonians">帖撒羅尼迦後書</a></div></details><details class="grp"><summary><b>教牧書信</b><span class="g-en">Pastoral Epistles</span><span class="g-n">3 卷</span></summary><div class="picker"><a href="#1-timothy" class="wip">提摩太前書</a><a href="#2-timothy" class="wip">提摩太後書</a><a href="#titus" class="wip">提多書</a></div></details><details class="grp"><summary><b>希伯來書</b><span class="g-en">Hebrews</span><span class="g-n">1 卷</span></summary><div class="picker"><a href="#hebrews" class="wip">希伯來書</a></div></details></div><p class="hint">點分類展開書卷，再點書卷就能聆聽。</p>
+<div class="picker nt-list"><a href="#romans" class="wip">羅馬書</a><a href="#1-corinthians" class="wip">哥林多前書</a><a href="#2-corinthians" class="wip">哥林多後書</a><a href="#galatians" class="wip">加拉太書</a><a href="#ephesians" class="wip">以弗所書</a><a href="#philippians">腓立比書</a><a href="#colossians" class="wip">歌羅西書</a><a href="#philemon" class="wip">腓利門書</a><a href="#1-thessalonians">帖撒羅尼迦前書</a><a href="#2-thessalonians">帖撒羅尼迦後書</a><a href="#1-timothy" class="wip">提摩太前書</a><a href="#2-timothy" class="wip">提摩太後書</a><a href="#titus" class="wip">提多書</a><a href="#hebrews" class="wip">希伯來書</a></div><p class="hint">點書卷名就能聆聽。</p>
 
 <div class="book wip" id="romans">
 <h3>羅馬書</h3>
@@ -245,7 +245,7 @@ footer{font-family:var(--serif);font-weight:500}
     if(el&&el.classList.contains('cat')){cat=el}
     else if(el&&el.classList.contains('book')){book=el;cat=el.closest('section.cat')}
     if(!cat)cat=cats[0];
-    if(!book&&!cat.querySelector('.groups'))book=cat.querySelector('.book:not(.wip)')||cat.querySelector('.book');
+    if(!book&&!cat.querySelector('.nt-list'))book=cat.querySelector('.book:not(.wip)')||cat.querySelector('.book');
     pauseAll();
     cats.forEach(function(c){c.classList.toggle('show',c===cat)});
     [].forEach.call(cat.querySelectorAll('.book'),function(b){b.classList.toggle('show',b===book)});
@@ -257,7 +257,7 @@ footer{font-family:var(--serif);font-weight:500}
   document.addEventListener('click',function(e){
     var a=e.target.closest('nav.cats a,.picker a');if(!a)return;
     e.preventDefault();var id=a.getAttribute('href').slice(1);
-    history.replaceState(null,'','#'+id);show(id);
+    history.replaceState(null,'','#'+id);show(id);if(a.closest('.picker'))setTimeout(toBook,30);
   });
   [].forEach.call(document.querySelectorAll('details.grp'),function(d){d.addEventListener('toggle',function(){if(d.open)[].forEach.call(document.querySelectorAll('details.grp'),function(o){if(o!==d)o.open=false})})});
   window.addEventListener('hashchange',fromHash);
