@@ -52,6 +52,18 @@ figure.v figcaption{display:flex;align-items:center;justify-content:space-betwee
 figure.v figcaption b{display:inline-block;color:#fff;background:var(--a);font-size:13px;letter-spacing:1px;border-radius:999px;padding:2px 12px}
 figure.v figcaption .dur{font-variant-numeric:tabular-nums;letter-spacing:1px}
 figure.v figcaption .dur::before{content:"▶ ";font-size:10px;opacity:.6}
+.groups{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+details.grp{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+details.grp summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 18px;color:var(--c)}
+details.grp summary::-webkit-details-marker{display:none}
+details.grp summary::before{content:"▸";font-size:13px;transition:transform .2s;align-self:center}
+details.grp[open] summary::before{transform:rotate(90deg)}
+details.grp summary b{font-family:var(--serif);font-size:18px;letter-spacing:3px}
+details.grp summary .g-en{font-family:var(--latin);font-style:italic;color:var(--muted);font-size:15px}
+details.grp summary .g-n{margin-left:auto;color:var(--muted);font-size:13px}
+details.grp .picker{margin:0;padding:0 18px 14px}
+details.grp[open]{background:#fff}
+p.hint{margin:12px 2px 0;color:var(--muted);font-size:13px}
 .js section.cat:not(.show),.js .book:not(.show){display:none}
 a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 footer{text-align:center;color:#8a7d66;padding:22px 20px 30px;font-size:14px;letter-spacing:2px;background:#F6EBCF}
@@ -72,7 +84,7 @@ footer{font-family:var(--serif);font-weight:500}
 </style>
 <script>document.documentElement.className+=' js'</script>
 </head><body>
-<header><h1>聆聽主話</h1><p class="lead">三分鐘陪你讀聖經。每段短片都有中文與英文版本，先選舊約、新約或專題，再選要看的書卷或主題。</p><a class="back" href="../">← 回首頁</a></header>
+<header><h1>聆聽主話</h1><p class="lead">三分鐘陪你讀聖經。每段短片都有中文與英文版本，先選舊約、新約或專題，再選要看的書卷或主題。分享時可直接分享某一卷的連結。</p><a class="back" href="../">← 回首頁</a></header>
 <nav class="cats"><a href="#ot" data-cat="ot">舊約<span>1</span></a><a href="#nt" data-cat="nt">新約<span>14</span></a><a href="#topics" data-cat="topics">專題<span>2</span></a></nav>
 <main>
 
@@ -96,7 +108,7 @@ footer{font-family:var(--serif);font-weight:500}
 <section class="cat nt" id="nt">
 <div class="c-head"><h2>新約</h2><span class="en">New Testament</span></div>
 <p class="group">保羅的十四封書信 <span class="progress" aria-label="已完成 3 / 14"><i style="--p:21%"></i></span><span>已完成 3 / 14，虛線為製作中</span></p>
-<div class="picker"><a href="#romans" class="wip">羅馬書</a><a href="#1-corinthians" class="wip">哥林多前書</a><a href="#2-corinthians" class="wip">哥林多後書</a><a href="#galatians" class="wip">加拉太書</a><a href="#ephesians" class="wip">以弗所書</a><a href="#philippians">腓立比書</a><a href="#colossians" class="wip">歌羅西書</a><a href="#1-thessalonians">帖撒羅尼迦前書</a><a href="#2-thessalonians">帖撒羅尼迦後書</a><a href="#1-timothy" class="wip">提摩太前書</a><a href="#2-timothy" class="wip">提摩太後書</a><a href="#titus" class="wip">提多書</a><a href="#philemon" class="wip">腓利門書</a><a href="#hebrews" class="wip">希伯來書</a></div>
+<div class="groups"><details class="grp"><summary><b>教義書信</b><span class="g-en">Doctrinal</span><span class="g-n">4 卷</span></summary><div class="picker"><a href="#romans" class="wip">羅馬書</a><a href="#1-corinthians" class="wip">哥林多前書</a><a href="#2-corinthians" class="wip">哥林多後書</a><a href="#galatians" class="wip">加拉太書</a></div></details><details class="grp"><summary><b>獄中書信</b><span class="g-en">Prison Epistles</span><span class="g-n">4 卷・已完成 1</span></summary><div class="picker"><a href="#ephesians" class="wip">以弗所書</a><a href="#philippians">腓立比書</a><a href="#colossians" class="wip">歌羅西書</a><a href="#philemon" class="wip">腓利門書</a></div></details><details class="grp"><summary><b>帖撒羅尼迦書信</b><span class="g-en">Thessalonians</span><span class="g-n">2 卷・已完成 2</span></summary><div class="picker"><a href="#1-thessalonians">帖撒羅尼迦前書</a><a href="#2-thessalonians">帖撒羅尼迦後書</a></div></details><details class="grp"><summary><b>教牧書信</b><span class="g-en">Pastoral Epistles</span><span class="g-n">3 卷</span></summary><div class="picker"><a href="#1-timothy" class="wip">提摩太前書</a><a href="#2-timothy" class="wip">提摩太後書</a><a href="#titus" class="wip">提多書</a></div></details><details class="grp"><summary><b>希伯來書</b><span class="g-en">Hebrews</span><span class="g-n">1 卷</span></summary><div class="picker"><a href="#hebrews" class="wip">希伯來書</a></div></details></div><p class="hint">點分類展開書卷，再點書卷就能聆聽。</p>
 
 <div class="book wip" id="romans">
 <h3>羅馬書</h3>
@@ -233,12 +245,13 @@ footer{font-family:var(--serif);font-weight:500}
     if(el&&el.classList.contains('cat')){cat=el}
     else if(el&&el.classList.contains('book')){book=el;cat=el.closest('section.cat')}
     if(!cat)cat=cats[0];
-    if(!book)book=cat.querySelector('.book:not(.wip)')||cat.querySelector('.book');
+    if(!book&&!cat.querySelector('.groups'))book=cat.querySelector('.book:not(.wip)')||cat.querySelector('.book');
     pauseAll();
     cats.forEach(function(c){c.classList.toggle('show',c===cat)});
     [].forEach.call(cat.querySelectorAll('.book'),function(b){b.classList.toggle('show',b===book)});
+    [].forEach.call(cat.querySelectorAll('details.grp'),function(d){if(book)d.open=!!d.querySelector('a[href="#'+book.id+'"]')});
     [].forEach.call(document.querySelectorAll('nav.cats a'),function(a){a.classList.toggle('on',a.getAttribute('data-cat')===cat.id)});
-    [].forEach.call(cat.querySelectorAll('.picker a'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+book.id)});
+    [].forEach.call(cat.querySelectorAll('.picker a'),function(a){a.classList.toggle('on',!!book&&a.getAttribute('href')==='#'+book.id)});
   }
   function fromHash(){show(decodeURIComponent(location.hash.slice(1)))}
   document.addEventListener('click',function(e){
@@ -246,8 +259,10 @@ footer{font-family:var(--serif);font-weight:500}
     e.preventDefault();var id=a.getAttribute('href').slice(1);
     history.replaceState(null,'','#'+id);show(id);
   });
+  [].forEach.call(document.querySelectorAll('details.grp'),function(d){d.addEventListener('toggle',function(){if(d.open)[].forEach.call(document.querySelectorAll('details.grp'),function(o){if(o!==d)o.open=false})})});
   window.addEventListener('hashchange',fromHash);
   fromHash();
+  (function(){var b=document.querySelector('.book.show');if(b&&location.hash.length>1&&!document.getElementById(location.hash.slice(1)).classList.contains('cat')){setTimeout(function(){var y=b.getBoundingClientRect().top+window.pageYOffset-(document.querySelector('nav.cats').offsetHeight+12);window.scrollTo(0,y)},60)}})();
 })();
 </script>
 </body></html>
