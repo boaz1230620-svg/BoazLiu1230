@@ -175,11 +175,17 @@ table.data tr.city td{font-weight:700;background:var(--amber-soft)}
 .tchart circle.pt.s1{fill:var(--s1)}.tchart circle.pt.s2{fill:var(--s2)}.tchart circle.pt.s3{fill:var(--s3)}.tchart circle.pt.s4{fill:var(--s4)}
 .tchart line.key{stroke-width:2.5;stroke-linecap:round}
 .tchart text.endlab{fill:var(--text);font-size:11.5px;font-family:inherit;font-variant-numeric:tabular-nums}
-.tchart.sm .now{font-size:12.5px}
 i.sw.s1{background:var(--s1)}i.sw.s2{background:var(--s2)}i.sw.s3{background:var(--s3)}i.sw.s4{background:var(--s4)}
 .ttip i.sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 0;vertical-align:0}
-.trend-grid.g3{grid-template-columns:repeat(3,1fr)}
-@media(max-width:1000px){.trend-grid.g3{grid-template-columns:1fr 1fr}}
+.spick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.spick button{font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--dim);cursor:pointer}
+.spick button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.spage .phead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spage .phead h4{font-size:22px;margin-right:auto}
+.spage .nav{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.spage .pos{font-size:13px;color:var(--dim)}
+.spage table.data{margin-top:8px}
+.spage table.data th{white-space:nowrap}
 .tchart path.ln.part{stroke-dasharray:5 4}
 .tchart circle.pt{fill:var(--accent);stroke:var(--surface);stroke-width:2}
 .tchart circle.pt.on{r:6}
@@ -188,7 +194,7 @@ i.sw.s1{background:var(--s1)}i.sw.s2{background:var(--s2)}i.sw.s3{background:var
 .tchart rect.hit{fill:transparent;cursor:pointer}
 .ttip{position:absolute;pointer-events:none;background:var(--text);color:var(--surface);font-size:12.5px;line-height:1.4;padding:5px 8px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);opacity:0;transition:opacity .1s}
 .ttip b{font-size:14px}
-@media(max-width:640px){.trend-grid,.trend-grid.g3{grid-template-columns:1fr}}
+@media(max-width:640px){.trend-grid{grid-template-columns:1fr}}
 footer{text-align:center;color:var(--dim);font-size:13px;padding:20px}
 @media(max-width:640px){.tabs{grid-template-columns:repeat(3,1fr)}.tiles{grid-template-columns:1fr}header h1{font-size:24px;line-height:32px}.bar-row{grid-template-columns:70px 1fr 110px}}
 </style>
@@ -259,8 +265,9 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:20px}
 <h3>整體大專（全市大學合計，含大區 34）</h3>
 <div class="trend-grid" id="trend-charts"></div>
 <h3>各校</h3>
-<p class="legend">每張圖四條線：<i class="sw s1"></i>主日<i class="sw s2"></i>家聚會（出訪＋受訪）<i class="sw s3"></i>小排<i class="sw s4"></i>福音出訪。各校人數差距大，每張圖的縱軸刻度各自不同；線尾標出最新一個月的平均。</p>
-<div class="trend-grid g3" id="trend-groups"></div>
+<p class="legend">一次看一校，點校名切換。四條線：<i class="sw s1"></i>主日<i class="sw s2"></i>家聚會（出訪＋受訪）<i class="sw s3"></i>小排<i class="sw s4"></i>福音出訪。各校人數差距大，縱軸刻度依該校調整。</p>
+<div class="spick" id="trend-pick" role="tablist" aria-label="選擇學校"></div>
+<div id="trend-groups"></div>
 <p class="legend" id="trend-chartnote"></p>
 <h3>月平均表</h3>
 <div style="overflow-x:auto"><table class="data" id="trend-table"></table></div>
@@ -327,6 +334,9 @@ var esc = function(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
 
 /* tabs */
 function showTab(t){
+  var sub=null; t=String(t); try{ t=decodeURIComponent(t); }catch(_){}
+  if(t.indexOf('/')>0){ sub=t.slice(t.indexOf('/')+1); t=t.slice(0,t.indexOf('/')); }
+  if(sub&&t==='work'&&window.__selectSchool) setTimeout(function(){ window.__selectSchool(sub); },0);
   var b=document.querySelector('#tabs button[data-tab="'+t+'"]'); if(!b) return false;
   document.querySelectorAll('#tabs button').forEach(function(x){ x.classList.toggle('active', x===b); });
   document.querySelectorAll('section.tabpane').forEach(function(x){ x.classList.toggle('active', x.id==='pane-'+t); });
@@ -1002,15 +1012,31 @@ renderWork();
       host.appendChild(box);
       chart(box,[{name:it[1],short:it[2],cls:'c0',pts:pts}],{W:nar?340:480,H:nar?190:200,R:16,label:'全市大學'+it[1]+'每月平均折線圖'});
     });
+    drawSchool();
+  }
+  var names=DATA.groups.map(function(g){ return g.name; }), cur=names[0];
+  try{ var sv0=localStorage.getItem('tc-trend-school'); if(names.indexOf(sv0)>=0) cur=sv0; }catch(_){}
+  var pick=document.getElementById('trend-pick');
+  pick.innerHTML=names.map(function(n){ return '<button type="button" role="tab" data-g="'+esc(n)+'">'+esc(n)+'</button>'; }).join('');
+  function select(n, scroll){ if(names.indexOf(n)<0) return; cur=n; try{ localStorage.setItem('tc-trend-school',n); }catch(_){} drawSchool(); if(scroll) document.getElementById('trend-pick').scrollIntoView({block:'start',behavior:'smooth'}); }
+  pick.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) select(b.getAttribute('data-g')); });
+  window.__selectSchool=function(n){ select(n,true); };
+  function drawSchool(){
+    var nar=window.innerWidth<640, idx=names.indexOf(cur);
+    pick.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-g')===cur?'true':'false'); });
+    var S=CH.map(function(it,i){ return {name:it[1],short:it[2],cls:'s'+(i+1),pts:series(cur,it[0])}; });
     var gh=document.getElementById('trend-groups'); gh.innerHTML='';
-    DATA.groups.forEach(function(g){
-      var S=CH.map(function(it,i){ return {name:it[1],short:it[2],cls:'s'+(i+1),pts:series(g.name,it[0])}; });
-      var box=document.createElement('div'); box.className='tchart sm';
-      var hp=S[0].pts, hi=-1; hp.forEach(function(p,i){ if(p) hi=i; }); var hc=hi>=0?hp[hi]:null, hv=hi>0?hp[hi-1]:null, hd=hc&&hv?hc.v-hv.v:null;
-      box.innerHTML='<h4>'+esc(g.name)+'</h4><p class="now">'+(hc?hc.m+'主日每週平均 '+hc.v.toFixed(1)+(hd!==null?'，比 '+hv.m+(hd>=0?'多 ':'少 ')+Math.abs(hd).toFixed(1):''):'無資料')+'</p>';
-      gh.appendChild(box);
-      chart(box,S,{W:340,H:200,R:84,r:3.5,endNames:true,label:g.name+'每月平均折線圖：主日、家聚會、小排、福音出訪'});
-    });
+    var box=document.createElement('div'); box.className='tchart spage';
+    var hp=S[0].pts, hi=-1; hp.forEach(function(p,i){ if(p) hi=i; }); var hc=hi>=0?hp[hi]:null, hv=hi>0?hp[hi-1]:null, hd=hc&&hv?hc.v-hv.v:null;
+    var prevN=names[(idx-1+names.length)%names.length], nextN=names[(idx+1)%names.length];
+    box.innerHTML='<div class="phead"><h4>'+esc(cur)+'</h4><span class="pos">'+(idx+1)+' / '+names.length+'</span><button type="button" class="nav" data-to="'+esc(prevN)+'">‹ '+esc(prevN)+'</button><button type="button" class="nav" data-to="'+esc(nextN)+'">'+esc(nextN)+' ›</button></div>'
+      +'<p class="now">'+(hc?'<b>'+hc.v.toFixed(1)+'</b>'+hc.m+'主日每週平均'+(hd!==null?'，比 '+hv.m+(hd>=0?'多 ':'少 ')+Math.abs(hd).toFixed(1):''):'無資料')+'</p>';
+    gh.appendChild(box);
+    chart(box,S,{W:nar?360:760,H:nar?230:300,R:nar?84:96,r:nar?3.5:4.5,endNames:true,label:cur+'每月平均折線圖：主日、家聚會、小排、福音出訪'});
+    var t='<tr><th>項目</th>'+months.map(function(m){ return '<th>'+m[0]+'</th>'; }).join('')+'</tr>';
+    S.forEach(function(se){ t+='<tr><td><i class="sw '+se.cls+'" style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px"></i>'+esc(nar?se.short:se.name)+'</td>'+se.pts.map(function(p){ return '<td>'+(p?p.v.toFixed(1):'—')+'</td>'; }).join('')+'</tr>'; });
+    box.insertAdjacentHTML('beforeend','<div style="overflow-x:auto"><table class="data">'+t+'</table></div>');
+    box.querySelectorAll('button.nav').forEach(function(b){ b.addEventListener('click',function(){ select(b.getAttribute('data-to')); }); });
   }
   draw();
   var nar0=window.innerWidth<640; window.addEventListener('resize',function(){ var x=window.innerWidth<640; if(x!==nar0){ nar0=x; draw(); } });
