@@ -169,6 +169,17 @@ table.data tr.city td{font-weight:700;background:var(--amber-soft)}
 .tchart .grid line{stroke:var(--border);stroke-opacity:.45;stroke-width:1}
 .tchart .axis text{fill:var(--dim);font-size:12px;font-family:inherit}
 .tchart path.ln{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+:root{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600}
+@media (prefers-color-scheme:dark){:root{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}}
+.tchart path.ln.s1,.tchart line.key.s1{stroke:var(--s1)}.tchart path.ln.s2,.tchart line.key.s2{stroke:var(--s2)}.tchart path.ln.s3,.tchart line.key.s3{stroke:var(--s3)}.tchart path.ln.s4,.tchart line.key.s4{stroke:var(--s4)}
+.tchart circle.pt.s1{fill:var(--s1)}.tchart circle.pt.s2{fill:var(--s2)}.tchart circle.pt.s3{fill:var(--s3)}.tchart circle.pt.s4{fill:var(--s4)}
+.tchart line.key{stroke-width:2.5;stroke-linecap:round}
+.tchart text.endlab{fill:var(--text);font-size:11.5px;font-family:inherit;font-variant-numeric:tabular-nums}
+.tchart.sm .now{font-size:12.5px}
+i.sw.s1{background:var(--s1)}i.sw.s2{background:var(--s2)}i.sw.s3{background:var(--s3)}i.sw.s4{background:var(--s4)}
+.ttip i.sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 0;vertical-align:0}
+.trend-grid.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1000px){.trend-grid.g3{grid-template-columns:1fr 1fr}}
 .tchart path.ln.part{stroke-dasharray:5 4}
 .tchart circle.pt{fill:var(--accent);stroke:var(--surface);stroke-width:2}
 .tchart circle.pt.on{r:6}
@@ -177,7 +188,7 @@ table.data tr.city td{font-weight:700;background:var(--amber-soft)}
 .tchart rect.hit{fill:transparent;cursor:pointer}
 .ttip{position:absolute;pointer-events:none;background:var(--text);color:var(--surface);font-size:12.5px;line-height:1.4;padding:5px 8px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);opacity:0;transition:opacity .1s}
 .ttip b{font-size:14px}
-@media(max-width:640px){.trend-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.trend-grid,.trend-grid.g3{grid-template-columns:1fr}}
 footer{text-align:center;color:var(--dim);font-size:13px;padding:20px}
 @media(max-width:640px){.tabs{grid-template-columns:repeat(3,1fr)}.tiles{grid-template-columns:1fr}header h1{font-size:24px;line-height:32px}.bar-row{grid-template-columns:70px 1fr 110px}}
 </style>
@@ -245,8 +256,11 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:20px}
 <div class="card">
 <h2 id="trend-title">月平均</h2>
 <p class="legend" id="trend-legend"></p>
-<div class="controls"><label>範圍 <select id="trend-scope"></select></label></div>
+<h3>整體大專（全市大學合計，含大區 34）</h3>
 <div class="trend-grid" id="trend-charts"></div>
+<h3>各校</h3>
+<p class="legend">每張圖四條線：<i class="sw s1"></i>主日<i class="sw s2"></i>家聚會（出訪＋受訪）<i class="sw s3"></i>小排<i class="sw s4"></i>福音出訪。各校人數差距大，每張圖的縱軸刻度各自不同；線尾標出最新一個月的平均。</p>
+<div class="trend-grid g3" id="trend-groups"></div>
 <p class="legend" id="trend-chartnote"></p>
 <h3>月平均表</h3>
 <div style="overflow-x:auto"><table class="data" id="trend-table"></table></div>
@@ -914,8 +928,7 @@ renderWork();
   });
   document.getElementById('trend-table').innerHTML = h;
 
-  /* line charts: monthly average per item */
-  var fullName={total:'13 組合計',city:'全市大學合計（含大區 34）'};
+  /* line charts: monthly averages — 整體大專 + 各校 */
   var ws_=function(m){ return m[1].filter(function(w){ return DATA.weeks[String(w)]; }); };
   var range=function(m){ var w=ws_(m); return w.length ? (w.length>1?'第 '+w[0]+'–'+w[w.length-1]+' 週':'第 '+w[0]+' 週')+'（'+w.length+' 週）' : '無資料'; };
   document.getElementById('trend-title').textContent='月平均（'+months[0][0].replace(' 月','')+'–'+months[months.length-1][0]+'）';
@@ -923,55 +936,84 @@ renderWork();
   var lastM=months[months.length-1], lw=ws_(lastM), partial=false;
   if(lw.length){ var e=new Date(DATA.weeks[String(lw[lw.length-1])].end+'T00:00:00'); var n7=new Date(e); n7.setDate(e.getDate()+7); partial = n7.getMonth()===e.getMonth(); }
   document.getElementById('trend-chartnote').textContent = partial ? lastM[0]+'尚未結束（目前 '+lw.length+' 週），以虛線連接，數字會隨後續週次改變。' : '';
-  var sel=document.getElementById('trend-scope');
-  sel.innerHTML='<option value="city">全市大學合計</option><option value="total">13 組合計</option>'+DATA.groups.map(function(g){ return '<option value="g:'+esc(g.name)+'">'+esc(g.name)+'</option>'; }).join('');
   var val=function(scope,w,key){
     w=String(w);
     if(scope==='city'){ var c=DATA.city[w]; if(!c) return null; return key==='home'?c[1]+c[2]:c[CI[key]]; }
-    if(scope==='total') return DATA.groups.reduce(function(s,g){ var r=DATA.weeks[w].groups[g.name]; return s+(r?r[key]:0); },0);
-    var r=DATA.weeks[w].groups[scope.slice(2)]; return r?r[key]:0;
+    var r=DATA.weeks[w].groups[scope]; return r?r[key]:0;
   };
-  var CH=[['lord','主日'],['home','家聚會（出訪＋受訪）'],['group','小排'],['gospel','福音出訪']];
-  var nice=function(v){ if(v<=0) return 5; var p=Math.pow(10,Math.floor(Math.log10(v))), f=v/p; return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p; };
+  var series=function(scope,key){ return months.map(function(m){ var w=ws_(m).filter(function(x){ return val(scope,x,key)!==null; }); return w.length ? {m:m[0],v:w.reduce(function(s,x){ return s+val(scope,x,key); },0)/w.length,n:w.length} : null; }); };
+  var CH=[['lord','主日','主日'],['home','家聚會（出訪＋受訪）','家聚會'],['group','小排','小排'],['gospel','福音出訪','福音']];
+  var nice=function(v){ if(v<=0) return 1; var p=Math.pow(10,Math.floor(Math.log10(v))), f=v/p; return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p; };
+  /* one SVG line chart; S = [{name,cls,pts}] */
+  function chart(box, S, o){
+    var W=o.W,H=o.H,Lm=36,R=o.R,T=18,B=24, pw=W-Lm-R, ph=H-T-B, last=months.length-1;
+    var mx=0; S.forEach(function(s){ s.pts.forEach(function(p){ if(p&&p.v>mx) mx=p.v; }); });
+    var step=nice(mx/4)||1, top=Math.max(step*4, step*Math.ceil(mx/step))||4;
+    var X=function(i){ return Lm + (months.length>1 ? i*pw/last : pw/2); }, Y=function(v){ return T + ph - v/top*ph; };
+    var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.label)+'"><g class="grid">', t;
+    for(t=0;t<=top+1e-9;t+=step) svg+='<line x1="'+Lm+'" x2="'+(Lm+pw)+'" y1="'+Y(t)+'" y2="'+Y(t)+'"/>';
+    svg+='</g><g class="axis">';
+    for(t=0;t<=top+1e-9;t+=step) svg+='<text x="'+(Lm-6)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+(+t.toFixed(1))+'</text>';
+    months.forEach(function(m,i){ svg+='<text x="'+X(i)+'" y="'+(H-5)+'" text-anchor="middle">'+m[0]+'</text>'; });
+    svg+='</g><line class="cross" y1="'+T+'" y2="'+(T+ph)+'"/>';
+    S.forEach(function(s,si){
+      var d=''; s.pts.forEach(function(p,i){ if(!p||(partial&&i===last)) return; d+=(d?'L':'M')+X(i)+' '+Y(p.v); });
+      svg+='<path class="ln '+s.cls+'" d="'+d+'"/>';
+      if(partial && s.pts[last] && s.pts[last-1]) svg+='<path class="ln part '+s.cls+'" d="M'+X(last-1)+' '+Y(s.pts[last-1].v)+'L'+X(last)+' '+Y(s.pts[last].v)+'"/>';
+      s.pts.forEach(function(p,i){ if(p) svg+='<circle class="pt '+s.cls+'" data-i="'+i+'" cx="'+X(i)+'" cy="'+Y(p.v)+'" r="'+(o.r||4.5)+'"/>'; });
+    });
+    if(o.endNames){ /* direct labels at line ends, nudged apart */
+      var labs=S.map(function(s){ var p=s.pts[last]; return p?{s:s,y:Y(p.v)}:null; }).filter(Boolean).sort(function(a,b){ return a.y-b.y; });
+      for(var k=1;k<labs.length;k++) if(labs[k].y-labs[k-1].y<13) labs[k].y=labs[k-1].y+13;
+      var over=labs.length?labs[labs.length-1].y-(T+ph+4):0; if(over>0) labs.forEach(function(l){ l.y-=over; });
+      labs.forEach(function(l){ var x=X(last)+8; svg+='<line class="key '+l.s.cls+'" x1="'+x+'" x2="'+(x+8)+'" y1="'+l.y+'" y2="'+l.y+'"/><text class="endlab" x="'+(x+11)+'" y="'+(l.y+4)+'">'+esc(l.s.short)+' '+l.s.pts[last].v.toFixed(1)+'</text>'; });
+    } else {
+      var li=-1, s0=S[0]; s0.pts.forEach(function(p,i){ if(p) li=i; });
+      if(li>=0) svg+='<text class="lab" x="'+X(li)+'" y="'+(Y(s0.pts[li].v)-10)+'" text-anchor="'+(li===last&&months.length>1?'end':'middle')+'">'+s0.pts[li].v.toFixed(1)+'</text>';
+    }
+    months.forEach(function(m,i){ var x0=i===0?Lm-10:(X(i-1)+X(i))/2, x1=i===last?Lm+pw+10:(X(i)+X(i+1))/2; svg+='<rect class="hit" data-i="'+i+'" x="'+x0+'" y="'+T+'" width="'+(x1-x0)+'" height="'+ph+'"/>'; });
+    svg+='</svg><div class="ttip"></div>';
+    box.insertAdjacentHTML('beforeend', svg);
+    var tip=box.querySelector('.ttip'), cross=box.querySelector('line.cross'), sv=box.querySelector('svg');
+    var show=function(i){
+      box.querySelectorAll('circle.pt').forEach(function(c){ c.classList.toggle('on', +c.getAttribute('data-i')===i); });
+      var ys=S.map(function(s){ return s.pts[i]; }).filter(Boolean); if(!ys.length){ tip.style.opacity=0; return; }
+      cross.setAttribute('x1',X(i)); cross.setAttribute('x2',X(i)); cross.style.opacity=1;
+      var sr=sv.getBoundingClientRect(), br=box.getBoundingClientRect(), k=sr.width/W, bx=sr.left-br.left, by=sr.top-br.top;
+      var p0=S[0].pts[i]||ys[0], ymin=Math.min.apply(null,ys.map(function(p){ return Y(p.v); }));
+      tip.innerHTML='<b>'+months[i][0]+'</b>　'+p0.n+' 週平均'+(partial&&i===last?'（進行中）':'')+'<br>'+S.map(function(s){ var p=s.pts[i]; return (S.length>1?'<i class="sw '+s.cls+'"></i>'+esc(s.short)+' ':'')+'<b>'+(p?p.v.toFixed(1):'—')+'</b>'; }).join(S.length>1?'<br>':'');
+      tip.style.left=Math.min(Math.max(bx+X(i)*k, 70), box.clientWidth-70)+'px'; tip.style.top=(by+ymin*k-10)+'px'; tip.style.opacity=1;
+    };
+    var hide=function(){ tip.style.opacity=0; cross.style.opacity=0; box.querySelectorAll('circle.pt').forEach(function(c){ c.classList.remove('on'); }); };
+    box.querySelectorAll('rect.hit').forEach(function(r){ var i=+r.getAttribute('data-i'); r.addEventListener('mouseenter',function(){ show(i); }); r.addEventListener('click',function(){ show(i); }); });
+    sv.addEventListener('mouseleave',hide);
+  }
+  function headline(pts, unit){
+    var li=-1; pts.forEach(function(p,i){ if(p) li=i; }); var cur=li>=0?pts[li]:null, prev=li>0?pts[li-1]:null, d=cur&&prev?cur.v-prev.v:null;
+    return cur?'<b>'+cur.v.toFixed(1)+'</b>'+cur.m+unit+(d!==null?'，比 '+prev.m+(d>=0?'多 ':'少 ')+Math.abs(d).toFixed(1):''):'無資料';
+  }
   function draw(){
-    var scope=sel.value, host=document.getElementById('trend-charts'); host.innerHTML='';
+    var nar=window.innerWidth<640;
+    var host=document.getElementById('trend-charts'); host.innerHTML='';
     CH.forEach(function(it){
-      var pts=months.map(function(m){ var w=ws_(m).filter(function(x){ return val(scope,x,it[0])!==null; }); return w.length ? {m:m[0],v:w.reduce(function(s,x){ return s+val(scope,x,it[0]); },0)/w.length,n:w.length} : null; });
-      var W=window.innerWidth<640?340:480,H=window.innerWidth<640?190:200,L=40,R=16,T=22,B=26, pw=W-L-R, ph=H-T-B;
-      var mx=Math.max.apply(null,pts.map(function(p){ return p?p.v:0; })), step=nice(mx/4), top=Math.max(step*4, step*Math.ceil(mx/step)) || 5;
-      var X=function(i){ return L + (months.length>1 ? i*pw/(months.length-1) : pw/2); }, Y=function(v){ return T + ph - v/top*ph; };
-      var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(it[1])+'每月平均折線圖"><g class="grid">';
-      for(var t=0;t<=top+1e-9;t+=step) svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(t)+'" y2="'+Y(t)+'"/>';
-      svg+='</g><g class="axis">';
-      for(t=0;t<=top+1e-9;t+=step) svg+='<text x="'+(L-6)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+(+t.toFixed(1))+'</text>';
-      months.forEach(function(m,i){ svg+='<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle">'+m[0]+'</text>'; });
-      svg+='</g><line class="cross" y1="'+T+'" y2="'+(T+ph)+'"/>';
-      var full='', last=pts.length-1;
-      pts.forEach(function(p,i){ if(!p) return; if(partial && i===last) return; full+=(full?'L':'M')+X(i)+' '+Y(p.v); });
-      svg+='<path class="ln" d="'+full+'"/>';
-      if(partial && pts[last] && pts[last-1]) svg+='<path class="ln part" d="M'+X(last-1)+' '+Y(pts[last-1].v)+'L'+X(last)+' '+Y(pts[last].v)+'"/>';
-      pts.forEach(function(p,i){ if(p) svg+='<circle class="pt" data-i="'+i+'" cx="'+X(i)+'" cy="'+Y(p.v)+'" r="4.5"/>'; });
-      var li=-1; pts.forEach(function(p,i){ if(p) li=i; });
-      if(li>=0) svg+='<text class="lab" x="'+X(li)+'" y="'+(Y(pts[li].v)-10)+'" text-anchor="'+(li===last&&months.length>1?'end':'middle')+'">'+pts[li].v.toFixed(1)+'</text>';
-      pts.forEach(function(p,i){ var x0=i===0?L-10:(X(i-1)+X(i))/2, x1=i===last?W-R+10:(X(i)+X(i+1))/2; svg+='<rect class="hit" data-i="'+i+'" x="'+x0+'" y="'+T+'" width="'+(x1-x0)+'" height="'+ph+'"/>'; });
-      svg+='</svg>';
+      var pts=series('city',it[0]);
       var box=document.createElement('div'); box.className='tchart';
-      var cur=li>=0?pts[li]:null, prev=li>0?pts[li-1]:null, d=cur&&prev?cur.v-prev.v:null;
-      box.innerHTML='<h4>'+esc(it[1])+'</h4><p class="now">'+(cur?'<b>'+cur.v.toFixed(1)+'</b>'+cur.m+'每週平均'+(d!==null?'，比'+prev.m+(d>=0?'多 ':'少 ')+Math.abs(d).toFixed(1):''):'無資料')+'</p>'+svg+'<div class="ttip"></div>';
+      box.innerHTML='<h4>'+esc(it[1])+'</h4><p class="now">'+headline(pts,'每週平均')+'</p>';
       host.appendChild(box);
-      var tip=box.querySelector('.ttip'), cross=box.querySelector('line.cross'), sv=box.querySelector('svg');
-      var show=function(i){ var p=pts[i]; box.querySelectorAll('circle.pt').forEach(function(c){ c.classList.toggle('on', +c.getAttribute('data-i')===i); }); if(!p){ tip.style.opacity=0; return; }
-        cross.setAttribute('x1',X(i)); cross.setAttribute('x2',X(i)); cross.style.opacity=1;
-        var sr=sv.getBoundingClientRect(), br=box.getBoundingClientRect(), k=sr.width/W, bx=sr.left-br.left, by=sr.top-br.top;
-        tip.innerHTML=p.m+'　<b>'+p.v.toFixed(1)+'</b><br>'+(p.n)+' 週平均'+(partial&&i===last?'（進行中）':'');
-        tip.style.left=Math.min(Math.max(bx+X(i)*k, 60), box.clientWidth-60)+'px'; tip.style.top=(by+Y(p.v)*k-10)+'px'; tip.style.opacity=1; };
-      var hide=function(){ tip.style.opacity=0; cross.style.opacity=0; box.querySelectorAll('circle.pt').forEach(function(c){ c.classList.remove('on'); }); };
-      box.querySelectorAll('rect.hit').forEach(function(r){ var i=+r.getAttribute('data-i'); r.addEventListener('mouseenter',function(){ show(i); }); r.addEventListener('click',function(){ show(i); }); });
-      sv.addEventListener('mouseleave',hide);
+      chart(box,[{name:it[1],short:it[2],cls:'c0',pts:pts}],{W:nar?340:480,H:nar?190:200,R:16,label:'全市大學'+it[1]+'每月平均折線圖'});
+    });
+    var gh=document.getElementById('trend-groups'); gh.innerHTML='';
+    DATA.groups.forEach(function(g){
+      var S=CH.map(function(it,i){ return {name:it[1],short:it[2],cls:'s'+(i+1),pts:series(g.name,it[0])}; });
+      var box=document.createElement('div'); box.className='tchart sm';
+      var hp=S[0].pts, hi=-1; hp.forEach(function(p,i){ if(p) hi=i; }); var hc=hi>=0?hp[hi]:null, hv=hi>0?hp[hi-1]:null, hd=hc&&hv?hc.v-hv.v:null;
+      box.innerHTML='<h4>'+esc(g.name)+'</h4><p class="now">'+(hc?hc.m+'主日每週平均 '+hc.v.toFixed(1)+(hd!==null?'，比 '+hv.m+(hd>=0?'多 ':'少 ')+Math.abs(hd).toFixed(1):''):'無資料')+'</p>';
+      gh.appendChild(box);
+      chart(box,S,{W:340,H:200,R:84,r:3.5,endNames:true,label:g.name+'每月平均折線圖：主日、家聚會、小排、福音出訪'});
     });
   }
-  sel.addEventListener('change',draw); draw();
-  var nar=window.innerWidth<640; window.addEventListener('resize',function(){ var x=window.innerWidth<640; if(x!==nar){ nar=x; draw(); } });
+  draw();
+  var nar0=window.innerWidth<640; window.addEventListener('resize',function(){ var x=window.innerWidth<640; if(x!==nar0){ nar0=x; draw(); } });
 })();
 
 /* ---- foreign tab ---- */
