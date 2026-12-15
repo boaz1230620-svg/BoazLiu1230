@@ -16,9 +16,19 @@ footer{text-align:center;color:#999;padding:24px;font-size:14px;line-height:1.8}
 .bar{position:sticky;top:0;z-index:5;background:#FFFDF5;padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #f0e9d6;margin-bottom:16px}
 .bar button,.bar select{border:1px solid #E8B84B;background:#fff;color:#86641A;border-radius:18px;padding:6px 14px;font-size:15px;cursor:pointer}
 tr.playing td{background:#FFF6DE}
+
+.laonav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px;padding:12px;background:#fff;border:2px solid #E8B84B;border-radius:16px;box-shadow:0 4px 14px rgba(134,100,26,.12)}
+.laonav a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;font-size:17px;font-weight:700;text-decoration:none;color:#86641A;background:#FFF6DE;border:2px solid #E8B84B;transition:transform .15s,box-shadow .15s,background .15s}
+.laonav a:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(134,100,26,.25);background:#FFEFC2}
+.laonav a.back{background:#86641A;border-color:#86641A;color:#fff}
+.laonav a.back:hover{background:#6E5214}
+.laonav a.cur{background:#E8B84B;border-color:#E8B84B;color:#fff;cursor:default;pointer-events:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.laonav .sep{flex:1}
+.laonav .lbl{font-size:14px;color:#86641A;font-weight:700;margin-right:2px}
+@media(max-width:600px){.laonav{gap:8px;padding:10px}.laonav a{font-size:15px;padding:8px 14px}.laonav .sep{flex-basis:100%;height:0}}
 </style></head><body>
 <header><h1>人生的奧祕</h1><p class="lead">人生的奧祕中文寮文對照句子：中文、寮語原文、英文發音標示、中文近似音，共 61 句。</p></header>
-<main><p style="margin:0 0 16px"><a href="../" style="color:#86641A;text-decoration:none">← 寮語學習</a>　<a href="../daily/" style="color:#86641A;text-decoration:none">日常用語 →</a></p>
+<main><nav class="laonav" aria-label="寮語學習導覽"><a class="back" href="../../">← 回 Boaz的禾場</a><span class="sep"></span><a href="../">🏠 寮語學習</a><a href="../daily/">💬 日常用語</a><a class="cur" aria-current="page">📖 人生的奧祕</a><a href="../hymns/">🎵 詩歌</a></nav>
 <div class="bar"><button id="all">▶ 全部播放</button><button id="stop">■ 停止</button><label style="color:#555">速度 <select id="rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></label><label style="color:#555"><input type="checkbox" id="rep"> 每句重複 2 次</label></div><section><h2>第一部分</h2><div class="wrap"><table class="tbl"><thead><tr><th>中文意義</th><th>寮語原文</th><th>英文發音標示</th><th>中文/注音近似音</th></tr></thead><tbody>
 <tr><td>人生的奧祕</td><td class="lao">ຄວາມລີ້ລັບແຫ່ງຊີວິດມະນຸດ</td><td class="phon">Khouam-Lee-Lap-Haeng-See-Vit-Ma-Nut</td><td class="phon">狂-利-蠟-橫-夕-V-嘛-努</td></tr>
 <tr><td>(創世記一26上)</td><td class="lao">(ປະຖົມມະການ 1:26)</td><td class="phon">Pa-Thom-Ma-Kan-Boti-Neung-Koti-Sao-Hok</td><td class="phon">巴-統-嘛-甘-波踢能-摳踢韶厚</td></tr>

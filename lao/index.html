@@ -13,9 +13,19 @@ main{max-width:1020px;margin:0 auto;padding:32px 20px 64px}
 .card .go{display:inline-block;margin-top:14px;color:#86641A;font-weight:700}
 footer{text-align:center;color:#999;padding:24px;font-size:14px}
 @media(max-width:600px){h1{font-size:32px}}
+
+.laonav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px;padding:12px;background:#fff;border:2px solid #E8B84B;border-radius:16px;box-shadow:0 4px 14px rgba(134,100,26,.12)}
+.laonav a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;font-size:17px;font-weight:700;text-decoration:none;color:#86641A;background:#FFF6DE;border:2px solid #E8B84B;transition:transform .15s,box-shadow .15s,background .15s}
+.laonav a:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(134,100,26,.25);background:#FFEFC2}
+.laonav a.back{background:#86641A;border-color:#86641A;color:#fff}
+.laonav a.back:hover{background:#6E5214}
+.laonav a.cur{background:#E8B84B;border-color:#E8B84B;color:#fff;cursor:default;pointer-events:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.laonav .sep{flex:1}
+.laonav .lbl{font-size:14px;color:#86641A;font-weight:700;margin-right:2px}
+@media(max-width:600px){.laonav{gap:8px;padding:10px}.laonav a{font-size:15px;padding:8px 14px}.laonav .sep{flex-basis:100%;height:0}}
 </style></head><body>
 <header><h1>寮語學習</h1><p class="lead"><span class="lao">ຮຽນພາສາລາວ</span>　開口說寮語：每一句都可以點來聽發音</p></header>
-<main><p style="margin:0 0 16px"><a href="../" style="color:#86641A;text-decoration:none">← 回首頁</a></p>
+<main><nav class="laonav" aria-label="寮語學習導覽"><a class="back" href="../">← 回 Boaz的禾場</a><span class="sep"></span><a class="cur" aria-current="page">🏠 寮語學習</a><a href="daily/">💬 日常用語</a><a href="mystery/">📖 人生的奧祕</a><a href="hymns/">🎵 詩歌</a></nav>
 <div class="grid">
 <a class="card" href="daily/"><div class="k">單元一</div><div class="t">日常用語</div><div class="l lao">ຄຳເວົ້າປະຈຳວັນ</div>
 <div class="d">打招呼問安、校園生活與認識學生、市場買菜問價與數字、召會生活禱告與認識聖徒。共 59 句＋數字。</div><span class="go">進入學習 →</span></a>
