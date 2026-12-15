@@ -978,8 +978,11 @@ renderWork();
       var over=labs.length?labs[labs.length-1].y-(T+ph+4):0; if(over>0) labs.forEach(function(l){ l.y-=over; });
       labs.forEach(function(l){ var x=X(last)+8; svg+='<line class="key '+l.s.cls+'" x1="'+x+'" x2="'+(x+8)+'" y1="'+l.y+'" y2="'+l.y+'"/><text class="endlab" x="'+(x+11)+'" y="'+(l.y+4)+'">'+esc(l.s.short)+' '+l.s.pts[last].v.toFixed(1)+'</text>'; });
     } else {
-      var li=-1, s0=S[0]; s0.pts.forEach(function(p,i){ if(p) li=i; });
-      if(li>=0) svg+='<text class="lab" x="'+X(li)+'" y="'+(Y(s0.pts[li].v)-10)+'" text-anchor="'+(li===last&&months.length>1?'end':'middle')+'">'+s0.pts[li].v.toFixed(1)+'</text>';
+      var s0=S[0];
+      s0.pts.forEach(function(p,i){ if(!p) return;
+        var nb=[s0.pts[i-1],s0.pts[i+1]].filter(Boolean), below=nb.length&&nb.every(function(q){ return q.v>p.v+top*0.04; }) && Y(p.v)+20<T+ph;
+        var anc=i===0&&months.length>1?'start':(i===last&&months.length>1?'end':'middle');
+        svg+='<text class="lab" x="'+(X(i)+(anc==='start'?-4:anc==='end'?4:0))+'" y="'+(below?Y(p.v)+19:Y(p.v)-10)+'" text-anchor="'+anc+'">'+p.v.toFixed(1)+'</text>'; });
     }
     months.forEach(function(m,i){ var x0=i===0?Lm-10:(X(i-1)+X(i))/2, x1=i===last?Lm+pw+10:(X(i)+X(i+1))/2; svg+='<rect class="hit" data-i="'+i+'" x="'+x0+'" y="'+T+'" width="'+(x1-x0)+'" height="'+ph+'"/>'; });
     svg+='</svg><div class="ttip"></div>';
