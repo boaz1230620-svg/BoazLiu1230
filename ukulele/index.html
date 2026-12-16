@@ -286,8 +286,8 @@ body.kid .sg span{font-size:26px}
 </style>
 <section id="v-finger" class="view band" hidden><div class="wrap">
  <h2>指彈：惟見榮耀裏的基督</h2>
- <p class="lead">不用刷，改用手指一條一條撥。先練第 1 級，熟了再挑戰第 2 級，把旋律彈出來。</p>
- <div class="filters" id="fLv"><button data-l="1">第 1 級・分解和弦（C 調）</button><button data-l="2">第 2 級・旋律指彈（F 原調）</button></div>
+ <p class="lead">不用刷，改用手指一條一條撥，把詩歌的旋律直接彈出來。</p>
+ <div class="filters" id="fLv" hidden></div>
  <div class="note" id="fDesc"></div>
  <div class="guide">
   <div><h3>右手：誰撥哪條弦</h3><div class="rh"><span><b>拇</b>大拇指撥 G、C 弦</span><span><b>食</b>食指撥 E 弦</span><span><b>中</b>中指撥 A 弦</span></div><p>手腕放鬆，手指往手心方向勾，像輕輕抓東西。</p></div>
@@ -297,7 +297,7 @@ body.kid .sg span{font-size:26px}
  </div>
  <div class="row">
   <button class="pri" id="fPlay">開始彈</button>
-  <label for="fbpm">速度 <span id="fbpmV">60</span></label><input type="range" id="fbpm" min="36" max="110" value="60">
+  <label for="fbpm">速度 <span id="fbpmV">56</span></label><input type="range" id="fbpm" min="36" max="110" value="56">
   <select id="fRange" aria-label="練習範圍"><option value="all">全曲</option><option value="0">第 1 行</option><option value="1">第 2 行</option><option value="2">第 3 行</option><option value="3">第 4 行</option></select>
   <label><input type="checkbox" id="fLoop"> 重複</label>
   <label id="fMelWrap"><input type="checkbox" id="fMel" checked> 播放旋律（一起唱）</label>
@@ -610,7 +610,7 @@ const TR={C:'F',G7:'C7',Am:'Dm',Em:'Am',F:'B♭',D7:'G7',G:'C'};
 const BC={F:0,C7:0,Dm:2,Am:0,'B♭':2,G7:2,C:0},BG={F:2,C7:0,Dm:2,Am:2,'B♭':3,G7:0,C:0};
 const POS={60:[1,0],62:[1,2],64:[2,0],65:[2,1],67:[0,0],69:[3,0],72:[3,3]};
 const RH=['拇','拇','食','中'],YS=[100,78,56,34];
-let fl=1,fT=null;
+let fl=2,fT=null;
 function buildF(lv=fl){const fl=lv,so=SONGS.find(s=>s.id==='h329'),ev=[],ca=[],lyr=[],lines=[];let p=0;
  so.l.forEach(line=>{lines.push(p/8);line.forEach(sg=>{let o=p;parseN(sg[3]).forEach(x=>{const d=Math.round((x.r?1:x.d)*2);if(x.r){if(ev.length)ev[ev.length-1].d+=d}else ev.push({s:o,d,m:x.m,n:x.n,lo:x.lo});o+=d});
   for(let k=0;k<sg[2]*2;k++)ca[p+k]=sg[0];const mi=Math.floor(p/8);lyr[mi]=(lyr[mi]||'')+sg[1];p+=sg[2]*2})});
@@ -638,7 +638,7 @@ function posMap(F){const set={};F.slots.flat().forEach(n=>{if(n.fr)set[n.str+'_'
 function renderF(){const F=buildF(),nM=Math.ceil(F.total/8);$$('#fLv button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===fl));
  let h='';F.lines.forEach((a,li)=>{const e=li+1<F.lines.length?F.lines[li+1]:nM;h+='<div class="tline">';for(let m=a;m<e;m++)h+=measSVG(F,m,m===a);h+='</div>'});$('#tabWrap').innerHTML=h;
  $('#fDesc').innerHTML=fl===1?'<b>第 1 級・分解和弦</b>：左手照 TAB 上方的和弦按好不動，右手每一拍撥兩下：<b>拇（C 弦）→ 食（E 弦）→ 中（A 弦）→ 食（E 弦）</b>，一直重複。和弦和「唱歌彈琴」學的一樣，打開「播放旋律」可以邊聽邊唱。':
-  '<b>第 2 級・旋律指彈</b>：粗的數字是旋律，淡的數字是大拇指在第 1、3 拍補的低音。這一級改用原調 F：譜上有點的低音 5、6、7 在 C 調會比烏克麗麗最低的音還低，用 F 調剛好全部落在前 3 格，也能和大家用原調一起唱。左手只會按到右下圖的幾個位置。';
+  '<b>旋律指彈（F 原調）</b>：粗的數字是旋律，淡的數字是大拇指在第 1、3 拍補的低音。這裡改用原調 F：譜上有點的低音 5、6、7 在 C 調會比烏克麗麗最低的音還低，用 F 調剛好全部落在前 3 格，也能和大家用原調一起唱。左手只會按到「左手會用到的位置」圖上的幾個地方。';
  $('#fMapT').textContent=fl===1?'要按的和弦':'左手會用到的位置';
  $('#fMap').innerHTML=fl===1?['C','G7','Am','Em','F','D7','G'].map(c=>`<div>${dia(c,62)}<br>${c}</div>`).join(''):posMap(F);
  $('#fMelWrap').hidden=fl!==1}
@@ -650,7 +650,7 @@ $('#fPlay').onclick=()=>{if(fT){fStop();return}stopAll();ctx();const F=buildF(),
  let s=a,pre=8,prev=null;const held=[0,0,0,0];$('#fPlay').textContent='停止';
  const step=()=>{const ms=60000/+$('#fbpm').value/2;
   if(pre>0){if(pre%2===0)tick(pre===8);pre--;fT=setTimeout(step,ms);return}
-  if(s>=b){if($('#fLoop').checked)s=a;else{fStop();if(r==='all'){st.finger=st.finger||{};const first=!st.finger[fl];st.finger[fl]=1;star(first?3:1,first?`彈完指彈第 ${fl} 級全曲！得到 3 顆星！`:'又彈完一次指彈，得到 1 顆星！')}return}}
+  if(s>=b){if($('#fLoop').checked)s=a;else{fStop();if(r==='all'){st.finger=st.finger||{};const first=!st.finger[fl];st.finger[fl]=1;star(first?3:1,first?`彈完旋律指彈全曲！得到 3 顆星！`:'又彈完一次指彈，得到 1 顆星！')}return}}
   prev&&prev.classList.remove('now');prev=$('#c'+s);if(prev){prev.classList.add('now');if(s%8===0)prev.closest('svg').scrollIntoView({block:'nearest',behavior:'smooth'})}
   const ns=F.slots[s],c=F.ca[s];
   if(fl===1){if(cur!==c){cur=c;curFr=CH[c].f.slice();curG=CH[c].g.slice();drawNeck();$('#chordName').textContent=c}}
@@ -756,7 +756,7 @@ const STK=[
  {id:'s1',n:'第一首歌',d:'彈完任何一首歌',g:'♬',c:'#ff4d6d',t:s=>Object.keys(s.songs).length>=1},
  {id:'s3',n:'小歌手',d:'彈完 3 首不同的歌',g:'♪♪',c:'#2f80ed',t:s=>Object.keys(s.songs).length>=3},
  {id:'hy',n:'讚美的歌',d:'彈完一首詩歌',g:'♥',c:'#d6336c',t:s=>s.songs.jesus||s.songs.grace||s.songs.h329},
- {id:'fs',n:'指彈小高手',d:'彈完指彈第 2 級全曲',g:'pim',c:'#2b6cb0',t:s=>s.finger&&s.finger[2]},
+ {id:'fs',n:'指彈小高手',d:'彈完旋律指彈全曲',g:'pim',c:'#2b6cb0',t:s=>s.finger&&s.finger[2]},
  {id:'pf',n:'滿分小天才',d:'遊戲全部答對',g:'100',c:'#1f9d55',t:s=>s.perfect},
  {id:'t10',n:'十顆星',d:'收集 10 顆星',g:'10',c:'#e0a800',t:s=>s.stars>=10},
  {id:'t50',n:'五十顆星',d:'收集 50 顆星',g:'50',c:'#9a5a2b',t:s=>s.stars>=50}
