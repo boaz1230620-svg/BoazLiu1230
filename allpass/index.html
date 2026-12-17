@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>期末 All Pass 糖 ✦ 考試禱告祝福</title>
+<meta name="description" content="期末考加油！留下你的名字，我們把 All Pass 糖送到你身邊，也為你的考試禱告祝福。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+/* ================== 設定區（只需要改這裡） ==================
+ * 1. 建好 Google 表單（5 題都用「簡答」或「段落」）：
+ *      1 姓名、2 系級、3 可以的時間、4 需要禱告祝福的事、5 聯絡方式
+ * 2. 表單右上「⋮」→「取得預先填入的連結」，
+ *    五題隨意填點字 →「取得連結」→「複製連結」（依題目順序對應）
+ * 3. 把複製的連結貼在下面 PREFILL_URL 的引號裡，存檔即可。
+ * ============================================================ */
+const CONFIG = {
+  PREFILL_URL: "https://docs.google.com/forms/d/e/1FAIpQLSfFdotRAVaY8jSqkcKwfmsvLpGCu1Bi8Q-iNV6tbSRL35Lm2Q/viewform?usp=pp_url&entry.76061397=1&entry.287141071=2&entry.728646192=3&entry.346915466=4&entry.408372318=5",
+  CLUB_NAME: "中興聖經研究社",            // ← 社團名稱，例如「中興大學基督徒團契」，留空則不顯示
+  SHOW_CONTACT: true        // 是否顯示「聯絡方式」欄位（顯示時為必填）
+};
+</script>
+<style>
+  :root{
+    --cream:#fff8ef; --paper:#fffdf9; --peach:#ffd9c2; --peach-deep:#f4a582;
+    --rose:#e9807a; --honey:#f5c26b; --mint:#bfe3d0; --sky:#cfe4f5;
+    --brown:#6b4a3a; --brown-soft:#9a7766; --line:#f0dccb;
+    --shadow:0 10px 30px -12px rgba(150,95,60,.28);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:"Noto Sans TC",system-ui,sans-serif; color:var(--brown);
+    background:
+      radial-gradient(circle at 12% 8%, #ffe9d6 0 120px, transparent 121px),
+      radial-gradient(circle at 92% 18%, #fde3e1 0 90px, transparent 91px),
+      radial-gradient(circle at 85% 88%, #e5f3ea 0 140px, transparent 141px),
+      var(--cream);
+    min-height:100vh; line-height:1.7;
+  }
+  .wk{font-family:"LXGW WenKai TC","Noto Sans TC",serif}
+  .wrap{max-width:620px;margin:0 auto;padding:28px 18px 60px}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding:18px 6px 8px;position:relative}
+  .club{display:inline-block;font-size:.85rem;letter-spacing:.12em;color:var(--brown-soft);
+        background:#fff;border:1px dashed var(--line);padding:3px 14px;border-radius:99px;margin-bottom:10px}
+  .candies{display:flex;justify-content:center;gap:14px;margin:4px 0 10px}
+  .candies svg{width:62px;height:auto;filter:drop-shadow(0 4px 6px rgba(150,95,60,.18))}
+  .candies svg:nth-child(1){animation:bob 3.2s ease-in-out infinite}
+  .candies svg:nth-child(2){animation:bob 3.2s ease-in-out .4s infinite;width:72px}
+  .candies svg:nth-child(3){animation:bob 3.2s ease-in-out .8s infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-7px) rotate(6deg)}}
+  h1{font-family:"LXGW WenKai TC",serif;font-weight:700;font-size:clamp(1.9rem,7vw,2.6rem);
+     margin:.1em 0 .1em;line-height:1.25;letter-spacing:.02em}
+  h1 .pass{color:var(--rose);position:relative;white-space:nowrap}
+  h1 .pass::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.08em;height:.32em;
+     background:var(--honey);opacity:.45;border-radius:6px;z-index:-1}
+  .sub{font-family:"LXGW WenKai TC",serif;font-size:1.15rem;color:var(--brown-soft);margin:6px 0 0}
+
+  /* ---------- intro cards ---------- */
+  .gifts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 22px}
+  .gift{background:var(--paper);border-radius:20px;padding:16px 14px;box-shadow:var(--shadow);
+        text-align:center;border:1px solid var(--line)}
+  .gift .ic{font-size:1.9rem;line-height:1}
+  .gift b{display:block;font-family:"LXGW WenKai TC",serif;font-size:1.12rem;margin:6px 0 2px}
+  .gift span{font-size:.88rem;color:var(--brown-soft)}
+
+  .letter{background:var(--paper);border-radius:22px;padding:20px 22px;box-shadow:var(--shadow);
+          border:1px solid var(--line);font-family:"LXGW WenKai TC",serif;font-size:1.06rem;
+          position:relative;margin-bottom:26px}
+  .letter::before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);
+          width:88px;height:20px;background:rgba(245,194,107,.55);border-radius:3px}
+  .letter p{margin:.35em 0}
+
+  /* ---------- form ---------- */
+  .card{background:var(--paper);border-radius:26px;padding:26px 22px 24px;box-shadow:var(--shadow);
+        border:1px solid var(--line)}
+  .card h2{font-family:"LXGW WenKai TC",serif;margin:0 0 4px;font-size:1.45rem;text-align:center}
+  .card .hint{text-align:center;color:var(--brown-soft);font-size:.9rem;margin:0 0 18px}
+  .field{margin-bottom:20px}
+  .field label.q{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:8px}
+  .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
+       background:var(--peach);font-size:.85rem;color:var(--brown);flex:none}
+  .opt{font-weight:400;font-size:.82rem;color:var(--brown-soft)}
+  input[type=text],textarea{
+    width:100%;font:inherit;color:var(--brown);background:#fff;border:2px solid var(--line);
+    border-radius:14px;padding:12px 14px;outline:none;transition:border-color .2s, box-shadow .2s}
+  textarea{min-height:120px;resize:vertical}
+  input[type=text]:focus,textarea:focus{border-color:var(--peach-deep);box-shadow:0 0 0 4px rgba(244,165,130,.18)}
+  ::placeholder{color:#c4aa9b}
+
+  /* time grid */
+  .tgrid{display:grid;grid-template-columns:auto repeat(3,1fr);gap:6px;align-items:center}
+  .tgrid .hd{text-align:center;font-size:.82rem;color:var(--brown-soft)}
+  .tgrid .hd i{font-style:normal;display:block;font-size:1.05rem}
+  .tgrid .day{font-family:"LXGW WenKai TC",serif;font-weight:700;padding-right:6px;text-align:right;white-space:nowrap}
+  .slot{position:relative}
+  .slot input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .slot span{display:block;text-align:center;padding:9px 0;border-radius:12px;border:2px solid var(--line);
+             background:#fff;font-size:.9rem;transition:all .15s;user-select:none}
+  .slot input:checked + span{background:var(--peach);border-color:var(--peach-deep);font-weight:700}
+  .slot input:checked + span::before{content:"🍬 "}
+  .slot input:focus-visible + span{box-shadow:0 0 0 4px rgba(244,165,130,.3)}
+  .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .quick button{font:inherit;font-size:.8rem;color:var(--brown-soft);background:transparent;
+                border:1px dashed var(--line);border-radius:99px;padding:3px 11px;cursor:pointer}
+  .quick button:hover{border-color:var(--peach-deep);color:var(--brown)}
+
+  .err{color:var(--rose);font-size:.85rem;margin-top:6px;display:none}
+  .field.bad .err{display:block}
+  .field.bad input[type=text],.field.bad textarea{border-color:var(--rose)}
+
+  .privacy{font-size:.84rem;color:var(--brown-soft);background:#fff6ec;border-radius:12px;
+           padding:10px 14px;margin:4px 0 18px}
+  .submit{width:100%;font:inherit;font-family:"LXGW WenKai TC",serif;font-size:1.25rem;font-weight:700;
+          color:#fff;background:linear-gradient(135deg,var(--peach-deep),var(--rose));border:none;
+          border-radius:99px;padding:14px;cursor:pointer;box-shadow:0 10px 20px -8px rgba(233,128,122,.6);
+          transition:transform .15s, filter .15s}
+  .submit:hover{transform:translateY(-2px);filter:brightness(1.04)}
+  .submit:disabled{opacity:.6;cursor:wait;transform:none}
+
+  /* ---------- thanks ---------- */
+  .thanks{display:none;text-align:center;padding:34px 22px}
+  .thanks.show{display:block;animation:pop .5s ease}
+  @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  .thanks .big{font-size:3.4rem;line-height:1;animation:bob 2.6s ease-in-out infinite;display:inline-block}
+  .thanks h2{font-size:1.6rem}
+  .thanks p{font-family:"LXGW WenKai TC",serif;font-size:1.08rem;margin:.4em 0}
+  .again{margin-top:14px;font:inherit;background:none;border:1px dashed var(--line);border-radius:99px;
+         padding:6px 16px;color:var(--brown-soft);cursor:pointer}
+
+  /* ---------- verse ---------- */
+  .verse{margin:30px 4px 0;text-align:center;font-family:"LXGW WenKai TC",serif;color:var(--brown)}
+  .verse q{display:block;font-size:1.04rem;line-height:1.9;quotes:"「" "」"}
+  .verse cite{display:block;font-style:normal;color:var(--brown-soft);font-size:.9rem;margin-top:6px}
+  footer{text-align:center;font-size:.8rem;color:#bfa595;margin-top:26px}
+
+  .setup{display:none;background:#fff3c9;border:1px solid #f0d47a;color:#7a5b10;border-radius:12px;
+         padding:10px 14px;font-size:.85rem;margin-bottom:16px}
+  .setup.show{display:block}
+
+  @media (max-width:420px){
+    .gifts{grid-template-columns:1fr}
+    .slot span{font-size:.82rem;padding:8px 0}
+    .tgrid{gap:5px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="club" id="club" hidden></div>
+    <div class="candies" aria-hidden="true">
+      <!-- 糖果 1 -->
+      <svg viewBox="0 0 80 50"><path d="M14 25 2 12v26zM66 25l12-13v26z" fill="#f5c26b"/><circle cx="40" cy="25" r="20" fill="#f4a582"/><path d="M28 12c10 6 14 20 24 26" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/><path d="M14 25h12M54 25h12" stroke="#f4a582" stroke-width="6"/></svg>
+      <!-- 糖果 2 (A+) -->
+      <svg viewBox="0 0 90 56"><path d="M16 28 2 14v28zM74 28l14-14v28z" fill="#bfe3d0"/><rect x="18" y="8" width="54" height="40" rx="20" fill="#e9807a"/><text x="45" y="35" text-anchor="middle" font-family="LXGW WenKai TC, serif" font-weight="700" font-size="18" fill="#fff">PASS</text></svg>
+      <!-- 糖果 3 -->
+      <svg viewBox="0 0 80 50"><path d="M14 25 2 12v26zM66 25l12-13v26z" fill="#cfe4f5"/><circle cx="40" cy="25" r="20" fill="#f5c26b"/><circle cx="40" cy="25" r="12" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 5" opacity=".8"/><path d="M14 25h12M54 25h12" stroke="#f5c26b" stroke-width="6"/></svg>
+    </div>
+    <h1>期末 <span class="pass">All Pass</span> 糖<br>考試禱告祝福</h1>
+    <p class="sub">熬夜讀書的你，辛苦了 ♡</p>
+  </header>
+
+  <section class="gifts">
+    <div class="gift"><div class="ic">🍬</div><b>送一份 All Pass 糖</b><span>在你方便的時間<br>親手送到你身邊</span></div>
+    <div class="gift"><div class="ic">🙏</div><b>為你禱告祝福</b><span>把你的考試和掛心的事<br>一起帶到神面前</span></div>
+  </section>
+
+  <section class="letter">
+    <p>期末到了，報告、考試一個接一個，</p>
+    <p>有時候讀到深夜，心裡也會有點慌。</p>
+    <p>想送你一點甜甜的小禮物，也想為你禱告——</p>
+    <p>不只願你 all pass，更願你在這段日子裡，心裡有平安。</p>
+  </section>
+
+  <main class="card" id="formCard">
+    <div class="setup" id="setup">⚙️ 目前是<b>預覽模式</b>：還沒有連接 Google 表單，送出的資料不會被儲存。請依檔案開頭「設定區」的說明貼上連結。</div>
+    <form id="form" novalidate>
+      <h2>📮 留下你的小卡</h2>
+      <p class="hint">花一分鐘填寫，我們就會去找你！</p>
+
+      <div class="field" data-f="name">
+        <label class="q" for="name"><span class="num">1</span>姓名</label>
+        <input type="text" id="name" autocomplete="name" placeholder="怎麼稱呼你呢？" maxlength="40">
+        <div class="err">記得留下名字喔～</div>
+      </div>
+
+      <div class="field" data-f="dept">
+        <label class="q" for="dept"><span class="num">2</span>系級</label>
+        <input type="text" id="dept" placeholder="例如：中文三、資工一" maxlength="40">
+        <div class="err">請填寫系級，方便我們找到你</div>
+      </div>
+
+      <div class="field" data-f="time">
+        <label class="q" id="timeLabel"><span class="num">3</span>可以的時間 <span class="opt">（可複選）</span></label>
+        <div class="tgrid" id="tgrid" role="group" aria-labelledby="timeLabel">
+          <div></div>
+          <div class="hd"><i>🌤</i>上午</div>
+          <div class="hd"><i>☀️</i>下午</div>
+          <div class="hd"><i>🌙</i>晚上</div>
+        </div>
+        <div class="quick">
+          <button type="button" data-q="weekday">平日都可以</button>
+          <button type="button" data-q="evening">每天晚上</button>
+          <button type="button" data-q="clear">清除</button>
+        </div>
+        <div class="err">至少選一個時段喔</div>
+      </div>
+
+      <div class="field" data-f="prayer">
+        <label class="q" for="prayer"><span class="num">4</span>需要代禱祝福的事</label>
+        <textarea id="prayer" maxlength="1000" placeholder="例如：週三的微積分期末考、報告來不及、最近睡不好、家人的健康……什麼都可以跟我們說 ♡"></textarea>
+        <div class="err">寫一點點也可以，讓我們知道怎麼為你禱告</div>
+      </div>
+
+      <div class="field" data-f="contact" id="contactField">
+        <label class="q" for="contact"><span class="num">5</span>聯絡方式 <span class="opt">（LINE、臉書或 IG）</span></label>
+        <input type="text" id="contact" placeholder="方便我們約時間送糖給你" maxlength="60">
+        <div class="err">留個聯絡方式，我們才能約時間送糖給你喔</div>
+      </div>
+
+      <div class="privacy">🔒 你寫的內容只有負責禱告和送糖的同工會看到，不會公開。</div>
+
+      <button class="submit" type="submit" id="submitBtn">送出，等待甜甜的祝福 🍬</button>
+    </form>
+
+    <div class="thanks" id="thanks" aria-live="polite">
+      <div class="big">🍬</div>
+      <h2 class="wk">收到囉，謝謝你！</h2>
+      <p id="thanksName">我們會在你方便的時間，把 All Pass 糖送過去。</p>
+      <p>從現在開始，我們也會為你禱告。</p>
+      <p>期末加油，你不是一個人在努力 ♡</p>
+      <button class="again" type="button" id="again">幫朋友再填一份</button>
+    </div>
+  </main>
+
+  <section class="verse">
+    <q>應當一無罣慮，只要凡事藉著禱告、祈求，帶著感謝，將你們所要的告訴神；神那超越人所能理解的平安，必在基督耶穌裡，保衛你們的心懷意念。</q>
+    <cite>— 腓立比書 4:6～7</cite>
+  </section>
+
+  <footer id="foot">願你考試順利，也天天有平安 ✦</footer>
+</div>
+
+<script>
+(function(){
+  const DAYS = ["週一","週二","週三","週四","週五","週六","週日"];
+  const SLOTS = ["上午","下午","晚上"];
+  const grid = document.getElementById("tgrid");
+
+  DAYS.forEach(d=>{
+    const dl = document.createElement("div"); dl.className="day"; dl.textContent=d; grid.appendChild(dl);
+    SLOTS.forEach(s=>{
+      const lab = document.createElement("label"); lab.className="slot";
+      const cb = document.createElement("input"); cb.type="checkbox"; cb.value=d+s;
+      cb.setAttribute("aria-label", d+s);
+      const sp = document.createElement("span"); sp.textContent=s;
+      lab.append(cb, sp); grid.appendChild(lab);
+    });
+  });
+  const boxes = () => [...grid.querySelectorAll("input")];
+
+  document.querySelectorAll(".quick button").forEach(b=>b.addEventListener("click",()=>{
+    const q=b.dataset.q;
+    boxes().forEach(cb=>{
+      if(q==="clear") cb.checked=false;
+      if(q==="weekday" && DAYS.slice(0,5).some(d=>cb.value.startsWith(d))) cb.checked=true;
+      if(q==="evening" && cb.value.endsWith("晚上")) cb.checked=true;
+    });
+    grid.closest(".field").classList.remove("bad");
+  }));
+
+  // club name
+  if(CONFIG.CLUB_NAME){ const c=document.getElementById("club"); c.textContent=CONFIG.CLUB_NAME; c.hidden=false;
+    document.getElementById("foot").textContent = CONFIG.CLUB_NAME+" 祝你考試順利，也天天有平安 ✦"; }
+  if(!CONFIG.SHOW_CONTACT) document.getElementById("contactField").remove();
+
+  // parse Google Form prefill link → action URL + entry ids (answers 1..5)
+  let action=null, ids={};
+  try{
+    if(CONFIG.PREFILL_URL){
+      const u=new URL(CONFIG.PREFILL_URL);
+      if(u.hostname!=="docs.google.com") throw 0;
+      action = u.origin + u.pathname.replace(/\/viewform.*$/,"/formResponse");
+      const keys=["name","dept","time","prayer","contact"];
+      // 依題目順序對應：第1題姓名、第2題系級、第3題時間、第4題禱告、第5題聯絡
+      let i=0; u.searchParams.forEach((v,k)=>{ if(/^entry\.\d+$/.test(k) && i<keys.length) ids[keys[i++]]=k; });
+      if(!ids.name||!ids.dept||!ids.time||!ids.prayer) throw 0;
+    }
+  }catch(e){ action=null; }
+  if(!action) document.getElementById("setup").classList.add("show");
+
+  const form=document.getElementById("form"), btn=document.getElementById("submitBtn");
+  const val=id=>{const el=document.getElementById(id); return el?el.value.trim():"";};
+  const mark=(f,bad)=>{const el=form.querySelector(`[data-f="${f}"]`); if(el) el.classList.toggle("bad",bad);};
+  ["name","dept","prayer","contact"].filter(id=>document.getElementById(id)).forEach(id=>document.getElementById(id).addEventListener("input",()=>mark(id,false)));
+  grid.addEventListener("change",()=>mark("time",false));
+
+  form.addEventListener("submit", async e=>{
+    e.preventDefault();
+    const data={ name:val("name"), dept:val("dept"),
+      time: boxes().filter(b=>b.checked).map(b=>b.value).join("、"),
+      prayer:val("prayer"), contact:val("contact") };
+    let first=null;
+    ["name","dept","time","prayer"].concat(CONFIG.SHOW_CONTACT?["contact"]:[]).forEach(f=>{ const bad=!data[f]; mark(f,bad); if(bad&&!first) first=f; });
+    if(first){ form.querySelector(`[data-f="${first}"]`).scrollIntoView({behavior:"smooth",block:"center"}); return; }
+
+    btn.disabled=true; btn.textContent="傳送中…";
+    try{
+      if(action){
+        const body=new URLSearchParams();
+        Object.keys(ids).forEach(k=>{ if(data[k]) body.append(ids[k], data[k]); });
+        await fetch(action,{method:"POST",mode:"no-cors",body});
+      } else {
+        await new Promise(r=>setTimeout(r,600));
+      }
+      document.getElementById("thanksName").textContent =
+        data.name+"，我們會在你方便的時間，把 All Pass 糖送過去。";
+      form.style.display="none";
+      document.getElementById("thanks").classList.add("show");
+      document.getElementById("formCard").scrollIntoView({behavior:"smooth",block:"start"});
+    }catch(err){
+      alert("網路好像有點不穩，請再按一次送出 🙏");
+    }finally{
+      btn.disabled=false; btn.textContent="送出，等待甜甜的祝福 🍬";
+    }
+  });
+
+  document.getElementById("again").addEventListener("click",()=>{
+    form.reset(); form.style.display="";
+    document.getElementById("thanks").classList.remove("show");
+    form.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad"));
+    document.getElementById("name").focus();
+  });
+})();
+</script>
+</body>
+</html>
