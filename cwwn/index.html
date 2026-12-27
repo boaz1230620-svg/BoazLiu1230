@@ -74,7 +74,7 @@ const un=s=>{let p=0;return s?s.split(' ').map(x=>p+=parseInt(x,36)):[]};
 const vlab=v=>`第${'一二三'[v.s-1]}輯 第${v.n}冊`;
 const url=(c,frag)=>new URL(encodeURIComponent(c[3]),C.vols[c[0]].u).href+(frag&&frag.length?'#:~:'+frag.map(t=>'text='+encodeURIComponent(t).replace(/-/g,'%2D')).join('&'):'');
 const chOf=p=>{let a=0,b=C.first.length-1;while(a<b){const m=(a+b+1)>>1;C.first[m]<=p?a=m:b=m-1}return a};
-const headOf=(c,k)=>{let r='';for(const [i,t] of heads?.[c]||[]){if(i>k)break;r=t}return r};
+const headOf=(c,k)=>{let r='';for(const [i,t] of heads?.[c]||[]){if(i>k)break;if(!/^(讀經|講時|講地)/.test(t))r=t}return r};
 const hl=(t,ts)=>{const n=norm(t);if(n.length!==t.length)return esc(t);const f=new Uint8Array(t.length);for(const w of ts)for(let i=n.indexOf(w);w&&i>=0;i=n.indexOf(w,i+1))f.fill(1,i,i+w.length);let o='',on=0;for(let i=0;i<t.length;i++){if(f[i]!==on){o+=f[i]?'<mark>':'</mark>';on=f[i]}o+=esc(t[i])}return o+(on?'</mark>':'')};
 async function paras(w){
   let L=null;const g=[];
@@ -146,7 +146,7 @@ Promise.all([J('data/catalog.json'),J('data/norm.json')]).then(([c,n])=>{
   $('date').textContent=` 索引日期 ${C.date}。`;
   if(C.full){$('s-full').checked=true;$('s-full').disabled=false}
   else{const k=new Set(C.chaps.map(x=>x[0])).size;for(const i of['s-full','s-head'])$(i).disabled=true;$('p-verse').querySelector('button').disabled=true;$('note').hidden=false;
-    $('note').textContent=`預覽版：62 冊書名齊全，篇名先收 ${k} 冊、${C.chaps.length} 篇。全文、段名和經文搜尋要等索引建立後才會開啟。`;$('kw').value='十字架'}
+    $('note').textContent=`預覽版：62 冊書名齊全，篇名先收 ${k} 冊、${C.chaps.length} 篇。全文、段名和經文搜尋請用完整版：`;$('note').insertAdjacentHTML('beforeend','<a href="https://boaz1230620-svg.github.io/BoazLiu1230/cwwn/" target="_blank" rel="noopener">開啟完整版</a>');$('kw').value='十字架'}
   $('samel').hidden=!$('s-full').checked;$('kw').value?search():catalog('');
 }).catch(()=>$('out').textContent='目錄讀取失敗，請重新整理。');
 if(/github\.io$/.test(location.hostname)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l);navigator.serviceWorker?.register('sw.js').catch(()=>{})}
