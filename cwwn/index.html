@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>倪柝聲文集線上索引</title>
+<meta name="claude:search" content="倪柝聲文集三輯六十二冊的搜尋引擎，可依全文、段名、章名、書名搜尋，並由經文逆查相關信息。書架上的書脊會顯示各冊命中的多寡，結果連到原網站閱讀。深紅色布面書風格。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6b1a26">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1213);--ink:light-dark(#241517,#f3e8e6);--dim:light-dark(#6d5a5c,#b9a5a4);--line:light-dark(#e3d6d5,#443032);--cloth:light-dark(#6b1a26,#4d111b);--hit:light-dark(#0b6a63,#5cc9bd);--soft:light-dark(#f7efed,#291b1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.w{max-width:1000px;margin:auto;padding-inline:16px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--cloth);color:#fff;padding:22px 0 0}
+h1{font:900 clamp(30px,7vw,46px)/1.1 "Noto Serif TC","Songti TC",serif;margin:0 0 14px}
+form.q{display:flex;gap:8px}
+.q input{flex:1;height:50px;border:0;border-radius:4px;padding:0 14px;background:#fff;color:#241517;font-size:18px}
+.go{height:50px;border:0;border-radius:4px;background:#f6cdbd;color:#3f0d15;font-weight:700;padding:0 20px;flex:none}
+.pick{display:flex;flex-wrap:wrap;gap:2px 4px;margin-top:8px}
+.pick label{display:flex;align-items:center;gap:6px;min-height:44px;padding-right:14px}
+.pick input{accent-color:#f6cdbd;width:18px;height:18px;margin:0}
+.vs{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}.vs select{height:50px;border:0;border-radius:4px;background:#fff;color:#241517;padding:0 8px;width:100%}
+.vs button{grid-column:1/-1}
+.tabs{display:flex;gap:4px;margin-bottom:12px}.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:#f3d9d3;min-height:44px;padding:0 14px 0 2px;font-weight:500}
+.tabs [aria-selected=true]{color:#fff;border-color:#f6cdbd;font-weight:700}
+.shelf{margin-top:14px}.row{display:flex;gap:2px;align-items:flex-end;height:62px;border-bottom:5px solid #34090f;padding-inline:2px}
+.row button{flex:1;border:0;padding:0;border-radius:2px 2px 0 0;background:#8d3140;position:relative;overflow:hidden;height:52px}
+.row:nth-child(2) button{background:#7a4a3c}.row:nth-child(3) button{background:#5b4457}
+.row button:nth-child(3n){height:56px}.row button:nth-child(5n+2){height:48px}
+.row i{position:absolute;inset:auto 0 0;background:#ffe3d6;transition:height .3s}
+.row [aria-pressed=true]{outline:3px solid #fff;z-index:1}
+.cap{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#f3d9d3;padding:8px 0 12px}
+</style>
+<header><div class="w">
+<h1>倪柝聲文集線上索引</h1>
+<div class="tabs" role="tablist"><button role="tab" id="t-text" aria-selected="true">搜尋文字</button><button role="tab" id="t-verse" aria-selected="false">搜尋經文</button><button role="tab" id="t-cat" aria-selected="false">目錄</button></div>
+<div id="p-text"><form class="q" id="f"><input id="kw" type="search" autocomplete="off" aria-label="搜尋字串" placeholder="最多四個字串，用空格隔開"><button class="go">搜尋</button></form>
+<div class="pick" id="scope"><label><input type="radio" name="s" value="full" id="s-full">全文</label><label><input type="radio" name="s" value="head" id="s-head">段名</label><label><input type="radio" name="s" value="chap" id="s-chap" checked>章名</label><label><input type="radio" name="s" value="vol" id="s-vol">書名</label><label id="samel"><input type="checkbox" id="same">須在同一段</label></div></div>
+<form id="p-verse" class="vs" hidden><select id="vb" aria-label="書卷"></select><select id="vc" aria-label="章"></select><select id="vv" aria-label="節"></select><button class="go">搜尋經文</button></form>
+<div id="p-cat" hidden><form class="q" onsubmit="return false"><input id="cf" type="search" autocomplete="off" aria-label="過濾目錄" placeholder="輸入書名或篇名過濾"></form></div>
+<div class="shelf" id="shelf"></div><div class="cap"><span id="cap">三輯，共 62 冊。點書脊只看那一冊。</span></div>
+</div></header>
+<style>
+main{padding-block:18px 48px}.note{background:var(--soft);padding:12px 14px;border-radius:4px;margin:0 0 16px;font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:6px}.bar h2{font:700 22px/1.3 "Noto Serif TC",serif;margin:0;flex:1 1 220px}
+.bar button,.bar select,.more{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:0 12px}
+.r{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}
+.r a{color:var(--ink);font-weight:700;font-size:18px;line-height:1.4;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}.r a:hover{text-decoration-color:var(--hit)}
+.r .n{color:var(--hit);font-weight:700;font-size:20px;white-space:nowrap}.r .n small{font-weight:400;font-size:13px}
+.src{color:var(--dim);font-size:14px;grid-column:1/-1}.r ul{grid-column:1/-1;margin:4px 0 0;padding:0;list-style:none;font-size:15px}.r li{padding:2px 0}.r li span{color:var(--dim);display:inline-block;width:5.2em}
+mark{background:none;color:var(--hit);font-weight:700}
+details{border-top:1px solid var(--line)}summary{min-height:48px;padding:11px 0;cursor:pointer;font-weight:500}summary small{color:var(--dim);font-size:14px;margin-left:8px;font-weight:400}
+details ol{list-style:none;margin:0;padding:0 0 14px 18px}details li a{display:block;padding:8px 0;color:var(--ink)}details .g{color:var(--dim);font-size:14px;padding-top:8px}
+h3{font:700 20px/1.3 "Noto Serif TC",serif;margin:22px 0 8px}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:14px;color:var(--dim)}footer a{color:inherit}
+</style>
+<main class="w"><p class="note" id="note" hidden></p><div id="out" aria-live="polite">載入目錄中…</div></main>
+<footer><div class="w">本索引只記錄字詞所在的篇與段，不存放文集內文；點篇名到<a href="http://www.christiansquare.org/%E5%80%AA%E6%9F%9D%E8%81%B2%E6%96%87%E9%9B%86/%E5%80%AA%E6%9F%9D%E5%A3%B0%E6%96%87%E9%9B%86%E7%9A%84%E7%9B%AE%E5%BD%95.htm">來源網站</a>閱讀。引用時請以書房出版的紙本或電子版核對。<span id="date"></span></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const BN='創世記 出埃及記 利未記 民數記 申命記 約書亞記 士師記 路得記 撒母耳記上 撒母耳記下 列王紀上 列王紀下 歷代志上 歷代志下 以斯拉記 尼希米記 以斯帖記 約伯記 詩篇 箴言 傳道書 雅歌 以賽亞書 耶利米書 耶利米哀歌 以西結書 但以理書 何西阿書 約珥書 阿摩司書 俄巴底亞書 約拿書 彌迦書 那鴻書 哈巴谷書 西番雅書 哈該書 撒迦利亞書 瑪拉基書 馬太福音 馬可福音 路加福音 約翰福音 使徒行傳 羅馬書 哥林多前書 哥林多後書 加拉太書 以弗所書 腓立比書 歌羅西書 帖撒羅尼迦前書 帖撒羅尼迦後書 提摩太前書 提摩太後書 提多書 腓利門書 希伯來書 雅各書 彼得前書 彼得後書 約翰一書 約翰二書 約翰三書 猶大書 啟示錄'.split(' ');
+const BA='创 出 利 民 申 书 士 得 撒上 撒下 王上 王下 代上 代下 拉 尼 斯 伯 诗 箴 传 歌 赛 耶 哀 结 但 何 珥 摩 俄 拿 弥 鸿 哈 番 该 亚 玛 太 可 路 约 徒 罗 林前 林后 加 弗 腓 西 帖前 帖后 提前 提后 多 门 来 雅 彼前 彼后 约壹 约贰 约叁 犹 启'.split(' ');
+const CC=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
+let C,map={},heads,sel=-1,cur=null,sort='n',shown=40,ncT,ncV;const cache={};
+const norm=s=>[...s].map(c=>map[c]||c).join('').replace(/召会/g,'教会');
+const J=u=>cache[u]??=fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()}).catch(e=>{delete cache[u];throw e});
+const un=s=>{let p=0;return s?s.split(' ').map(x=>p+=parseInt(x,36)):[]};
+const vlab=v=>`第${'一二三'[v.s-1]}輯 第${v.n}冊`;
+const url=(c,frag)=>new URL(encodeURIComponent(c[3]),C.vols[c[0]].u).href+(frag&&frag.length?'#:~:'+frag.map(t=>'text='+encodeURIComponent(t).replace(/-/g,'%2D')).join('&'):'');
+const chOf=p=>{let a=0,b=C.first.length-1;while(a<b){const m=(a+b+1)>>1;C.first[m]<=p?a=m:b=m-1}return a};
+const headOf=(c,k)=>{let r='';for(const [i,t] of heads?.[c]||[]){if(i>k)break;r=t}return r};
+const hl=(t,ts)=>{const n=norm(t);if(n.length!==t.length)return esc(t);const f=new Uint8Array(t.length);for(const w of ts)for(let i=n.indexOf(w);w&&i>=0;i=n.indexOf(w,i+1))f.fill(1,i,i+w.length);let o='',on=0;for(let i=0;i<t.length;i++){if(f[i]!==on){o+=f[i]?'<mark>':'</mark>';on=f[i]}o+=esc(t[i])}return o+(on?'</mark>':'')};
+async function paras(w){
+  let L=null;const g=[];
+  for(const r of w.match(/[\u3400-\u9fff]+|[A-Za-z0-9]+/g)||[]){if(/^[\x00-\x7f]/.test(r))g.push(r.toLowerCase());else for(let i=0;i<r.length-1;i++)g.push(r.slice(i,i+2))}
+  if(!g.length)return null;
+  const D=await Promise.all(g.map(x=>J(`data/idx/${x.charCodeAt(0)%256}.json`)));
+  for(const x of g.map((x,i)=>un(D[i][x])).sort((a,b)=>a.length-b.length)){if(!L)L=x;else{const s=new Set(x);L=L.filter(p=>s.has(p))}}
+  return L}
+function group(sets,same){
+  if(same&&sets.length>1){const S=sets.slice(1).map(x=>new Set(x));sets=[sets[0].filter(p=>S.every(s=>s.has(p)))]}
+  const M=sets.map(L=>{const m=new Map;for(const p of L){const c=chOf(p);m.has(c)?m.get(c).push(p):m.set(c,[p])}return m});
+  return [...M[0].keys()].filter(c=>M.every(m=>m.has(c))).map(c=>({c,p:[...new Set(M.flatMap(m=>m.get(c)))].sort((a,b)=>a-b)}))}
+async function search(){
+  const raw=$('kw').value.trim().split(/[\s　]+/).filter(Boolean).slice(0,4),ts=raw.map(norm),sc=document.querySelector('[name=s]:checked').value;
+  if(!ts.length){cur=null;return catalog('')}
+  $('out').textContent='搜尋中…';shown=40;sel=-1;let R=[],unit='段';
+  try{
+  if(sc==='full'){const S=await Promise.all(ts.map(paras));heads=await J('data/heads.json');
+    if(S.some(x=>!x)){cur=null;paint([]);$('out').textContent='全文搜尋的每個字串至少要兩個中文字。';return}
+    R=group(S,$('same').checked).map(r=>({...r,n:r.p.length}))}
+  else if(sc==='head'){heads=await J('data/heads.json');heads.forEach((H,c)=>{const n=H.map(h=>norm(h[1]));if(ts.every(t=>n.some(x=>x.includes(t)))){const k=H.filter((h,i)=>ts.some(t=>n[i].includes(t)));R.push({c,n:k.length,h:k})}});unit='處'}
+  else if(sc==='chap'){C.chaps.forEach((x,c)=>{if(ts.every(t=>ncT[c].includes(t)))R.push({c,n:0})})}
+  else{C.vols.forEach((v,i)=>{if(ts.every(t=>ncV[i].includes(t)))R.push({v:i,n:0})})}
+  }catch(e){$('out').textContent='索引檔讀取失敗，請檢查網路後再試一次。';return}
+  cur={R,ts,unit,title:raw.join('、'),frag:[...new Set([...raw.map(x=>[...x].map(c=>map[c]&&!'预著'.includes(map[c])?map[c]:c).join('')),...ts])]};show()}
+async function verse(){
+  const b=+$('vb').value,c=+$('vc').value,v=+$('vv').value;$('out').textContent='搜尋中…';shown=40;sel=-1;
+  try{const D=await J(`data/ver/${b+1}.json`);heads=await J('data/heads.json');
+    const L=v?un(D[c+':'+v]):[...new Set(Object.keys(D).filter(k=>k.startsWith(c+':')).flatMap(k=>un(D[k])))].sort((a,z)=>a-z);
+    const cn='零一二三四五六七八九'.split(''),num=n=>n>=100?(n%100?cn[Math.floor(n/100)]+'百'+(n%100<10?'零':'')+num(n%100).replace(/^十/,'一十'):cn[n/100]+'百'):n>=10?(n>=20?cn[Math.floor(n/10)]:'')+'十'+(n%10?cn[n%10]:''):cn[n];
+    cur={R:group([L]).map(r=>({...r,n:r.p.length})),ts:[],unit:'段',title:`${BN[b]} ${c}${v?':'+v:' 全章'}`,frag:[BA[b]+num(c)+(v||'')]};show()
+  }catch(e){$('out').textContent='索引檔讀取失敗，請檢查網路後再試一次。'}}
+const vol=r=>r.v??C.chaps[r.c][0];
+function paint(R){const n=C.vols.map(()=>0);R.forEach(r=>n[vol(r)]+=r.n||1);const m=Math.max(1,...n);
+  document.querySelectorAll('.row button').forEach(b=>{const i=+b.dataset.v;b.firstChild.style.height=n[i]?18+82*Math.sqrt(n[i]/m)+'%':'0';b.setAttribute('aria-pressed',i===sel);b.setAttribute('aria-label',`${vlab(C.vols[i])} ${C.vols[i].t}${n[i]?'，'+n[i]+' 筆':''}`)});
+  $('cap').textContent=sel>=0?`${vlab(C.vols[sel])}《${C.vols[sel].t}》，再點一次取消`:R.length?'亮起越高，該冊命中越多。點書脊只看那一冊。':'三輯，共 '+C.vols.length+' 冊。點書脊只看那一冊。'}
+function show(){
+  if(!cur)return catalog($('cf').value);
+  paint(cur.R);let R=cur.R.filter(r=>sel<0||vol(r)===sel);
+  R=[...R].sort((a,b)=>sort==='n'?b.n-a.n||(a.c??a.v)-(b.c??b.v):(a.c??a.v)-(b.c??b.v));cur.view=R;
+  const tot=R.reduce((s,r)=>s+r.n,0);
+  $('out').innerHTML=`<div class="bar"><h2>「${esc(cur.title)}」${R.length} ${cur.R[0]?.v!=null?'冊':'篇'}${tot?`，${tot} ${cur.unit}`:''}</h2>${R.length?`<select id="so" aria-label="排序"><option value="n">依出現次數</option><option value="o">依文集次序</option></select><button id="cp">複製清單</button>`:''}</div>`+
+  (R.length?R.slice(0,shown).map(r=>{
+    if(r.v!=null){const v=C.vols[r.v];return `<div class="r"><a href="${esc(v.u)}" target="_blank" rel="noopener">${hl(v.t,cur.ts)}</a><span></span><div class="src">${vlab(v)}</div></div>`}
+    const c=C.chaps[r.c],v=C.vols[c[0]];let li='';
+    if(r.h)li=r.h.slice(0,6).map(h=>`<li>${hl(h[1],cur.ts)}</li>`).join('');
+    else if(r.p)li=r.p.slice(0,5).map(p=>{const k=p-C.first[r.c];return `<li><span>第 ${k+1} 段</span>${esc(headOf(r.c,k))}</li>`}).join('')+(r.p.length>5?`<li><span></span>還有 ${r.p.length-5} 段</li>`:'');
+    return `<div class="r"><a href="${esc(url(c,r.p?cur.frag:null))}" target="_blank" rel="noopener">${hl(c[1],cur.ts)}</a><span class="n">${r.n?r.n+` <small>${cur.unit}</small>`:''}</span><div class="src">${vlab(v)}《${esc(v.t)}》${c[2]?esc(c[2]):''}</div>${li?`<ul>${li}</ul>`:''}</div>`}).join('')+(R.length>shown?`<button class="more" id="mo">再看 40 筆</button>`:''):`<p>找不到符合的結果。可以少用幾個字串，或換成其他搜尋範圍。</p>`);
+  if($('so')){$('so').value=sort;$('so').onchange=e=>{sort=e.target.value;show()}}
+  if($('mo'))$('mo').onclick=()=>{shown+=40;show()};
+  if($('cp'))$('cp').onclick=async e=>{const t=`倪柝聲文集「${cur.title}」\n`+R.slice(0,300).map(r=>r.v!=null?`${vlab(C.vols[r.v])}《${C.vols[r.v].t}》`:`${vlab(C.vols[vol(r)])}《${C.vols[vol(r)].t}》${C.chaps[r.c][1]}${r.n?`（${r.n}${cur.unit}）`:''}`).join('\n');try{await navigator.clipboard.writeText(t);e.target.textContent='已複製'}catch{e.target.textContent='無法複製'}}}
+function catalog(q){
+  const ts=norm(q).split(/[\s　]+/).filter(Boolean);paint([]);
+  $('out').innerHTML=[1,2,3].map(s=>{const h=C.vols.map((v,i)=>{if(v.s!==s||(sel>=0&&i!==sel))return'';
+    const own=ts.every(t=>ncV[i].includes(t)),all=C.chaps.map((c,k)=>k).filter(k=>C.chaps[k][0]===i),L=own?all:all.filter(k=>ts.every(t=>ncT[k].includes(t)));
+    if(!own&&!L.length)return'';let g='';
+    return `<details${sel===i||(ts.length&&!own)?' open':''}><summary>${v.n}　${hl(v.t,ts)}<small>${all.length?all.length+' 篇':''}</small></summary><ol>${L.map(k=>{const c=C.chaps[k],G=c[2]!==g?(g=c[2],g?`<li class="g">${esc(g)}</li>`:''):'';return G+`<li><a href="${esc(url(c))}" target="_blank" rel="noopener">${hl(c[1],ts)}</a></li>`}).join('')}<li><a href="${esc(v.u)}" target="_blank" rel="noopener">到來源網站看本冊目錄</a></li></ol></details>`}).join('');return h?`<h3>第${'一二三'[s-1]}輯</h3>`+h:''}).join('')||'<p>目錄裡沒有符合的書名或篇名。</p>'}
+function tab(n){for(const k of['text','verse','cat']){$('p-'+k).hidden=k!==n;$('t-'+k).setAttribute('aria-selected',k===n)}cur=null;sel=-1;if(n==='text'&&$('kw').value.trim())search();else catalog(n==='cat'?$('cf').value:'')}
+for(const k of['text','verse','cat'])$('t-'+k).onclick=()=>tab(k);
+$('f').onsubmit=e=>{e.preventDefault();$('kw').blur();search()};$('p-verse').onsubmit=e=>{e.preventDefault();verse()};
+$('cf').oninput=e=>{cur=null;catalog(e.target.value)};$('scope').onchange=()=>{$('samel').hidden=!$('s-full').checked;if($('kw').value.trim())search()};
+$('vb').innerHTML=BN.map((b,i)=>`<option value="${i}">${b}</option>`).join('');
+const chs=()=>$('vc').innerHTML=Array.from({length:CC[$('vb').value]},(_,i)=>`<option value="${i+1}">${i+1} 章</option>`).join('');$('vb').onchange=chs;chs();
+$('vv').innerHTML='<option value="0">全章</option>'+Array.from({length:176},(_,i)=>`<option value="${i+1}">${i+1} 節</option>`).join('');
+Promise.all([J('data/catalog.json'),J('data/norm.json')]).then(([c,n])=>{
+  C=c;const a=[...n[0]],b=[...n[1]];a.forEach((x,i)=>map[x]=b[i]);ncT=C.chaps.map(x=>norm(x[1]));ncV=C.vols.map(v=>norm(v.t));
+  $('shelf').innerHTML=[1,2,3].map(s=>`<div class="row">${C.vols.map((v,i)=>v.s===s?`<button data-v="${i}" title="${esc(v.t)}"><i style="height:0"></i></button>`:'').join('')}</div>`).join('');
+  $('shelf').onclick=e=>{const x=e.target.closest('button');if(!x)return;const i=+x.dataset.v;sel=sel===i?-1:i;shown=40;show()};
+  $('date').textContent=` 索引日期 ${C.date}。`;
+  if(C.full){$('s-full').checked=true;$('s-full').disabled=false}
+  else{const k=new Set(C.chaps.map(x=>x[0])).size;for(const i of['s-full','s-head'])$(i).disabled=true;$('p-verse').querySelector('button').disabled=true;$('note').hidden=false;
+    $('note').textContent=`預覽版：62 冊書名齊全，篇名先收 ${k} 冊、${C.chaps.length} 篇。全文、段名和經文搜尋要等索引建立後才會開啟。`;$('kw').value='十字架'}
+  $('samel').hidden=!$('s-full').checked;$('kw').value?search():catalog('');
+}).catch(()=>$('out').textContent='目錄讀取失敗，請重新整理。');
+if(/github\.io$/.test(location.hostname)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l);navigator.serviceWorker?.register('sw.js').catch(()=>{})}
+}
+</script></body></html>

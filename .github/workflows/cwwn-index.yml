@@ -1,0 +1,30 @@
+name: 建立倪柝聲文集索引
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [cwwn/build_index.py, .github/workflows/cwwn-index.yml]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/cache@v4
+        with:
+          path: cwwn/.cache
+          key: cwwn-${{ github.run_id }}
+          restore-keys: cwwn-
+      - run: pip install beautifulsoup4 opencc-python-reimplemented
+      - run: python build_index.py
+        working-directory: cwwn
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add cwwn/data
+          git diff --cached --quiet || git commit -m "更新倪柝聲文集索引"
+          git pull --rebase && git push
