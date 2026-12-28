@@ -8,16 +8,24 @@
 <a class="home" href="../#history">← 回首頁</a>
 
 <h1>列王與申言者時間線</h1>
-<p class="lead">撒母耳記、列王紀、歷代志。點選任何一個王、人物或申言者，就展開事蹟和經文。</p>
-<input id="q" type="search" placeholder="搜尋：約押、押沙龍、希西家…" aria-label="搜尋人物或事件"><div id="hits"></div>
-<h2>一、聯合王國</h2><p class="sub">從撒母耳到所羅門</p><div id="united"></div>
-<h2>二、分裂的王國</h2><p class="sub">左邊是猶大，中間是以色列，右邊是同時期的申言者。</p>
-<div class="key"><span><span class="v g">善</span>行耶和華看為正的事</span><span><span class="v m">善→惡</span>先善後惡</span><span><span class="v e">惡</span>行惡</span><span><span class="kb">大</span>大申言者書</span><span><span class="kb">小</span>小申言者書</span><span><span class="kd">虛線</span>沒有書卷的申言者</span></div>
+<p class="lead">先選一個主題，再點人物，展開事蹟和經文。</p>
+<div id="menu" role="group" aria-label="選擇主題">
+<a href="#v1" data-view="1"><b>撒母耳到所羅門</b><span>聯合王國的四個人</span></a>
+<a href="#v2" data-view="2"><b>所羅門到南北國分裂</b><span>分裂的經過、諸王、申言者</span></a>
+<a href="#v3" data-view="3"><b>大衛家的關係</b><span>人物關係圖</span></a>
+<a href="#v4" data-view="4"><b>其他人物</b><span>按時期選擇</span></a></div>
+<input id="q" type="search" placeholder="或直接搜尋：約押、希西家…" aria-label="搜尋人物或事件"><div id="hits"></div>
+<section class="view" id="view1" hidden><h2>撒母耳到所羅門</h2><p class="sub">點名字看事蹟；人物和申言者收在下面。</p><div id="united"></div></section>
+<section class="view" id="view2" hidden><h2>所羅門到南北國分裂</h2><p class="sub">國為什麼分裂</p>
+<ol class="split" id="split"></ol>
+<h3 class="vh">分裂以後</h3><div class="seg" id="ranges" role="group" aria-label="選擇年代"></div>
+<div class="key"><span><span class="v g">善</span>行正事</span><span><span class="v m">善→惡</span>先善後惡</span><span><span class="v e">惡</span>行惡</span><span><span class="kb">大</span><span class="kb">小</span>申言者書</span><span><span class="kd">虛線</span>沒有書卷的申言者</span></div>
 <div class="heads"><span class="y">主前</span><span class="a">猶大</span><span class="b">以色列</span><span class="o">申言者</span></div><div id="chart"></div>
-<a class="next" href="../return-timeline/">接著看：以斯拉、尼希米、以斯帖</a>
-<h2>三、特別人物</h2><p class="sub">按時期排列</p><div id="people"></div>
-<div class="note"><p><b>年代：</b>圖上諸王用傳統年代（烏雪系統），申言者盡職的時間照各卷生命讀經的介言；但以理、以西結和沒有書卷的申言者，由經文推算。兩者屬同一套年代系統，所以能互相對齊。近代學者的年代較晚（例如國度分裂約在主前 931 年），列在各王的內容裏供參考。</p>
+<a class="next" href="../return-timeline/">接著看：以斯拉、尼希米、以斯帖</a></section>
+<section class="view" id="view3" hidden><h2>大衛家的關係</h2><p class="sub">選一張圖；點圖上的人，看他和所有人的關係。</p><div id="rel"></div></section>
+<section class="view" id="view4" hidden><h2>其他人物</h2><p class="sub">先選時期。大衛周圍的人在「大衛家的關係」。</p><div class="seg" id="pg" role="group" aria-label="選擇時期"></div><div id="people"></div></section>
+<details class="note"><summary>年代和經文的說明</summary><p><b>年代：</b>圖上諸王用傳統年代（烏雪系統），申言者盡職的時間照各卷生命讀經的介言；但以理、以西結和沒有書卷的申言者，由經文推算。兩者屬同一套年代系統，所以能互相對齊。近代學者的年代較晚（例如國度分裂約在主前 931 年），列在各王的內容裏供參考。</p>
 <p>為了方便點選，在位很短的王，高度有放大。</p>
-<p><b>經文：</b>經節連到<a href="https://line.twgbr.org/recoveryversion/bible/index.html" target="_blank" rel="noopener">聖經恢復本線上版</a>的那一章。事蹟是摘要，請以經文為準。</p></div>
+<p><b>經文：</b>經節連到<a href="https://line.twgbr.org/recoveryversion/bible/index.html" target="_blank" rel="noopener">聖經恢復本線上版</a>的那一章。事蹟是摘要，請以經文為準。</p></details>
 </div><dialog id="sheet" aria-labelledby="dt"></dialog>
-<script>window.CFG={cols:["J","I"],verdict:1,gs:"時期",ov:{J:"同時期的以色列王",I:"同時期的猶大王"},dup:[{id:"obadiah",a:588}]}</script><script src="../david-relations/rel.js"></script><script src="data.js"></script><script src="tl.js"></script></body></html>
+<script>window.CFG={cols:["J","I"],verdict:1,ranges:[["分裂初期","975–884",975,884],["耶戶到北國滅亡","884–721",884,721],["只剩猶大到被擄","721–536",721,536],["全部","",975,536]],ov:{J:"同時期的以色列王",I:"同時期的猶大王"},dup:[{id:"obadiah",a:588}]}</script><script src="../david-relations/rel.js"></script><script src="../david-relations/graph.js"></script><script src="data.js"></script><script src="tl.js"></script></body></html>
