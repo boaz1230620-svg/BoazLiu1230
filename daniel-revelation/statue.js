@@ -15,9 +15,15 @@ let hc="",bc="";
 for(let y=108;y<178;y+=10)for(let x=35;x<46;x+=8)hc+=curl(x+(y%20?0:1.5),y,3.6);
 for(let y=156,k=0;y<208;y+=9,k++)for(let x=k%2?4:0;x<27-(y-156)*.09;x+=8)bc+=curl(x+1,y,3.5);
 let cf="",cr="";for(let x=5;x<28;x+=6)cf+=l(`M${x} 46Q${x+1} 62 ${R(x*1.12)} 78`,.8,.4);for(let x=0;x<30;x+=9.4)cr+=ros(x,87,4.2,"gold");
-const head=both(f(hair,"gold")+hc+f(face,"gold2")+f(crown,"gold")+l("M0 45L26.5 45",1.2)+l("M0 40L26 40",.8)+cf+l("M0 79L31 78",1.2)+l("M0 96L33 94",1.4)+cr
+/* 眼睛照古代石像：眼窩凹下，眼瞼厚而突起，眼球是同一材質，只淺刻虹膜；兩眉在鼻樑相連，刻人字紋 */
+const brow=f("M0 104.500Q5 104 9 100.500Q18 96.500 30 105.500L30.500 109Q18 101.500 10 105.500Q5 108.500 0 109Z","gold")+l("M0 109Q5 108.500 10 105.500Q18 101.500 30.500 109",1.1,.7)+l("M0 104.500Q5 104 9 100.500Q18 96.500 30 105.500",.8,.5)+[2.5,6,9.5,13,16.5,20,23.5,27].map((x,k)=>{const y=[106.7,105.8,103.2,101.4,100.9,101.6,103.4,105.8][k];return l(`M${x-1.2} ${y-1.700}L${x+.9} ${y}L${x-1.2} ${y+1.700}`,.7,.5)}).join(""),
+ eye=`<path d="M4 116Q14 104.500 28 115.500Q15 126.500 4 116Z" fill="#5a3a08" fill-opacity=".55"/>`
+ +f("M4.500 116Q14 105.500 27.500 115.500Q15 125.500 4.500 116Z","gold")+`<path d="M7.500 116Q15 109 24.500 115.500Q15.500 122.500 7.500 116Z" fill="url(#g-eye)" stroke="#2b1b02" stroke-opacity=".8" stroke-width="1.100"/>`
+ +`<circle cx="15.800" cy="115.600" r="3.700" fill="none" stroke="#2b1b02" stroke-opacity=".5" stroke-width=".800"/><circle cx="15.800" cy="115.600" r="1" fill="#2b1b02" fill-opacity=".45"/>`
+ +hi("M8 112Q15 106.800 23.500 111.800",.9,.6)+l("M8 121.500Q16 126 25 119.500",.8,.4)+l("M27.500 115.500L30 117",.9,.5);
+const head='<path d="M-1.500 31H1.500V212H-1.500Z" fill="#f6da90"/>'+both(f(hair,"gold")+hc+f(face,"gold2")+f(crown,"gold")+l("M0 45L26.5 45",1.2)+l("M0 40L26 40",.8)+cf+l("M0 79L31 78",1.2)+l("M0 96L33 94",1.4)+cr
  +f("M33 112Q40 108 39 119Q38 128 33 127Z","gold2")+l("M35 114Q38 116 35 123",.8)
- +l("M5 107Q14 101 27 107",2.6,.75)+`<path d="M6 115Q14 108.500 24 115Q14 120.500 6 115Z" fill="#fff4cf" stroke="#0b0f13" stroke-width="1"/><circle cx="14.500" cy="114.700" r="2.900" fill="#1b1404"/>`+l("M7 121Q15 125 23 120",.8,.4)
+ +brow+eye
  +l("M4 110Q3 124 7 131Q5 135 0 135",1.1,.6)+hi("M1 108L1 130",1.6,.55)
  +f(beard,"gold")+bc+l("M0 139Q9 136 18 143Q12 145 6 142",1.6,.6)+`<path d="M0 146Q7 144 11 147Q6 151 0 151Z" fill="#8f6414"/>`+l("M0 148L10 147",.9,.8));
 /* 銀胸和膀臂 */
@@ -58,7 +64,7 @@ const mir=(...a)=>a.map(d=>`<path d="${d}"/><path d="${d}" transform="scale(-1 1
 const G=(id,a,b,c,d)=>`<linearGradient id="g-${id}" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="${a}"/><stop offset=".35" stop-color="${b}"/><stop offset=".8" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient>`;
 return {
  defs:"<defs>"+G("gold","#fff0b8","#e9bd55","#a87418","#6e480b")+G("gold2","#ffe9a6","#efc766","#c48e2b","#8a5e14")+G("silver","#f7fafc","#c6d1da","#7f8e9b","#4e5b67")+G("silver2","#ffffff","#dbe4ea","#9caab6","#66747f")+G("bronze","#f2be8c","#c97f45","#8a4b20","#542a10")+G("bronze2","#e3a46c","#ad6733","#713a17","#45210c")+G("iron","#b4c3cf","#758795","#414f5b","#252e36")+G("iron2","#cad6df","#8d9fac","#53626e","#303b44")+G("clay","#eeb296","#cf7f62","#99523a","#6b3423")
-  +'<radialGradient id="g-gl"><stop offset="0" stop-color="#9fe3d6" stop-opacity=".2"/><stop offset="1" stop-color="#9fe3d6" stop-opacity="0"/></radialGradient></defs>',
+  +'<radialGradient id="g-eye" cx=".45" cy=".4"><stop offset="0" stop-color="#fff0bd"/><stop offset=".7" stop-color="#dcae4c"/><stop offset="1" stop-color="#8f6419"/></radialGradient><radialGradient id="g-gl"><stop offset="0" stop-color="#9fe3d6" stop-opacity=".2"/><stop offset="1" stop-color="#9fe3d6" stop-opacity="0"/></radialGradient></defs>',
  back:'<path d="M-190 772L-150 640L-118 600L-92 632L-60 560L-20 500L22 566L52 540L96 640L128 620L176 772Z" fill="#9fe3d6" fill-opacity=".045"/><ellipse cx="0" cy="784" rx="112" ry="9" fill="#000" fill-opacity=".5"/><path d="M-190 782H200" stroke="#2a3946"/><path d="M-96 782L-84 789L-70 784L-58 792M80 782L92 790L104 785" fill="none" stroke="#2a3946" stroke-width="1.500"/><circle cx="-136" cy="704" r="66" fill="url(#g-gl)"/>',
  order:["stone","legs","feet","toes","belly","chest","head"],
  head:{body:head,out:mir(crown,hair,face,beard),x:48,y:120},
