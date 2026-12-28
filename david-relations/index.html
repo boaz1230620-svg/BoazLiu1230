@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大衛時期人物關係圖</title><meta name="description" content="掃羅家、洗魯雅的兒子、大衛的兒女和臣僕：親屬、婚姻、同盟、衝突，點選人物就看見彼此的關係與經文。">
+<meta property="og:title" content="大衛時期人物關係圖"><meta property="og:description" content="點選人物，看見親屬、婚姻、同盟、衝突的關係與經文。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kings-timeline/tl.css">
+<style>
+:root{--f:#8A5A12;--m:#B0487A;--y:#3F7A34;--x:#B3322B}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 10px;padding:3px 14px}.row::-webkit-scrollbar{display:none}
+.row button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:10px;min-height:42px;padding:6px 13px;font-size:15px}
+.row button[aria-pressed=true]{background:#5C3D00;border-color:#5C3D00;color:#FFF6DE}
+.row i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:4px}
+.lab{font-size:14px;color:var(--muted);margin:0 0 4px}
+.two{display:block}
+svg{display:block;width:100%;height:auto;font-family:var(--serif);user-select:none;-webkit-user-select:none}
+.zone{fill:#fff;stroke:var(--line)}.zt{font:700 12px var(--sans);fill:var(--muted);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.nd{cursor:pointer}.nd rect{fill:#FBF3E0;stroke:#d9c08c}.nd text{font-size:15px;font-weight:700;fill:var(--ink);text-anchor:middle}
+.nd .s{font:500 10px var(--sans);fill:var(--muted)}
+.nd.big rect{fill:var(--Ubg);stroke:#b98aa9;stroke-width:1.5}.nd.big text{font-size:20px;fill:var(--U)}
+.nd.off{opacity:.25}.nd.sel rect{fill:#5C3D00;stroke:#5C3D00}.nd.sel text{fill:#FFF6DE}
+.nd:focus-visible{outline:none}.nd:focus-visible rect{stroke:#C9962E;stroke-width:3}
+.ln{fill:none;stroke-width:2}.ln.f{stroke:var(--f)}.ln.m{stroke:var(--m);stroke-dasharray:6 3}.ln.y{stroke:var(--y)}.ln.x{stroke:var(--x)}
+#panel{position:sticky;bottom:0;z-index:6;margin:10px -14px 0;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(60,40,0,.12);border-radius:16px 16px 0 0;padding:12px 16px 14px;max-height:42dvh;overflow-y:auto}
+#panel h2{margin:0;font-size:20px}#panel p{margin:2px 0 4px;font-size:15px}
+#panel ul{list-style:none;margin:6px 0 0;padding:0}#panel li{display:grid;grid-template-columns:44px 1fr;gap:0 10px;padding:8px 0;border-top:1px solid var(--line);font-size:16px;align-items:start}
+.tg{font:700 12px/20px var(--sans);color:#fff;text-align:center;border-radius:5px;margin-top:3px}.tg.f{background:var(--f)}.tg.m{background:var(--m)}.tg.y{background:var(--y)}.tg.x{background:var(--x)}
+#panel li a{color:#1f5f86;font-size:15px;margin-right:12px;display:inline-block;padding:3px 0}
+.hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.hd a{color:#1f5f86;font-size:15px;white-space:nowrap}
+@media(min-width:860px){.two{display:grid;grid-template-columns:520px 1fr;gap:20px;align-items:start}#panel{top:14px;bottom:auto;margin:0;border:1px solid var(--line);border-radius:16px;box-shadow:none;max-height:calc(100dvh - 28px)}}
+</style></head><body><div class="wrap">
+<a class="home" href="../#history">← 回首頁</a>
+<h1>大衛時期人物關係圖</h1>
+<p class="lead">點一個人，看他和誰有關係；或選一件事，看誰牽涉在內。</p>
+<p class="lab">看關係</p><div class="row" id="types"></div>
+<p class="lab">看事件</p><div class="row" id="stories"></div>
+<div class="two"><svg id="map" viewBox="0 0 390 742" role="group" aria-label="人物關係圖"></svg><div id="panel" aria-live="polite"></div></div>
+<a class="next" href="../kings-timeline/#david">看大衛的事蹟與時間線</a>
+<div class="note"><p>箭頭由動手或發起的人指向對方。圖上有兩位亞比該：一位是大衛的姊妹，一位原是拿八的妻子。</p><p>經節連到<a href="https://line.twgbr.org/recoveryversion/bible/index.html" target="_blank" rel="noopener">聖經恢復本線上版</a>的那一章。說明是摘要，請以經文為準。</p></div>
+</div><script src="rel.js"></script><script>
+(()=>{const R=REL,N=R.nodes,$=s=>document.querySelector(s),T={f:"親屬",m:"婚姻",y:"同盟",x:"衝突"},BK={撒上:["09","1Sam"],撒下:["10","2Sam"],王上:["11","1Kgs"],代上:["13","1Chr"]};
+const refs=s=>s.split(";").map(r=>{const m=r.match(/^([^\d]+)(\d+)/),b=BK[m[1]];return `<a href="https://line.twgbr.org/recoveryversion/bible/${b[0]}.html#C${m[2]}${b[1]}" target="_blank" rel="noopener">${r.replace("-","–")}</a>`}).join("");
+const nobio={zer:1,abigailS:1,ahinoam:1,maacahD:1,haggith:1};
+const w=id=>id==="david"?76:N[id][0].length*15+16,h=id=>id==="david"?44:N[id][3]?40:32;
+const E=R.edges.map(e=>({a:e[0],b:e[1],t:e[2],s:e[3],r:e[4],k:e[5]||"",o:e[6]||{}}));
+let st={type:"fam"};
+const edge=(id,ux,uy)=>{const W=w(id)/2+3,H=h(id)/2+3;return Math.min(ux?W/Math.abs(ux):1e9,uy?H/Math.abs(uy):1e9)};
+function line(e){const[,x1,y1]=N[e.a],[,x2,y2]=N[e.b];let dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);
+  // 同一對人有兩條線時分開；直線會穿過別人時彎開
+  const tw=E.filter(o=>(o.a===e.a&&o.b===e.b)||(o.a===e.b&&o.b===e.a)),i=tw.indexOf(e),sg=e.a<e.b?1:-1;
+  const hits=c=>{let n=0;for(const id in N){if(id===e.a||id===e.b)continue;const[,px,py]=N[id];for(let t=.08;t<.95;t+=.06){const cx=(x1+x2)/2-dy/L*c*sg,cy=(y1+y2)/2+dx/L*c*sg,q=1-t,X=q*q*x1+2*q*t*cx+t*t*x2,Y=q*q*y1+2*q*t*cy+t*t*y2;if(X<4||X>386)n+=.5;if(Math.abs(X-px)<w(id)/2+2&&Math.abs(Y-py)<h(id)/2+2){n++;break}}}return n};
+  let best=0,bs=1e9;for(const c of [0,24,-24,48,-48,76,-76,110,-110]){const v=hits(c)*40+Math.abs(c)*.25;if(v<bs){bs=v;best=c}}
+  if(tw.length>1)best+=(i-(tw.length-1)/2)*26;
+  const cx=(x1+x2)/2-dy/L*best*sg,cy=(y1+y2)/2+dx/L*best*sg;
+  const u=(x,y)=>{const l=Math.hypot(cx-x,cy-y)||1;return[(cx-x)/l,(cy-y)/l]};
+  const[p,q]=u(x1,y1),[r,s]=u(x2,y2),d1=edge(e.a,p,q),d2=edge(e.b,r,s)+(e.o.a?4:0);
+  return `<path class="ln ${e.t}" d="M${x1+p*d1} ${y1+q*d1}Q${cx} ${cy} ${x2+r*d2} ${y2+s*d2}"${e.o.a?` marker-end="url(#a${e.t})"`:""}/>`}
+const show=()=>st.id?E.filter(e=>e.a===st.id||e.b===st.id):st.story?E.filter(e=>e.k.includes(st.story)):st.type==="fam"?E.filter(e=>"fm".includes(e.t)&&!e.o.h):E.filter(e=>e.t===st.type);
+function draw(){const S=show(),on=new Set(S.flatMap(e=>[e.a,e.b])),dim=on.size>0;
+  $("#map").innerHTML=`<defs>${["x","y"].map(t=>`<marker id="a${t}" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--${t})"/></marker>`).join("")}</defs>`+
+  R.zones.map(z=>`<rect class="zone" x="1" y="${z[1]}" width="388" height="${z[2]}" rx="14"/>`).join("")+
+  S.map(line).join("")+R.zones.map(z=>`<text class="zt" x="12" y="${z[1]+18}">${z[0]}</text>`).join("")+Object.keys(N).map(id=>{const[n,x,y,s]=N[id],W=w(id),H=h(id);return `<g class="nd${id==="david"?" big":""}${id===st.id?" sel":dim&&!on.has(id)?" off":""}" data-n="${id}" tabindex="0" role="button" aria-label="${n}${s||""}"><rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="9"/><text x="${x}" y="${s?y+1:y+(id==="david"?7:5.5)}">${n}</text>${s?`<text class="s" x="${x}" y="${y+14}">${s}</text>`:""}</g>`}).join("");
+  $("#types").innerHTML=[["fam","家族","linear-gradient(90deg,var(--f) 50%,var(--m) 50%)"],["y","同盟、忠心","var(--y)"],["x","衝突、殺害","var(--x)"]].map(t=>`<button data-t="${t[0]}" aria-pressed="${!st.id&&!st.story&&st.type===t[0]}"><i style="background:${t[2]}"></i>${t[1]}</button>`).join("");
+  $("#stories").innerHTML=R.stories.map(s=>`<button data-s="${s[0]}" aria-pressed="${st.story===s[0]}">${s[1]}</button>`).join("");
+  const li=`<ul>${S.map(e=>`<li><span class="tg ${e.t}">${T[e.t]}</span><div>${e.s}<br>${refs(e.r)}</div></li>`).join("")}</ul>`;
+  let H;if(st.id)H=`<div class="hd"><h2>${N[st.id][0]}${N[st.id][3]?`（${N[st.id][3]}）`:""}</h2>${nobio[st.id]?"":`<a href="../kings-timeline/#${st.id}">看事蹟</a>`}</div>${li}`;
+  else if(st.story){const s=R.stories.find(v=>v[0]===st.story);H=`<h2>${s[1]}</h2><p>${s[2]}</p>${li}`}
+  else H={fam:"<h2>家族</h2><p>棕色是親屬，粉紅虛線是婚姻。點人物看詳細。</p>",y:"<h2>同盟、忠心</h2><p>綠線是扶持、服事、立約的關係。點人物看詳細。</p>",x:"<h2>衝突、殺害</h2><p>紅線是衝突，箭頭指向受攻擊或受責備的一方。點人物看詳細。</p>"}[st.type];
+  $("#panel").innerHTML=H;$("#panel").scrollTop=0}
+const pick=id=>{st=st.id===id?{type:"fam"}:{id};history.replaceState(null,"",st.id?"#"+id:location.pathname);draw();const g=$(`[data-n="${id}"]`),b=g.getBoundingClientRect();if(innerWidth<860&&(b.bottom>innerHeight*.55||b.top<0))scrollBy({top:b.top-innerHeight*.3,behavior:"smooth"})};
+document.addEventListener("click",e=>{const n=e.target.closest("[data-n]"),t=e.target.closest("[data-t]"),s=e.target.closest("[data-s]");
+  if(n)pick(n.dataset.n);else if(t||s){const x=(t||s).parentNode,l=x.scrollLeft;st=t?{type:t.dataset.t}:{story:s.dataset.s};history.replaceState(null,"",location.pathname);draw();x.scrollLeft=l}});
+$("#map").addEventListener("keydown",e=>{const n=e.target.closest("[data-n]");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();const id=n.dataset.n;pick(id);$(`[data-n="${id}"]`).focus()}});
+const init=()=>{const id=location.hash.slice(1);if(N[id])st={id};draw()};addEventListener("hashchange",init);init();
+})()</script></body></html>

@@ -68,3 +68,4 @@ dialog::backdrop{background:rgba(43,36,24,.45)}
 .uni .v{align-self:center;margin:0}.dd .v,.facts .v{margin-left:0}.facts a{color:#1f5f86}
 .bar .v{font-size:11px;line-height:16px;padding:0 4px;vertical-align:0}
 .bar .v{margin-left:3px}
+.rt{display:inline-block;font-size:12px;line-height:19px;font-weight:700;color:#fff;border-radius:5px;padding:0 6px;margin-right:7px;background:#8A5A12}.rt.m{background:#B0487A}.rt.y{background:#3F7A34}.rt.x{background:#B3322B}

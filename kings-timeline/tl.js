@@ -18,7 +18,7 @@ if(uni)uni.innerHTML=T.kings.filter(k=>k.k==="U").map(k=>{
   const o=T.prophets.filter(p=>!p.to&&p.u===k.id).map(p=>p.id);
   return `<div class="uni"><button data-id="${k.id}"><b>${k.n}</b>${vb(k)}<span>${k.noage?k.y:`主前 ${k.a}–${k.b}`}</span><em>${k.t}</em></button>
   ${k.p.length?`<h3>${k.id==="samuel"?"人物":"這時期的人物"}</h3><div class="chips">${k.p.map(i=>chip(i)).join("")}</div>`:""}
-  ${o.length?`<h3>申言者</h3><div class="chips">${o.map(i=>chip(i)).join("")}</div>`:""}</div>`}).join("");
+  ${k.id==="david"&&window.REL?`<a class="next" href="../david-relations/">看這些人彼此的關係圖</a>`:""}${o.length?`<h3>申言者</h3><div class="chips">${o.map(i=>chip(i)).join("")}</div>`:""}</div>`}).join("");
 
 // 對照圖：y 軸依年代排列，短的在位年日撐到可以點的高度
 const bars=T.kings.filter(k=>k.k!=="U").map(k=>({k,a:k.la??k.a,b:k.lb??k.b}));
@@ -86,6 +86,10 @@ function render(id){
     const ks=T.kings.filter(k=>(k.p||[]).includes(id)).map(k=>k.id);if(x.go)ks.push(x.go);
     m+=sect("相關人物",x.p||[])+sect("出現在",[...new Set(ks)]);
   }
+  if(window.REL&&(REL.nodes[id]||id==="zeruiah")){
+    const rs=REL.edges.filter(e=>e[0]===id||e[1]===id);
+    if(rs.length&&id!=="david")m+=`<h3>和其他人的關係</h3><ul class="ev">${rs.map(e=>`<li><span class="rt ${e[2]}">${{f:"親屬",m:"婚姻",y:"同盟",x:"衝突"}[e[2]]}</span>${e[3]}<div class="r">${refs(e[4])}</div></li>`).join("")}</ul>`;
+    m+=`<a class="next" href="../david-relations/#${id==="zeruiah"?"zer":id}">看人物關係圖</a>`}
   let pn="";if(x.type==="K"){const L=T.kings.filter(k=>k.k===x.k),i=L.findIndex(k=>k.id===id),b=(k,t)=>k?`<button data-id="${k.id}">${t(nm(k))}</button>`:"<span></span>";pn=`<div class="pn">${b(L[i-1],n=>"‹ "+n)}${b(L[i+1],n=>n+" ›")}</div>`}
   D.innerHTML=`<div class="dh ${x.type==="K"?(x.k===C.cols[1]?"c1":x.k):cls(x)}"><div><h2 id="dt">${nm(x)}</h2><p>${sub}</p></div><button data-close aria-label="關閉">✕</button></div>
   <div class="db">${f.length?`<dl class="facts">${f.map(v=>`<dt>${v[0]}</dt><dd>${v[1]}</dd>`).join("")}</dl>`:""}
