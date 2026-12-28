@@ -22,13 +22,12 @@ h2{font:900 28px/1.4 var(--serif);margin:72px 0 6px}
 h3{font:600 23px/1.45 var(--serif);margin:0}
 .date{font:400 14px/1.6 var(--mono);color:var(--mut)}
 /* 大人像 */
-.vision{display:grid;grid-template-columns:minmax(230px,340px) 1fr;gap:36px;align-items:start}
-#fig{width:100%;height:auto;display:block;max-height:640px}
-.part{cursor:pointer;outline:none}.part .f{fill:var(--c);fill-opacity:.13;stroke:var(--c);stroke-width:1.6;transition:fill-opacity .25s}
-.part .h{fill:url(#scan);pointer-events:none}
-.part:hover .f{fill-opacity:.3}.part.on .f{fill-opacity:.78}.part:focus-visible .f{stroke-width:4}
-.part text{fill:var(--mut);font:500 13px var(--sans)}.part.on text{fill:var(--ink)}
-.part .ld{stroke:var(--line)}.part.on .ld{stroke:var(--c)}
+.vision{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:36px;align-items:start}
+#fig{width:100%;height:auto;display:block;max-height:820px}
+.part{cursor:pointer;outline:none}
+.part .o{fill:var(--bg);opacity:.42;stroke:none;pointer-events:none;transition:opacity .25s}.part:hover .o{opacity:.18}.part.on .o{opacity:0}.part:focus-visible text{text-decoration:underline}
+.part text{fill:var(--mut);font:500 15px var(--sans)}.part.on text{fill:var(--c);font-weight:700}
+.part .ld{stroke:var(--line);stroke-width:1.5}.part.on .ld{stroke:var(--c)}
 .panel{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:24px}
 .st{display:inline-block;margin:10px 0 0;padding:2px 12px;border-radius:99px;font-size:14px;background:var(--pan2);color:var(--ink)}
 .ref{font-size:15px;color:var(--mut);margin:4px 0 0}
@@ -89,7 +88,7 @@ h2{font-size:25px;margin-top:56px}.node{font-size:15px;padding:8px 10px}}
 
 <h2>大人像：我們在哪裏</h2>
 <p class="sub">點人像的任何一部分。前面四段都已應驗，生命讀經說我們今天是在腳那裏。</p>
-<div class="vision"><div><svg id="fig" viewBox="0 0 340 600" role="group" aria-label="但以理書二章的大人像"></svg></div><div class="panel" id="pv" aria-live="polite"></div></div>
+<div class="vision"><div><svg id="fig" viewBox="-192 20 410 780" role="group" aria-label="但以理書二章的大人像"></svg></div><div class="panel" id="pv" aria-live="polite"></div></div>
 
 <h2 id="bh">各卷書的角和獸</h2>
 <p class="sub">三卷書用不同的圖畫，說同樣的帝國。橫著看，是同一個帝國在各卷書裏的樣子。點任何一個，看書報的解釋。</p>
@@ -113,25 +112,15 @@ h2{font-size:25px;margin-top:56px}.node{font-size:15px;padding:8px 10px}}
 </div>
 <footer>經文和書報出自 lsmchinese.org、bibleread.online、logos-rhema.com。書報的內容除引號內以外，都是摘述，請點連結讀原文。「可以怎樣對照」是本頁的整理，不是書報的話。候選人政見依公開報導摘要，不推薦任何候選人或政黨。</footer>
 </div>
-<script src="data.js"></script>
+<script src="data.js"></script><script src="statue.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id),by=(a,i)=>a.find(x=>x.id===i),NS="http://www.w3.org/2000/svg";
 const srcs=k=>'<p class="src">書報：'+k.map(i=>`<a href="${L[i][1]}">${L[i][0]}</a>`).join("")+'</p>';
-/* 人像幾何 */
-const G={
- head:{d:"M104 18l22-10 22 10 6 30-12 26h-32l-12-26z",y:42,x:154},
- chest:{d:"M96 82h60l44 16 10 92-20 6-16-62-8 38H86l-8-38-16 62-20-6 10-92z",y:120,x:206},
- belly:{d:"M86 180h80l10 76-6 48h-40l-4-12-4 12H82l-6-48z",y:244,x:175},
- legs:{d:"M82 312h38l-4 100-6 72H88l-8-72zM132 312h38l2 100-8 72h-22l-6-72z",y:400,x:172},
- feet:{d:"M88 492h22l4 40H66l4-20zM142 492h22l18 20 4 20h-48z",y:512,x:184},
- toes:{d:[0,1,2,3,4].map(i=>`M${64+i*10.4} 539h8v16h-8zM${137+i*10.4} 539h8v16h-8z`).join(""),y:554,x:188},
- stone:{d:"M10 560l16-22 20 6 6 24-18 18-20-6z",y:590,x:44}
-};
+/* 人像，圖在 statue.js */
 const fig=$("fig");
-fig.innerHTML='<defs><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h4" stroke="#0c1218" stroke-width="1.3" opacity=".55"/></pattern></defs>'+PARTS.map(p=>{const g=G[p.id];
- const tx=236,ld=p.id==="stone"?`M${g.x} ${g.y-8}H${tx-6}`:`M${g.x} ${g.y}H${tx-6}`,ty=p.id==="stone"?g.y-3:g.y+5;
- return `<g class="part" data-p="${p.id}" tabindex="0" role="button" aria-label="${p.name}，${p.sub}" style="--c:var(--${p.m})"><rect x="0" y="${g.y-16}" width="340" height="30" fill="transparent"/><path class="f" d="${g.d}"/><path class="h" d="${g.d}"/><path class="ld" d="${ld}"/><text x="${tx}" y="${ty}">${p.name.length>7?"石頭：基督":p.name}</text></g>`}).join("");
+fig.innerHTML=STATUE.defs+STATUE.back+STATUE.order.map(id=>{const p=by(PARTS,id),g=STATUE[id],s=id==="stone";
+ return `<g class="part" data-p="${id}" tabindex="0" role="button" aria-label="${p.name}，${p.sub}" style="--c:var(--${p.m})">${s?"":`<rect x="${g.x}" y="${g.y-20}" width="${212-g.x}" height="40" fill="transparent"/><path class="ld" d="M${g.x+3} ${g.y}H112"/>`}<g class="b">${g.body}</g><g class="o">${g.out}</g><text x="${s?g.x:118}" y="${g.y+5}"${s?' text-anchor="middle"':""}>${s?"石頭：基督":p.name}</text></g>`}).join("");
 function part(id){const p=by(PARTS,id);
  fig.querySelectorAll(".part").forEach(g=>{const o=g.dataset.p===id;g.classList.toggle("on",o);g.setAttribute("aria-pressed",o)});
  $("pv").innerHTML=`<h3>${p.name}：${p.sub}</h3><p class="ref">${p.ref}</p><span class="st">${p.st}</span><p>${p.txt}</p>${srcs(p.src)}${id==="feet"?"":`<p class="lab">各卷書的角和獸</p><div class="chips">${BEASTS.filter(b=>b.part===id&&b.b!=="rev"||b.part===id&&["r10","lamb"].includes(b.id)).filter(b=>!["eph","car","stone2","siege","lh8"].includes(b.id)).map(b=>`<button class="chip" data-b="${b.id}">${b.name}</button>`).join("")}</div>`}<p class="lab">連到今日局勢</p><div class="chips">${p.th.map(t=>`<button class="chip" data-go="${t}">${by(THEMES,t).name}</button>`).join("")}</div>`}
