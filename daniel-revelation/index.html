@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>但以理、啟示錄與今日歐洲</title>
-<meta name="description" content="點大人像、點各國，看但以理書、啟示錄、生命讀經和今日歐洲局勢怎樣互相對照。">
-<meta property="og:title" content="但以理、啟示錄與今日歐洲"><meta property="og:description" content="點大人像、點各國，看經文、生命讀經和今日歐洲局勢怎樣互相對照。"><meta property="og:type" content="website">
+<title>但以理、撒迦利亞、啟示錄與今日的歐洲</title>
+<meta name="description" content="點大人像、點各國，看但以理書、撒迦利亞書、啟示錄、生命讀經和今日歐洲局勢怎樣互相對照。">
+<meta property="og:title" content="但以理、撒迦利亞、啟示錄與今日的歐洲"><meta property="og:description" content="點大人像、點各國，看經文、生命讀經和今日歐洲局勢怎樣互相對照。"><meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
 <style>
@@ -60,6 +60,13 @@ ul.facts{margin:14px 0 0;padding-left:1.2em}ul.facts li{margin:4px 0}
 .cmp button{background:none;border:0;padding:6px 0;color:var(--stone);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .cmp p{margin:0}
 .not{margin-top:18px!important;padding:12px 16px;border-radius:10px;background:#33211c;color:#ffe3d8}
+/* 角和獸 */
+.bw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}.bw .panel{position:sticky;top:16px}
+.br{display:grid;grid-template-columns:104px repeat(3,minmax(0,1fr));gap:8px 12px;padding:14px 0;border-top:1px solid var(--line)}.br.hd{border:0;padding:0 0 8px;color:var(--mut);font-size:15px}
+.br h3{font-size:18px;color:var(--c)}.bc{display:flex;flex-direction:column;gap:8px}.bc small{display:none}
+.bs{min-height:44px;width:100%;padding:8px 12px;text-align:left;line-height:1.4;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--pan)}
+.bs:hover{border-color:var(--c)}.bs.on{background:var(--c);border-color:var(--c);color:#0c1218;font-weight:700}
+.up{display:none;margin-top:18px;padding:8px 0}
 /* 次序 */
 .order{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0}
 .order li{position:relative;padding:30px 16px 0 0;border-top:2px solid var(--line)}
@@ -70,22 +77,27 @@ ul.facts{margin:14px 0 0;padding-left:1.2em}ul.facts li{margin:4px 0}
 .act{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.act p{margin:8px 0 12px;color:var(--mut)}
 .act a.chip{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
 footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
-@media(max-width:860px){.vision,.link,.act{grid-template-columns:minmax(0,1fr)}.vision{gap:18px}#fig{max-height:none;max-width:380px;margin:0 auto}.panel{padding:20px 18px;scroll-margin-top:12px}
+@media(max-width:860px){.bw{grid-template-columns:minmax(0,1fr)}.bw .panel{position:static}.br.hd{display:none}.br{grid-template-columns:minmax(0,1fr);padding:18px 0}.bc:empty{display:none}.bc{flex-direction:row;flex-wrap:wrap;align-items:center}.bc{padding-left:88px;position:relative}.bc small{display:block;position:absolute;left:0;top:10px;font-size:14px;color:var(--mut)}.up{display:inline-block!important}.bs{width:auto}.vision,.link,.act{grid-template-columns:minmax(0,1fr)}.vision{gap:18px}#fig{max-height:none;max-width:380px;margin:0 auto}.panel{padding:20px 18px;scroll-margin-top:12px}
 .order{grid-template-columns:1fr}.order li{border-top:0;border-left:2px solid var(--line);padding:0 0 26px 24px;margin-left:8px}.order li.now{border-left-color:var(--stone)}.order li::before{top:8px;left:-8px}.order li:last-child{border-left-color:transparent}
 h2{font-size:25px;margin-top:56px}.node{font-size:15px;padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style></head><body><div class="wrap">
 <a class="home" href="../#world">← 回首頁</a>
-<h1><span class="nb">但以理、啟示錄</span><span class="nb">與今日歐洲</span></h1>
-<p class="lead">但以理看見大人像，約翰看見十角的獸。生命讀經說明這兩個異象彼此相符，並且指向歐洲。這裏把經文、書報和今天的消息連起來，點一處，相關的都會亮。</p>
+<h1><span class="nb">但以理、</span><span class="nb">撒迦利亞、</span><span class="nb">啟示錄</span><span class="nb">與今日的歐洲</span></h1>
+<p class="lead">但以理看見大人像和四個獸，撒迦利亞看見四角和四個匠人，約翰看見七頭十角的獸。生命讀經說明這些異象彼此相符，末了的部分指向歐洲。這裏把經文、書報和今天的消息連起來，點一處，相關的都會亮。</p>
 <p class="guard">這是對照，不是對號入座。書報說，十王是誰，時候未到「沒有人曉得」。所以本頁不指認任何人、政黨或國家，也不推算日期。</p>
 
 <h2>大人像：我們在哪裏</h2>
 <p class="sub">點人像的任何一部分。前面四段都已應驗，生命讀經說我們今天是在腳那裏。</p>
 <div class="vision"><div><svg id="fig" viewBox="0 0 340 600" role="group" aria-label="但以理書二章的大人像"></svg></div><div class="panel" id="pv" aria-live="polite"></div></div>
 
+<h2 id="bh">各卷書的角和獸</h2>
+<p class="sub">三卷書用不同的圖畫，說同樣的帝國。橫著看，是同一個帝國在各卷書裏的樣子。點任何一個，看書報的解釋。</p>
+<div class="bw"><div class="bt" id="bt"></div><div class="panel" id="pb" aria-live="polite"></div></div>
+<p class="guard">四角、四獸和大人像的四部分是同一件事。但角不都一樣：公綿羊、公山羊的角是古代的王國，十角是將來的十王，羔羊的七角是基督爭戰的力量。</p>
+
 <h2 id="net-h">經文與今日局勢的聯動</h2>
-<p class="sub">左邊是經文和書報的八條線，右邊是今天的局勢。點任何一格，看它連到哪裏、可以怎樣對照、又不能推論什麼。<br><span class="date">局勢資料截至 <span id="upd"></span></span></p>
+<p class="sub">左邊是經文和書報的九條線，右邊是今天的局勢。點任何一格，看它連到哪裏、可以怎樣對照、又不能推論什麼。<br><span class="date">局勢資料截至 <span id="upd"></span></span></p>
 <div class="link"><div class="net" id="net"><svg aria-hidden="true"></svg><div class="col" id="cA"><p>經文與書報</p></div><div class="col" id="cB"><p>今日局勢</p></div></div><div class="panel" id="pn" aria-live="polite"></div></div>
 
 <h2>末世的次序</h2>
@@ -122,7 +134,13 @@ fig.innerHTML='<defs><pattern id="scan" width="4" height="4" patternUnits="userS
  return `<g class="part" data-p="${p.id}" tabindex="0" role="button" aria-label="${p.name}，${p.sub}" style="--c:var(--${p.m})"><rect x="0" y="${g.y-16}" width="340" height="30" fill="transparent"/><path class="f" d="${g.d}"/><path class="h" d="${g.d}"/><path class="ld" d="${ld}"/><text x="${tx}" y="${ty}">${p.name.length>7?"石頭：基督":p.name}</text></g>`}).join("");
 function part(id){const p=by(PARTS,id);
  fig.querySelectorAll(".part").forEach(g=>{const o=g.dataset.p===id;g.classList.toggle("on",o);g.setAttribute("aria-pressed",o)});
- $("pv").innerHTML=`<h3>${p.name}：${p.sub}</h3><p class="ref">${p.ref}</p><span class="st">${p.st}</span><p>${p.txt}</p>${srcs(p.src)}<p class="lab">連到今日局勢</p><div class="chips">${p.th.map(t=>`<button class="chip" data-go="${t}">${by(THEMES,t).name}</button>`).join("")}</div>`}
+ $("pv").innerHTML=`<h3>${p.name}：${p.sub}</h3><p class="ref">${p.ref}</p><span class="st">${p.st}</span><p>${p.txt}</p>${srcs(p.src)}${id==="feet"?"":`<p class="lab">各卷書的角和獸</p><div class="chips">${BEASTS.filter(b=>b.part===id&&b.b!=="rev"||b.part===id&&["r10","lamb"].includes(b.id)).filter(b=>!["eph","car","stone2","siege","lh8"].includes(b.id)).map(b=>`<button class="chip" data-b="${b.id}">${b.name}</button>`).join("")}</div>`}<p class="lab">連到今日局勢</p><div class="chips">${p.th.map(t=>`<button class="chip" data-go="${t}">${by(THEMES,t).name}</button>`).join("")}</div>`}
+/* 角和獸 */
+$("bt").innerHTML='<div class="br hd"><span></span>'+Object.values(BOOKS).map(b=>`<span>${b}</span>`).join("")+'</div>'+ROWS.map(w=>`<div class="br" style="--c:var(--${w[2]})"><h3>${w[1]}</h3>`+Object.keys(BOOKS).map(k=>{const x=BEASTS.filter(b=>b.row===w[0]&&b.b===k);return '<div class="bc">'+(x.length?`<small>${BOOKS[k]}</small>`+x.map(b=>`<button class="bs" data-b="${b.id}" aria-pressed="false">${b.name}</button>`).join(""):"")+'</div>'}).join("")+'</div>').join("");
+function beast(i,mv){const x=by(BEASTS,i),w=ROWS.find(r=>r[0]===x.row),same=BEASTS.filter(b=>b.row===x.row&&b.id!==i&&b.b!==x.b);
+ $("bt").querySelectorAll(".bs").forEach(n=>{const o=n.dataset.b===i;n.classList.toggle("on",o);n.setAttribute("aria-pressed",o)});
+ $("pb").innerHTML=`<h3>${x.name}</h3><p class="ref">${x.ref}</p><span class="st">${w[1]}</span><p>${x.txt}</p>${srcs(x.src)}`+(same.length?`<p class="lab">別卷書的對應</p><div class="chips">${same.map(b=>`<button class="chip" data-b="${b.id}">${BOOKS[b.b]}：${b.name}</button>`).join("")}</div>`:"")+`<p class="lab">連到大人像和今日局勢</p><div class="chips"><button class="chip" data-part="${x.part}">${by(PARTS,x.part).name}</button>${x.th.map(t=>`<button class="chip" data-go="${t}">${by(THEMES,t).name}</button>`).join("")}</div><a class="up" href="#bh">↑ 回到對照表</a>`;
+ if(mv)$("pb").scrollIntoView({block:"start"})}
 /* 聯動圖 */
 const net=$("net"),svg=net.querySelector("svg");
 const mk=(x,k,s)=>`<button class="node" data-k="${k}" data-i="${x.id}" aria-pressed="false">${x.name}<small>${s}</small></button>`;
@@ -149,8 +167,9 @@ function pick(k,i,mv){cur=[k,i];light();let h;
   Object.keys(s.th).map(t=>`<div class="cmp"><button data-go="${t}">${by(THEMES,t).name}</button><p>${s.th[t]}</p></div>`).join("")+`<p class="not"><b>不能推論：</b>${s.not}</p>`}
  $("pn").innerHTML=h;if(mv)$(mv===2?"net-h":"pn").scrollIntoView({block:"start"})}
 const small=()=>matchMedia("(max-width:860px)").matches;
-document.addEventListener("click",e=>{const b=e.target.closest("[data-go],[data-s],[data-part],[data-p],.node");if(!b||b.tagName==="path"&&!b.closest(".part"))return;const d=b.dataset;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go],[data-b],[data-s],[data-part],[data-p],.node");if(!b||b.tagName==="path"&&!b.closest(".part"))return;const d=b.dataset;
  if(d.p){part(d.p);if(small())$("pv").scrollIntoView({block:"nearest"})}
+ else if(d.b)beast(d.b,small()||!b.closest(".bw"));
  else if(d.part){part(d.part);fig.scrollIntoView({block:"start"})}
  else if(d.k)pick(d.k,d.i,small()?1:0);
  else if(d.go)pick("t",d.go,b.closest("#pn")?(small()?1:0):(small()?1:2));
@@ -158,6 +177,6 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-go],[data-
 fig.addEventListener("keydown",e=>{const g=e.target.closest(".part");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();part(g.dataset.p)}});
 $("upd").textContent=UPDATED;
 $("ord").innerHTML=ORDER.map(o=>`<li${o[3]?' class="now"':""}><b>${o[0]}</b>${o[3]?"<em>我們在這裏</em>":""}<p>${o[1]}</p><a href="${L[o[2]][1]}">${L[o[2]][0]}</a></li>`).join("");
-part("feet");pick("t","clay");draw();addEventListener("resize",draw);if(document.fonts)document.fonts.ready.then(draw);
+part("feet");beast("h1");pick("t","clay");draw();addEventListener("resize",draw);if(document.fonts)document.fonts.ready.then(draw);
 })();
 </script></body></html>
