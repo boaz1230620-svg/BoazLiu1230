@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
-<title>倪柝聲文集線上索引</title>
+<title>倪文集搜尋</title>
 <meta name="claude:search" content="倪柝聲文集三輯六十二冊的搜尋引擎，可依全文、段名、章名、書名搜尋，並由經文逆查相關信息。書架上的書脊會顯示各冊命中的多寡，結果連到原網站閱讀。深紅色布面書風格。">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6b1a26">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
@@ -37,7 +37,7 @@ form.q{display:flex;gap:8px}
 .cap{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#f3d9d3;padding:8px 0 12px}
 </style>
 <header><div class="w">
-<h1>倪柝聲文集線上索引</h1>
+<h1>倪文集搜尋</h1>
 <div class="tabs" role="tablist"><button role="tab" id="t-text" aria-selected="true">搜尋文字</button><button role="tab" id="t-verse" aria-selected="false">搜尋經文</button><button role="tab" id="t-cat" aria-selected="false">目錄</button></div>
 <div id="p-text"><form class="q" id="f"><input id="kw" type="search" autocomplete="off" aria-label="搜尋字串" placeholder="最多四個字串，用空格隔開"><button class="go">搜尋</button></form>
 <div class="pick" id="scope"><label><input type="radio" name="s" value="full" id="s-full">全文</label><label><input type="radio" name="s" value="head" id="s-head">段名</label><label><input type="radio" name="s" value="chap" id="s-chap" checked>章名</label><label><input type="radio" name="s" value="vol" id="s-vol">書名</label><label id="samel"><input type="checkbox" id="same">須在同一段</label></div></div>
