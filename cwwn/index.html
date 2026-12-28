@@ -147,7 +147,7 @@ Promise.all([J('data/catalog.json'),J('data/norm.json')]).then(([c,n])=>{
   if(C.full){$('s-full').checked=true;$('s-full').disabled=false}
   else{const k=new Set(C.chaps.map(x=>x[0])).size;for(const i of['s-full','s-head'])$(i).disabled=true;$('p-verse').querySelector('button').disabled=true;$('note').hidden=false;
     $('note').textContent=`預覽版：62 冊書名齊全，篇名先收 ${k} 冊、${C.chaps.length} 篇。全文、段名和經文搜尋請用完整版：`;$('note').insertAdjacentHTML('beforeend','<a href="https://boaz1230620-svg.github.io/BoazLiu1230/cwwn/" target="_blank" rel="noopener">開啟完整版</a>');$('kw').value='十字架'}
-  $('samel').hidden=!$('s-full').checked;$('kw').value?search():catalog('');
+  $('samel').hidden=!$('s-full').checked;const H={'#verse':'verse','#catalog':'cat'}[location.hash];H?tab(H):$('kw').value?search():catalog('');
 }).catch(()=>$('out').textContent='目錄讀取失敗，請重新整理。');
 if(/github\.io$/.test(location.hostname)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l);navigator.serviceWorker?.register('sw.js').catch(()=>{})}
 }
