@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>但以理、啟示錄與今日歐洲</title>
+<meta name="description" content="點大人像、點各國，看但以理書、啟示錄、生命讀經和今日歐洲局勢怎樣互相對照。">
+<meta property="og:title" content="但以理、啟示錄與今日歐洲"><meta property="og:description" content="點大人像、點各國，看經文、生命讀經和今日歐洲局勢怎樣互相對照。"><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1218;--pan:#121b23;--pan2:#18232d;--line:#2a3946;--ink:#e9eef1;--mut:#a3b1bc;--gold:#e3b54c;--silver:#c3ced8;--bronze:#d08a52;--iron:#8a9dad;--clay:#cf7f62;--stone:#9fe3d6;--serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 20px 64px}
+a{color:var(--stone);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--stone);outline-offset:3px}
+.home{display:inline-block;padding:8px 0;font-size:16px}
+h1{font:900 clamp(32px,7vw,58px)/1.25 var(--serif);margin:20px 0 14px;text-wrap:balance}.nb{display:inline-block}
+.lead{max-width:38em;margin:0;color:var(--mut);font-size:18px}
+.guard{max-width:40em;margin:22px 0 0;padding:14px 18px;background:var(--pan2);border-radius:10px}
+h2{font:900 28px/1.4 var(--serif);margin:72px 0 6px}
+.sub{margin:0 0 22px;color:var(--mut);max-width:40em}
+h3{font:600 23px/1.45 var(--serif);margin:0}
+.date{font:400 14px/1.6 var(--mono);color:var(--mut)}
+/* 大人像 */
+.vision{display:grid;grid-template-columns:minmax(230px,340px) 1fr;gap:36px;align-items:start}
+#fig{width:100%;height:auto;display:block;max-height:640px}
+.part{cursor:pointer;outline:none}.part .f{fill:var(--c);fill-opacity:.13;stroke:var(--c);stroke-width:1.6;transition:fill-opacity .25s}
+.part .h{fill:url(#scan);pointer-events:none}
+.part:hover .f{fill-opacity:.3}.part.on .f{fill-opacity:.78}.part:focus-visible .f{stroke-width:4}
+.part text{fill:var(--mut);font:500 13px var(--sans)}.part.on text{fill:var(--ink)}
+.part .ld{stroke:var(--line)}.part.on .ld{stroke:var(--c)}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:24px}
+.st{display:inline-block;margin:10px 0 0;padding:2px 12px;border-radius:99px;font-size:14px;background:var(--pan2);color:var(--ink)}
+.ref{font-size:15px;color:var(--mut);margin:4px 0 0}
+.panel p{margin:14px 0 0}
+.src{font-size:15px;color:var(--mut)}.src a{margin-right:14px;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--pan2);font-size:16px}
+.chip:hover{border-color:var(--stone)}
+.lab{margin-top:22px!important;font-size:15px;color:var(--mut)}
+.verse{font:600 19px/1.85 var(--serif);padding:14px 18px;background:var(--pan2);border-radius:10px}
+.verse small{display:block;font:400 14px/1.6 var(--sans);color:var(--mut)}
+/* 聯動 */
+.link{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:start}
+.net{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(48px,9vw,96px)}
+.net svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.net path{fill:none;stroke:var(--line);stroke-width:1.4;transition:stroke .25s,opacity .25s}
+.net.sel path{opacity:.3}.net path.on{stroke:var(--stone);stroke-width:2.4;opacity:1!important}
+.col{display:flex;flex-direction:column;justify-content:space-between;gap:9px;position:relative}
+.col p{margin:0;font-size:15px;color:var(--mut)}
+.node{width:100%;min-height:52px;padding:8px 12px;text-align:left;border-radius:10px;border:1px solid var(--line);background:var(--pan);line-height:1.4;font-size:16px;font-weight:500;transition:opacity .25s,background .25s}
+.node small{display:block;font:400 13px/1.4 var(--sans);color:var(--mut)}
+.net.sel .node{opacity:.74}.net.sel .node.near,.net.sel .node.on{opacity:1}.node.near{border-color:var(--stone)}
+.node.on{background:var(--stone);color:#0b1a1a;border-color:var(--stone)}.node.on small{color:#1d3a38}
+ul.facts{margin:14px 0 0;padding-left:1.2em}ul.facts li{margin:4px 0}
+.ppl{margin:14px 0 0;display:grid;gap:12px}
+.ppl div{display:grid;grid-template-columns:1fr auto;gap:0 12px;border-top:1px solid var(--line);padding-top:10px}
+.ppl b{font-weight:700}.ppl i{font:500 15px/1.8 var(--mono);color:var(--gold)}.ppl span{grid-column:1/-1;font-size:16px;color:var(--mut)}
+.cmp{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.cmp button{background:none;border:0;padding:6px 0;color:var(--stone);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.cmp p{margin:0}
+.not{margin-top:18px!important;padding:12px 16px;border-radius:10px;background:#33211c;color:#ffe3d8}
+/* 次序 */
+.order{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.order li{position:relative;padding:30px 16px 0 0;border-top:2px solid var(--line)}
+.order li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--iron)}
+.order li.now{border-top-color:var(--stone)}.order li.now::before{background:var(--stone);border-color:var(--stone);box-shadow:0 0 0 6px rgba(159,227,214,.2)}
+.order b{display:block;font:600 19px/1.5 var(--serif)}.order em{font-style:normal;color:var(--stone);font-size:15px;font-weight:700}
+.order p{margin:6px 0 8px;font-size:16px;color:var(--mut)}.order a{font-size:14px}
+.act{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.act p{margin:8px 0 12px;color:var(--mut)}
+.act a.chip{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+@media(max-width:860px){.vision,.link,.act{grid-template-columns:minmax(0,1fr)}.vision{gap:18px}#fig{max-height:none;max-width:380px;margin:0 auto}.panel{padding:20px 18px;scroll-margin-top:12px}
+.order{grid-template-columns:1fr}.order li{border-top:0;border-left:2px solid var(--line);padding:0 0 26px 24px;margin-left:8px}.order li.now{border-left-color:var(--stone)}.order li::before{top:8px;left:-8px}.order li:last-child{border-left-color:transparent}
+h2{font-size:25px;margin-top:56px}.node{font-size:15px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body><div class="wrap">
+<a class="home" href="../#history">← 回首頁</a>
+<h1><span class="nb">但以理、啟示錄</span><span class="nb">與今日歐洲</span></h1>
+<p class="lead">但以理看見大人像，約翰看見十角的獸。生命讀經說明這兩個異象彼此相符，並且指向歐洲。這裏把經文、書報和今天的消息連起來，點一處，相關的都會亮。</p>
+<p class="guard">這是對照，不是對號入座。書報說，十王是誰，時候未到「沒有人曉得」。所以本頁不指認任何人、政黨或國家，也不推算日期。</p>
+
+<h2>大人像：我們在哪裏</h2>
+<p class="sub">點人像的任何一部分。前面四段都已應驗，生命讀經說我們今天是在腳那裏。</p>
+<div class="vision"><div><svg id="fig" viewBox="0 0 340 600" role="group" aria-label="但以理書二章的大人像"></svg></div><div class="panel" id="pv" aria-live="polite"></div></div>
+
+<h2 id="net-h">經文與今日局勢的聯動</h2>
+<p class="sub">左邊是經文和書報的八條線，右邊是今天的局勢。點任何一格，看它連到哪裏、可以怎樣對照、又不能推論什麼。<br><span class="date">局勢資料截至 <span id="upd"></span></span></p>
+<div class="link"><div class="net" id="net"><svg aria-hidden="true"></svg><div class="col" id="cA"><p>經文與書報</p></div><div class="col" id="cB"><p>今日局勢</p></div></div><div class="panel" id="pn" aria-live="polite"></div></div>
+
+<h2>末世的次序</h2>
+<p class="sub">照但以理書和啟示錄生命讀經的說明排列。只有次序，沒有日期。</p>
+<ol class="order" id="ord"></ol>
+
+<h2>看見局勢，然後呢</h2>
+<p class="sub">書報講世界局勢，總是帶人回到主的行動。</p>
+<div class="act">
+<div><h3>豫備自己</h3><p>主回來是要得著新婦。學習在靈裏與祂同活，在家、在學校、在工作中都是這樣。</p><a class="chip" href="https://www.lsmchinese.org/books/08-020-003-22.html">讀：豫備為著主的回來</a></div>
+<div><h3>為列國禱告</h3><p>為法國、義大利、波蘭的選舉，為俄烏的和平，也為歐洲各地的召會和尋求主的人禱告。</p><button class="chip" data-go="rule">看：列國在神手中</button></div>
+<div><h3>學一種語言去歐洲</h3><p>以賽亞書生命讀經第三十九篇提議青年人學英、俄、法、德語，好為主的行動往歐洲去。</p><div class="chips"><a class="chip" href="../english/">英語</a><a class="chip" href="../russian/">俄語</a><a class="chip" href="../french/">法語</a><a class="chip" href="../german/">德語</a></div></div>
+</div>
+<footer>經文和書報出自 lsmchinese.org、bibleread.online、logos-rhema.com。書報的內容除引號內以外，都是摘述，請點連結讀原文。「可以怎樣對照」是本頁的整理，不是書報的話。候選人政見依公開報導摘要，不推薦任何候選人或政黨。</footer>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),by=(a,i)=>a.find(x=>x.id===i),NS="http://www.w3.org/2000/svg";
+const srcs=k=>'<p class="src">書報：'+k.map(i=>`<a href="${L[i][1]}">${L[i][0]}</a>`).join("")+'</p>';
+/* 人像幾何 */
+const G={
+ head:{d:"M104 18l22-10 22 10 6 30-12 26h-32l-12-26z",y:42,x:154},
+ chest:{d:"M96 82h60l44 16 10 92-20 6-16-62-8 38H86l-8-38-16 62-20-6 10-92z",y:120,x:206},
+ belly:{d:"M86 180h80l10 76-6 48h-40l-4-12-4 12H82l-6-48z",y:244,x:175},
+ legs:{d:"M82 312h38l-4 100-6 72H88l-8-72zM132 312h38l2 100-8 72h-22l-6-72z",y:400,x:172},
+ feet:{d:"M88 492h22l4 40H66l4-20zM142 492h22l18 20 4 20h-48z",y:512,x:184},
+ toes:{d:[0,1,2,3,4].map(i=>`M${64+i*10.4} 539h8v16h-8zM${137+i*10.4} 539h8v16h-8z`).join(""),y:554,x:188},
+ stone:{d:"M10 560l16-22 20 6 6 24-18 18-20-6z",y:590,x:44}
+};
+const fig=$("fig");
+fig.innerHTML='<defs><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h4" stroke="#0c1218" stroke-width="1.3" opacity=".55"/></pattern></defs>'+PARTS.map(p=>{const g=G[p.id];
+ const tx=236,ld=p.id==="stone"?`M${g.x} ${g.y-8}H${tx-6}`:`M${g.x} ${g.y}H${tx-6}`,ty=p.id==="stone"?g.y-3:g.y+5;
+ return `<g class="part" data-p="${p.id}" tabindex="0" role="button" aria-label="${p.name}，${p.sub}" style="--c:var(--${p.m})"><rect x="0" y="${g.y-16}" width="340" height="30" fill="transparent"/><path class="f" d="${g.d}"/><path class="h" d="${g.d}"/><path class="ld" d="${ld}"/><text x="${tx}" y="${ty}">${p.name.length>7?"石頭：基督":p.name}</text></g>`}).join("");
+function part(id){const p=by(PARTS,id);
+ fig.querySelectorAll(".part").forEach(g=>{const o=g.dataset.p===id;g.classList.toggle("on",o);g.setAttribute("aria-pressed",o)});
+ $("pv").innerHTML=`<h3>${p.name}：${p.sub}</h3><p class="ref">${p.ref}</p><span class="st">${p.st}</span><p>${p.txt}</p>${srcs(p.src)}<p class="lab">連到今日局勢</p><div class="chips">${p.th.map(t=>`<button class="chip" data-go="${t}">${by(THEMES,t).name}</button>`).join("")}</div>`}
+/* 聯動圖 */
+const net=$("net"),svg=net.querySelector("svg");
+const mk=(x,k,s)=>`<button class="node" data-k="${k}" data-i="${x.id}" aria-pressed="false">${x.name}<small>${s}</small></button>`;
+$("cA").insertAdjacentHTML("beforeend",THEMES.map(t=>mk(t,"t",t.ref.split("，")[0])).join(""));
+$("cB").insertAdjacentHTML("beforeend",SIGNALS.map(s=>mk(s,"s",s.tag)).join(""));
+const E=SIGNALS.flatMap(s=>Object.keys(s.th).map(t=>[t,s.id]));
+function draw(){const b=net.getBoundingClientRect();svg.setAttribute("viewBox",`0 0 ${b.width} ${b.height}`);
+ const at=(k,i,r)=>{const n=net.querySelector(`[data-k="${k}"][data-i="${i}"]`).getBoundingClientRect();return[(r?n.right:n.left)-b.left,n.top+n.height/2-b.top]};
+ svg.innerHTML=E.map(([t,s])=>{const[a,c]=at("t",t,1),[d,e]=at("s",s,0),m=(a+d)/2;return `<path data-t="${t}" data-s="${s}" d="M${a} ${c}C${m} ${c} ${m} ${e} ${d} ${e}"/>`}).join("");light()}
+let cur=["t","clay"];
+function light(){const[k,i]=cur;net.classList.add("sel");
+ svg.querySelectorAll("path").forEach(p=>p.classList.toggle("on",p.dataset[k]===i));
+ const nb=E.filter(e=>e[k==="t"?0:1]===i).map(e=>e[k==="t"?1:0]);
+ net.querySelectorAll(".node").forEach(n=>{const o=n.dataset.k===k&&n.dataset.i===i;n.classList.toggle("on",o);n.setAttribute("aria-pressed",o);n.classList.toggle("near",n.dataset.k!==k&&nb.includes(n.dataset.i))})}
+function pick(k,i,mv){cur=[k,i];light();let h;
+ if(k==="t"){const t=by(THEMES,i),r=SIGNALS.filter(s=>s.th[i]);
+  h=`<h3>${t.name}</h3><p class="ref">${t.ref}</p>`+(t.v?`<p class="verse">${t.v}<small>${t.vr}</small></p>`:"")+`<p>${t.txt}</p>${srcs(t.src)}`+
+  (r.length?`<p class="lab">可以怎樣對照今日</p>`+r.map(s=>`<div class="cmp"><button data-s="${s.id}">${s.name}</button><p>${s.th[i]}</p></div>`).join(""):`<p class="lab">可以怎樣對照今日</p><p>這條線不在國際新聞裏，在我們自己身上：愛主，愛祂的顯現，讓祂在我們裏面長大。</p>`)+
+  `<p class="lab">在大人像上的位置</p><div class="chips">${t.parts.map(p=>`<button class="chip" data-part="${p}">${by(PARTS,p).name}</button>`).join("")}</div>`}
+ else{const s=by(SIGNALS,i);
+  h=`<h3>${s.name}</h3><ul class="facts">${s.facts.map(f=>`<li>${f}</li>`).join("")}</ul>`+
+  (s.people?`<div class="ppl">${s.people.map(p=>`<div><b>${p[0]}</b><i>${p[1]}</i><span>${p[2]}</span></div>`).join("")}</div>`:"")+
+  `<p class="src">報導：${s.src.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join("")}</p><p class="lab">可以怎樣對照經文</p>`+
+  Object.keys(s.th).map(t=>`<div class="cmp"><button data-go="${t}">${by(THEMES,t).name}</button><p>${s.th[t]}</p></div>`).join("")+`<p class="not"><b>不能推論：</b>${s.not}</p>`}
+ $("pn").innerHTML=h;if(mv)$(mv===2?"net-h":"pn").scrollIntoView({block:"start"})}
+const small=()=>matchMedia("(max-width:860px)").matches;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go],[data-s],[data-part],[data-p],.node");if(!b||b.tagName==="path"&&!b.closest(".part"))return;const d=b.dataset;
+ if(d.p){part(d.p);if(small())$("pv").scrollIntoView({block:"nearest"})}
+ else if(d.part){part(d.part);fig.scrollIntoView({block:"start"})}
+ else if(d.k)pick(d.k,d.i,small()?1:0);
+ else if(d.go)pick("t",d.go,b.closest("#pn")?(small()?1:0):(small()?1:2));
+ else if(d.s)pick("s",d.s,small()?1:0)});
+fig.addEventListener("keydown",e=>{const g=e.target.closest(".part");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();part(g.dataset.p)}});
+$("upd").textContent=UPDATED;
+$("ord").innerHTML=ORDER.map(o=>`<li${o[3]?' class="now"':""}><b>${o[0]}</b>${o[3]?"<em>我們在這裏</em>":""}<p>${o[1]}</p><a href="${L[o[2]][1]}">${L[o[2]][0]}</a></li>`).join("");
+part("feet");pick("t","clay");draw();addEventListener("resize",draw);if(document.fonts)document.fonts.ready.then(draw);
+})();
+</script></body></html>
