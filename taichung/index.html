@@ -1118,7 +1118,7 @@ renderForeign();
   document.getElementById('fruit-sub').textContent='其中台中 16 校學生 '+tw+' 人、外縣市學校 '+(F.other[0]+F.other[1])+' 人（'+F.otherNote+'）、名單未填學校 '+(F.blank[0]+F.blank[1])+' 人。';
   var mx=Math.max.apply(null,F.months)||1,h='',l='';
   F.months.forEach(function(v,i){ h+='<div class="fr-col'+(i>=6?' h2':'')+'"><em>'+v+'</em><i style="height:'+(v?Math.max(4,v/mx*150):0)+'px"></i></div>'; l+='<span>'+(i+1)+' 月</span>'; });
-  document.getElementById('fruit-months').innerHTML=h; document.getElementById('fruit-mlab').innerHTML=l;
+  var fm=document.getElementById('fruit-months'), fl=document.getElementById('fruit-mlab'); fm.innerHTML=h; fl.innerHTML=l; fm.style.gridTemplateColumns=fl.style.gridTemplateColumns='repeat('+F.months.length+',1fr)';
   var rows=F.schools.map(function(x){return {n:x.short,a:x.h1,b:x.h2};});
   rows.sort(function(p,q){return (q.a+q.b)-(p.a+p.b);});
   var mt=Math.max.apply(null,rows.map(function(r){return r.a+r.b;}))||1;
