@@ -60,11 +60,13 @@ ul.facts{margin:14px 0 0;padding-left:1.2em}ul.facts li{margin:4px 0}
 .cmp p{margin:0}
 .not{margin-top:18px!important;padding:12px 16px;border-radius:10px;background:#33211c;color:#ffe3d8}
 /* 角和獸 */
-.bw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}.bw .panel{position:sticky;top:16px}
-.br{display:grid;grid-template-columns:104px repeat(3,minmax(0,1fr));gap:8px 12px;padding:14px 0;border-top:1px solid var(--line)}.br.hd{border:0;padding:0 0 8px;color:var(--mut);font-size:15px}
+.bw{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}.bw .panel{position:sticky;top:16px}
+.br{display:grid;grid-template-columns:72px repeat(3,minmax(0,1fr));gap:8px 12px;padding:14px 0;border-top:1px solid var(--line)}.br.hd{border:0;padding:0 0 8px;color:var(--mut);font-size:15px}
 .br h3{font-size:18px;color:var(--c)}.bc{display:flex;flex-direction:column;gap:8px}.bc small{display:none}
 .bs{min-height:44px;width:100%;padding:8px 12px;text-align:left;line-height:1.4;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--pan)}
 .bs:hover{border-color:var(--c)}.bs.on{background:var(--c);border-color:var(--c);color:#0c1218;font-weight:700}
+.bs svg{display:block;width:calc(100% + 24px);height:auto;margin:-8px -12px 8px;background:var(--bg);border-radius:9px 9px 0 0}.bs.on{box-shadow:0 0 0 2px var(--c)}
+.big{display:block;width:calc(100% + 48px);height:auto;margin:-24px -24px 20px;background:radial-gradient(circle at 50% 45%,#1b2934,var(--bg) 75%);border-radius:13px 13px 0 0}
 .up{display:none;margin-top:18px;padding:8px 0}
 /* 次序 */
 .order{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0}
@@ -76,7 +78,7 @@ ul.facts{margin:14px 0 0;padding-left:1.2em}ul.facts li{margin:4px 0}
 .act{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.act p{margin:8px 0 12px;color:var(--mut)}
 .act a.chip{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
 footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
-@media(max-width:860px){.bw{grid-template-columns:minmax(0,1fr)}.bw .panel{position:static}.br.hd{display:none}.br{grid-template-columns:minmax(0,1fr);padding:18px 0}.bc:empty{display:none}.bc{flex-direction:row;flex-wrap:wrap;align-items:center}.bc{padding-left:88px;position:relative}.bc small{display:block;position:absolute;left:0;top:10px;font-size:14px;color:var(--mut)}.up{display:inline-block!important}.bs{width:auto}.vision,.link,.act{grid-template-columns:minmax(0,1fr)}.vision{gap:18px}#fig{max-height:none;max-width:380px;margin:0 auto}.panel{padding:20px 18px;scroll-margin-top:12px}
+@media(max-width:860px){.bw{grid-template-columns:minmax(0,1fr)}.bw .panel{position:static}.br.hd{display:none!important}.br{grid-template-columns:minmax(0,1fr);padding:18px 0}.bc:empty{display:none}.br{grid-template-columns:1fr 1fr!important;gap:10px;align-items:start}.br h3{grid-column:1/-1}.bc{display:contents}.bs small{display:block;font-size:14px;font-weight:400;color:var(--mut)}.bs.on small{color:inherit}.big{width:calc(100% + 36px);margin:-20px -18px 18px}.up{display:inline-block!important}.vision,.link,.act{grid-template-columns:minmax(0,1fr)}.vision{gap:18px}#fig{max-height:none;max-width:380px;margin:0 auto}.panel{padding:20px 18px;scroll-margin-top:12px}
 .order{grid-template-columns:1fr}.order li{border-top:0;border-left:2px solid var(--line);padding:0 0 26px 24px;margin-left:8px}.order li.now{border-left-color:var(--stone)}.order li::before{top:8px;left:-8px}.order li:last-child{border-left-color:transparent}
 h2{font-size:25px;margin-top:56px}.node{font-size:15px;padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -91,7 +93,7 @@ h2{font-size:25px;margin-top:56px}.node{font-size:15px;padding:8px 10px}}
 <div class="vision"><div><svg id="fig" viewBox="-192 20 410 780" role="group" aria-label="但以理書二章的大人像"></svg></div><div class="panel" id="pv" aria-live="polite"></div></div>
 
 <h2 id="bh">各卷書的角和獸</h2>
-<p class="sub">三卷書用不同的圖畫，說同樣的帝國。橫著看，是同一個帝國在各卷書裏的樣子。點任何一個，看書報的解釋。</p>
+<p class="sub">三卷書用不同的圖畫，說同樣的帝國。橫著看，是同一個帝國在各卷書裏的樣子。點任何一個，看大圖和書報的解釋。圖照經文的描述設計，四個帝國的顏色跟著大人像的金、銀、銅、鐵。</p>
 <div class="bw"><div class="bt" id="bt"></div><div class="panel" id="pb" aria-live="polite"></div></div>
 <p class="guard">四角、四獸和大人像的四部分是同一件事。但角不都一樣：公綿羊、公山羊的角是古代的王國，十角是將來的十王，羔羊的七角是基督爭戰的力量。</p>
 
@@ -112,7 +114,7 @@ h2{font-size:25px;margin-top:56px}.node{font-size:15px;padding:8px 10px}}
 </div>
 <footer>經文和書報出自 lsmchinese.org、bibleread.online、logos-rhema.com。書報的內容除引號內以外，都是摘述，請點連結讀原文。「可以怎樣對照」是本頁的整理，不是書報的話。候選人政見依公開報導摘要，不推薦任何候選人或政黨。</footer>
 </div>
-<script src="data.js"></script><script src="statue.js"></script>
+<script src="data.js"></script><script src="statue.js"></script><script src="beasts.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id),by=(a,i)=>a.find(x=>x.id===i),NS="http://www.w3.org/2000/svg";
@@ -124,11 +126,13 @@ fig.innerHTML=STATUE.defs+STATUE.back+STATUE.order.map(id=>{const p=by(PARTS,id)
 function part(id){const p=by(PARTS,id);
  fig.querySelectorAll(".part").forEach(g=>{const o=g.dataset.p===id;g.classList.toggle("on",o);g.setAttribute("aria-pressed",o)});
  $("pv").innerHTML=`<h3>${p.name}：${p.sub}</h3><p class="ref">${p.ref}</p><span class="st">${p.st}</span><p>${p.txt}</p>${srcs(p.src)}${id==="feet"?"":`<p class="lab">各卷書的角和獸</p><div class="chips">${BEASTS.filter(b=>b.part===id&&b.b!=="rev"||b.part===id&&["r10","lamb"].includes(b.id)).filter(b=>!["eph","car","stone2","siege","lh8"].includes(b.id)).map(b=>`<button class="chip" data-b="${b.id}">${b.name}</button>`).join("")}</div>`}<p class="lab">連到今日局勢</p><div class="chips">${p.th.map(t=>`<button class="chip" data-go="${t}">${by(THEMES,t).name}</button>`).join("")}</div>`}
-/* 角和獸 */
-$("bt").innerHTML='<div class="br hd"><span></span>'+Object.values(BOOKS).map(b=>`<span>${b}</span>`).join("")+'</div>'+ROWS.map(w=>`<div class="br" style="--c:var(--${w[2]})"><h3>${w[1]}</h3>`+Object.keys(BOOKS).map(k=>{const x=BEASTS.filter(b=>b.row===w[0]&&b.b===k);return '<div class="bc">'+(x.length?`<small>${BOOKS[k]}</small>`+x.map(b=>`<button class="bs" data-b="${b.id}" aria-pressed="false">${b.name}</button>`).join(""):"")+'</div>'}).join("")+'</div>').join("");
+/* 角和獸，圖在 beasts.js；每張圖只畫一次，用 <use> 重複顯示 */
+const VB="-8 -36 378 300",art=(i,c,t)=>BEASTART[i]?`<svg${c?` class="${c}"`:""} viewBox="0 0 378 300" ${t?`role="img" aria-label="${t}"`:'aria-hidden="true"'}><use href="#art-${i}" width="378" height="300"/></svg>`:"";
+document.body.insertAdjacentHTML("beforeend",`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${BEASTART.defs}${Object.keys(BEASTART).filter(k=>k!=="defs").map(k=>`<symbol id="art-${k}" viewBox="${VB}">${BEASTART[k]}</symbol>`).join("")}</svg>`);
+$("bt").innerHTML='<div class="br hd"><span></span>'+Object.values(BOOKS).map(b=>`<span>${b}</span>`).join("")+'</div>'+ROWS.map(w=>`<div class="br" style="--c:var(--${w[2]})"><h3>${w[1]}</h3>`+Object.keys(BOOKS).map(k=>{const x=BEASTS.filter(b=>b.row===w[0]&&b.b===k);return '<div class="bc">'+(x.length?x.map(b=>`<button class="bs" data-b="${b.id}" aria-pressed="false">${art(b.id)}${b.name}<small>${BOOKS[k]}</small></button>`).join(""):"")+'</div>'}).join("")+'</div>').join("");
 function beast(i,mv){const x=by(BEASTS,i),w=ROWS.find(r=>r[0]===x.row),same=BEASTS.filter(b=>b.row===x.row&&b.id!==i&&b.b!==x.b);
  $("bt").querySelectorAll(".bs").forEach(n=>{const o=n.dataset.b===i;n.classList.toggle("on",o);n.setAttribute("aria-pressed",o)});
- $("pb").innerHTML=`<h3>${x.name}</h3><p class="ref">${x.ref}</p><span class="st">${w[1]}</span><p>${x.txt}</p>${srcs(x.src)}`+(same.length?`<p class="lab">別卷書的對應</p><div class="chips">${same.map(b=>`<button class="chip" data-b="${b.id}">${BOOKS[b.b]}：${b.name}</button>`).join("")}</div>`:"")+`<p class="lab">連到大人像和今日局勢</p><div class="chips"><button class="chip" data-part="${x.part}">${by(PARTS,x.part).name}</button>${x.th.map(t=>`<button class="chip" data-go="${t}">${by(THEMES,t).name}</button>`).join("")}</div><a class="up" href="#bh">↑ 回到對照表</a>`;
+ $("pb").innerHTML=`${art(i,"big",x.name)}<h3>${x.name}</h3><p class="ref">${x.ref}</p><span class="st">${w[1]}</span><p>${x.txt}</p>${srcs(x.src)}`+(same.length?`<p class="lab">別卷書的對應</p><div class="chips">${same.map(b=>`<button class="chip" data-b="${b.id}">${BOOKS[b.b]}：${b.name}</button>`).join("")}</div>`:"")+`<p class="lab">連到大人像和今日局勢</p><div class="chips"><button class="chip" data-part="${x.part}">${by(PARTS,x.part).name}</button>${x.th.map(t=>`<button class="chip" data-go="${t}">${by(THEMES,t).name}</button>`).join("")}</div><a class="up" href="#bh">↑ 回到對照表</a>`;
  if(mv)$("pb").scrollIntoView({block:"start"})}
 /* 聯動圖 */
 const net=$("net"),svg=net.querySelector("svg");
@@ -166,6 +170,6 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-go],[data-
 fig.addEventListener("keydown",e=>{const g=e.target.closest(".part");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();part(g.dataset.p)}});
 $("upd").textContent=UPDATED;
 $("ord").innerHTML=ORDER.map(o=>`<li${o[3]?' class="now"':""}><b>${o[0]}</b>${o[3]?"<em>我們在這裏</em>":""}<p>${o[1]}</p><a href="${L[o[2]][1]}">${L[o[2]][0]}</a></li>`).join("");
-part("feet");beast("h1");pick("t","clay");draw();addEventListener("resize",draw);if(document.fonts)document.fonts.ready.then(draw);
+part("feet");beast("lion");pick("t","clay");draw();addEventListener("resize",draw);if(document.fonts)document.fonts.ready.then(draw);
 })();
 </script></body></html>
