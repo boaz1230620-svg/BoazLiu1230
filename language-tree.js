@@ -1,4 +1,4 @@
-/* 語言學習：世界語言家族樹（#language/tree）＋ 學習方式與互學語言（#language/learn）
+/* 語言學習：語言的禾田：語系圖（#language/tree）＋ 學習方式與互學語言（#language/learn）
    國旗圖 language-tree-flags.webp 由 flag-icons（MIT）合成。
    要新增語言：在 TREE 加一筆 [名稱, 國旗, 課程資料夾]，再視需要放進 GROUPS。 */
 (function () {
@@ -10,28 +10,28 @@
 
   /* ---------- 語系資料 ---------- */
   var TREE = [
-    { id: "ie", n: "印歐語系", c: "#123A6B", w: "#CFE0F5", b: [
-      { n: "日耳曼語族", side: "l", l: [["英語", "gb", "english"], ["德語", "de", "german"], ["荷蘭語", "nl"], ["瑞典語", "se"], ["丹麥語", "dk"], ["挪威語", "no"], ["冰島語", "is"]] },
-      { n: "凱爾特語族", side: "l", l: [["愛爾蘭語", "ie"], ["威爾斯語", "gb-wls"]] },
-      { n: "波羅的語族", side: "l", l: [["立陶宛語", "lt", "lithuanian"], ["拉脫維亞語", "lv"]] },
-      { n: "", side: "l", l: [["希臘語", "gr", "greek"], ["阿爾巴尼亞語", "al", "albanian"], ["亞美尼亞語", "am", "armenian"]] },
-      { n: "羅曼語族", side: "r", l: [["法語", "fr", "french"], ["西班牙語", "es", "spanish"], ["葡萄牙語", "pt", "portuguese"], ["義大利語", "it", "italian"], ["羅馬尼亞語", "ro", "romanian"]] },
-      { n: "斯拉夫語族", side: "r", l: [["俄語", "ru", "russian"], ["烏克蘭語", "ua"], ["波蘭語", "pl", "polish"], ["捷克語", "cz", "czech"], ["斯洛伐克語", "sk", "slovak"], ["保加利亞語", "bg", "bulgarian"], ["馬其頓語", "mk", "macedonian"], ["塞爾維亞語", "rs", "serbian"], ["克羅埃西亞語", "hr", "croatian"], ["波士尼亞語", "ba", "bosnian"], ["蒙特內哥羅語", "me", "montenegrin"], ["斯洛維尼亞語", "si", "slovenian"]] },
-      { n: "印度－伊朗語族", side: "r", l: [["印地語", "in", "hindi"], ["烏爾都語", "pk", "urdu"], ["孟加拉語", "bd", "bengali"], ["尼泊爾語", "np", "nepali"], ["波斯語", "ir", "persian"], ["普什圖語", "af", "pashto"]] }
+    { id: "ie", n: "印歐語系", b: [
+      { n: "日耳曼語族", l: [["英語", "gb", "english"], ["德語", "de", "german"], ["荷蘭語", "nl"], ["瑞典語", "se"], ["丹麥語", "dk"], ["挪威語", "no"], ["冰島語", "is"]] },
+      { n: "凱爾特語族", l: [["愛爾蘭語", "ie"], ["威爾斯語", "gb-wls"]] },
+      { n: "波羅的語族", l: [["立陶宛語", "lt", "lithuanian"], ["拉脫維亞語", "lv"]] },
+      { n: "", l: [["希臘語", "gr", "greek"], ["阿爾巴尼亞語", "al", "albanian"], ["亞美尼亞語", "am", "armenian"]] },
+      { n: "羅曼語族", l: [["法語", "fr", "french"], ["西班牙語", "es", "spanish"], ["葡萄牙語", "pt", "portuguese"], ["義大利語", "it", "italian"], ["羅馬尼亞語", "ro", "romanian"]] },
+      { n: "斯拉夫語族", l: [["俄語", "ru", "russian"], ["烏克蘭語", "ua"], ["波蘭語", "pl", "polish"], ["捷克語", "cz", "czech"], ["斯洛伐克語", "sk", "slovak"], ["保加利亞語", "bg", "bulgarian"], ["馬其頓語", "mk", "macedonian"], ["塞爾維亞語", "rs", "serbian"], ["克羅埃西亞語", "hr", "croatian"], ["波士尼亞語", "ba", "bosnian"], ["蒙特內哥羅語", "me", "montenegrin"], ["斯洛維尼亞語", "si", "slovenian"]] },
+      { n: "印度－伊朗語族", l: [["印地語", "in", "hindi"], ["烏爾都語", "pk", "urdu"], ["孟加拉語", "bd", "bengali"], ["尼泊爾語", "np", "nepali"], ["波斯語", "ir", "persian"], ["普什圖語", "af", "pashto"]] }
     ] },
-    { id: "ural", n: "烏拉爾語系", c: "#4B6520", w: "#E3EACB", l: [["芬蘭語", "fi"], ["愛沙尼亞語", "ee"], ["匈牙利語", "hu", "hungarian"]] },
-    { id: "turk", n: "突厥語系", c: "#93441A", w: "#F6DDC8", l: [["土耳其語", "tr", "turkish"], ["亞塞拜然語", "az", "azerbaijani"], ["哈薩克語", "kz"], ["烏茲別克語", "uz"], ["吉爾吉斯語", "kg"]] },
-    { id: "mong", n: "蒙古語系", c: "#7F5C12", w: "#F4E6C2", l: [["蒙古語", "mn"]] },
-    { id: "sino", n: "漢藏語系", c: "#8E1F2D", w: "#F8D8D8", l: [["漢語", "tw cn"], ["粵語", "hk", "cantonese"], ["藏語", "tibet"], ["緬甸語", "mm", "burmese"], ["宗喀語", "bt"]] },
-    { id: "kor", n: "朝鮮語系", c: "#553079", w: "#E8DBF3", half: 1, l: [["韓語", "kr kp", "korean"], ["濟州語", "kr"]] },
-    { id: "jap", n: "日本語系", c: "#8A2F6E", w: "#F6DAE9", half: 1, l: [["日語", "jp", "japanese"], ["琉球諸語", "jp"]] },
-    { id: "afro", n: "亞非語系", c: "#1C6656", w: "#D3E9DF", l: [["阿拉伯語", "sa", "arabic"], ["希伯來語", "il", "hebrew"], ["索馬利語", "so"], ["阿姆哈拉語", "et"]] },
-    { id: "aa", n: "南亞語系", c: "#5B3A86", w: "#E6DCF3", l: [["越南語", "vn", "vietnamese"], ["高棉語", "kh", "khmer"]] },
-    { id: "an", n: "南島語系", c: "#1B587C", w: "#CFE6F2", l: [["印尼語", "id", "indonesian"], ["馬來語", "my"], ["他加祿語", "ph"], ["馬達加斯加語", "mg", "malagasy"], ["阿美語", "tw"], ["泰雅語", "tw"]] },
-    { id: "tai", n: "壯侗語系", c: "#A03A55", w: "#F8DCE3", l: [["泰語", "th", "thai"], ["寮語", "la", "lao"]] },
-    { id: "niger", n: "尼日－剛果語系", c: "#80590F", w: "#F3E3BD", l: [["史瓦希里語", "tz ke"], ["約魯巴語", "ng"], ["祖魯語", "za"]] },
-    { id: "kart", n: "卡特維爾語系", c: "#643689", w: "#E8DAF2", l: [["喬治亞語", "ge"]] },
-    { id: "tupi", n: "圖皮語系", c: "#486418", w: "#E0E9C6", l: [["瓜拉尼語", "py"], ["圖皮語", "br"]] }
+    { id: "ural", n: "烏拉爾語系", l: [["芬蘭語", "fi"], ["愛沙尼亞語", "ee"], ["匈牙利語", "hu", "hungarian"]] },
+    { id: "turk", n: "突厥語系", l: [["土耳其語", "tr", "turkish"], ["亞塞拜然語", "az", "azerbaijani"], ["哈薩克語", "kz"], ["烏茲別克語", "uz"], ["吉爾吉斯語", "kg"]] },
+    { id: "mong", n: "蒙古語系", l: [["蒙古語", "mn"]] },
+    { id: "sino", n: "漢藏語系", l: [["漢語", "tw cn"], ["粵語", "hk", "cantonese"], ["藏語", "tibet"], ["緬甸語", "mm", "burmese"], ["宗喀語", "bt"]] },
+    { id: "kor", n: "朝鮮語系", l: [["韓語", "kr kp", "korean"], ["濟州語", "kr"]] },
+    { id: "jap", n: "日本語系", l: [["日語", "jp", "japanese"], ["琉球諸語", "jp"]] },
+    { id: "afro", n: "亞非語系", l: [["阿拉伯語", "sa", "arabic"], ["希伯來語", "il", "hebrew"], ["索馬利語", "so"], ["阿姆哈拉語", "et"]] },
+    { id: "aa", n: "南亞語系", l: [["越南語", "vn", "vietnamese"], ["高棉語", "kh", "khmer"]] },
+    { id: "an", n: "南島語系", l: [["印尼語", "id", "indonesian"], ["馬來語", "my"], ["他加祿語", "ph"], ["馬達加斯加語", "mg", "malagasy"], ["阿美語", "tw"], ["泰雅語", "tw"]] },
+    { id: "tai", n: "壯侗語系", l: [["泰語", "th", "thai"], ["寮語", "la", "lao"]] },
+    { id: "niger", n: "尼日－剛果語系", l: [["史瓦希里語", "tz ke"], ["約魯巴語", "ng"], ["祖魯語", "za"]] },
+    { id: "kart", n: "卡特維爾語系", l: [["喬治亞語", "ge"]] },
+    { id: "tupi", n: "圖皮語系", l: [["瓜拉尼語", "py"], ["圖皮語", "br"]] }
   ];
 
   /* ---------- 互學關係（lv 3 幾乎能互通／2 學起來省力／1 有共通點） ---------- */
@@ -124,41 +124,33 @@
         return '<div class="lt-m"><div class="lt-chips">' + Object.keys(m).filter(function (o) { return m[o] === g; }).map(chip).join("") + "</div><p>" + g.s + "</p><p class=\"w\">留意：" + g.w + "</p></div>";
       }).join("") + "</div>";
     });
-    return out || '<p class="lt-none">這張圖上沒有它的近親，當成全新的語言，從文字和發音開始學。</p>';
+    return out || '<p class="lt-none">這片禾田裡沒有它的近親，當成全新的語言，從文字和發音開始學。</p>';
   }
 
   /* ---------- 樣式 ---------- */
   var css = document.createElement("style");
   css.textContent = [
     ".lt-flag{display:inline-block;flex:none;width:24px;height:18px;border-radius:3px;background:url(language-tree-flags.webp) 0 0/1000% 800%;box-shadow:0 0 0 1px rgba(40,30,10,.16)}",
-    ".lt-title{text-align:center;margin:26px 0 4px;font-family:var(--serif);color:#14284D;font-size:42px;font-weight:900;letter-spacing:6px;line-height:1.3}",
-    ".lt-subt{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 12px;font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:3px;color:#4A3420;font-variant-numeric:lining-nums}.lt-subt span{white-space:nowrap}.lt-steps b{font-variant-numeric:lining-nums}",
-    ".lt-subt::before,.lt-subt::after{content:'';flex:0 1 90px;height:1px;background:#8d7a5f}",
-    ".lt-key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin:0 0 18px;font-size:15px;color:#5b503f}",
-    ".lt-key span{display:inline-flex;align-items:center;gap:7px}.lt-key i{width:10px;height:10px;border-radius:50%;background:#14284D}.lt-key i.o{background:#fff;box-shadow:inset 0 0 0 2px #8b8577}",
-    ".lt-paper{background:#FBF4E6;border:1px solid var(--line);border-radius:20px;padding:6px 12px 18px}",
-    ".lt-top{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:14px}",
-    ".lt-col{display:flex;flex-direction:column;gap:12px}.lt-col>.lt-fam{flex:auto}.lt-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}",
-    ".lt-bot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.lt-bot .lt-fam{column-gap:18px;padding:14px 10px}.lt-bot .lt-hub{font-size:19px;padding:8px 13px}",
-    ".lt-fam{position:relative;isolation:isolate;padding:14px 16px;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:26px}",
-    ".lt-fam.half{padding:14px 8px;grid-template-columns:auto;row-gap:6px;align-content:center}.lt-fam.half .lt-hub{justify-self:start}.lt-fam.half .lt-list{padding-left:10px}",
-    ".lt-fam::before{content:'';position:absolute;inset:2px;z-index:-2;background:var(--w);border-radius:46px 60px 40px 66px/54px 40px 62px 44px;filter:url(#ltWash)}",
-    ".lt-fam>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}",
-    ".lt-fam path{fill:none;stroke:var(--c);stroke-linecap:round;transition:opacity .2s}",
-    ".lt-hub{justify-self:center;background:var(--c);color:#fff;font-family:var(--serif);font-weight:900;font-size:20px;letter-spacing:1px;line-height:1.35;padding:8px 16px;border-radius:46% 54% 50% 50%/58% 52% 48% 42%;box-shadow:inset 0 0 0 2px var(--c),inset 0 0 0 3px rgba(255,255,255,.4);text-align:center;margin:0;white-space:nowrap}",
-    ".lt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}",
-    ".lt-l{appearance:none;border:0;background:none;font:inherit;color:#231c12;font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.3;display:flex;align-items:center;gap:7px;padding:3px 6px;margin:0;border-radius:8px;cursor:pointer;white-space:nowrap;min-height:29px;transition:opacity .2s,background .2s}",
-    ".lt-l .d{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}",
-    ".lt-l.off{color:#6a6152;font-weight:500}.lt-l.off .d{background:#fff;box-shadow:inset 0 0 0 2px var(--c)}",
-    ".lt-l:hover{background:rgba(255,255,255,.75)}.lt-l:focus-visible,.lt-chip:focus-visible,.lt-x:focus-visible,.lt-seg button:focus-visible,.lt-go:focus-visible{outline:3px solid var(--gold);outline-offset:1px}",
-    ".lt-picked .lt-l{opacity:.38}.lt-picked .lt-l.rel,.lt-picked .lt-l.sel{opacity:1}.lt-l.rel{background:#fff;box-shadow:0 0 0 1.5px var(--c)}.lt-l.sel,.lt-l.sel.off{background:var(--c);color:#fff}.lt-l.sel .d{background:#fff}",
-    ".lt-ie{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:0;align-items:stretch;padding:18px 8px}",
-    ".lt-ie>.lt-hub{grid-column:2;grid-row:1;align-self:start;font-size:27px;padding:12px 18px;margin:208px -60px 0;z-index:1}",
-    ".lt-side{display:flex;flex-direction:column;justify-content:space-around;gap:12px;grid-row:1}.lt-side.l{grid-column:1}.lt-side.r{grid-column:3}",
-    ".lt-br{display:flex;align-items:center;gap:22px}.lt-side.l .lt-br{flex-direction:row-reverse;justify-content:flex-end}.lt-side.r .lt-br{justify-content:flex-end}",
-    ".lt-side.l .lt-l{flex-direction:row-reverse;margin-left:auto}",
-    ".lt-pill{flex:none;font-family:var(--serif);font-weight:700;font-size:16px;color:#14284D;background:#B9D1EE;box-shadow:inset 0 0 0 1px rgba(18,58,107,.28);border-radius:999px;padding:4px 11px;white-space:nowrap}",
-    ".lt-foot{text-align:center;margin:16px 0 0;font-size:14px;color:#6a5c46}",
+    ".lt-title{text-align:center;margin:28px 0 2px;font-family:var(--serif);color:#5C3D00;font-size:38px;font-weight:900;letter-spacing:6px;line-height:1.3}",
+    ".lt-subt{margin:0 auto 14px;max-width:34em;text-align:center;font-size:16px;color:#5b503f}",
+    ".lt-key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin:0 0 18px;font-size:15px;color:#5b503f}",
+    ".lt-key span{display:inline-flex;align-items:center;gap:7px}.lt-key i{width:22px;height:14px;border-radius:10px 2px;background:#E9B949}.lt-key i.o{background:#DCE5C2;box-shadow:inset 0 0 0 1px #8DA05C}",
+    ".lt-field{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#FFF9E9,#FDEFC9)}",
+    /* 田區：同一語系；麥穗：語族 */
+    ".lt-plot{display:flex;flex-wrap:wrap;align-items:stretch}",
+    ".lt-ear{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-top:26px}",
+    ".lt-head{position:relative;display:grid;grid-template-columns:1fr 1fr;list-style:none;margin:0;padding:34px 8px 58px;row-gap:4px;column-gap:5px}",
+    ".lt-head::before{content:'';position:absolute;left:50%;top:30px;bottom:0;width:3px;margin-left:-1.5px;background:#B98F2C}",
+    ".lt-head>svg{position:absolute;left:50%;margin-left:-45px;width:90px;fill:none;stroke:#CFA544;stroke-width:1.5;stroke-linecap:round;pointer-events:none}.lt-awn{top:-10px;height:50px}.lt-leaf{bottom:0;height:58px}.lt-head>.lt-leaf path{fill:#A9B56B;stroke:none}",
+    ".lt-head li{position:relative;display:flex}.lt-head li.a{justify-content:flex-end}.lt-head li.b{transform:translateY(19px)}.lt-head li.top{grid-column:1/-1;justify-content:center}",
+    ".lt-l{appearance:none;border:0;font:700 16px/1.2 var(--serif);color:#3A2904;background:linear-gradient(180deg,#F3CC68,#E3AE38);min-height:36px;padding:5px 13px;margin:0;white-space:nowrap;cursor:pointer;transition:background .2s}",
+    ".lt-head .a .lt-l{border-radius:4px 20px}.lt-head .b .lt-l{border-radius:20px 4px}.lt-head .top .lt-l{border-radius:20px 20px 8px 8px}",
+    ".lt-l.off{background:#DCE5C2;color:#46522A;font-weight:600;box-shadow:inset 0 0 0 1px #A9B87C}",
+    ".lt-l:hover{background:#FFE08A}.lt-l.off:hover{background:#EDF3DA}.lt-l:focus-visible,.lt-chip:focus-visible,.lt-x:focus-visible,.lt-seg button:focus-visible,.lt-go:focus-visible{outline:3px solid #245A75;outline-offset:2px}",
+    ".lt-picked .lt-l:not(.rel):not(.sel){background:#F8E7BC;color:#7d6c45;box-shadow:none}.lt-picked .lt-l.off:not(.rel):not(.sel){background:#EFF0D8;color:#6f7657}.lt-l.rel{box-shadow:0 0 0 2.5px #245A75}.lt-l.sel,.lt-l.sel.off{background:#245A75;color:#fff;box-shadow:none}",
+    ".lt-soil{align-self:stretch;background:#8A6230;color:#FFF6DE;font:700 17px/1.3 var(--serif);letter-spacing:1px;text-align:center;margin:0;padding:10px 8px;white-space:nowrap}",
+    ".lt-deep{background:#5C3D16;color:#FFF6DE;font:900 24px/1.3 var(--serif);letter-spacing:6px;text-align:center;margin:0;padding:12px 8px 14px}.lt-deep small{font:500 15px var(--sans);letter-spacing:1px;margin-left:8px}",
+    ".lt-foot{text-align:center;margin:12px 0 0;font-size:14px;color:#6a5c46}",
     /* 詳細資料 */
     ".lt-sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:30;width:min(760px,100%);max-height:52vh;overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(30,25,10,.28);padding:16px 20px 24px}",
     ".lt-sheet[hidden]{display:none}",
@@ -177,71 +169,34 @@
     ".lt-box label{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-family:var(--serif);font-weight:700;font-size:20px;color:#14284D}.lt-box select{font:500 17px var(--sans);padding:8px 12px;border-radius:10px;border:1px solid #7FA9C0;background:#F4F9FC;color:#14384B;max-width:100%}",
     ".lt-seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.lt-seg button{display:inline-flex;align-items:center;gap:8px;font:700 16px var(--sans);border:1px solid #9CC3D8;background:#fff;color:#245A75;border-radius:999px;padding:8px 16px;cursor:pointer}.lt-seg button[aria-pressed=true]{background:#245A75;color:#fff;border-color:#245A75}",
     ".lt-gs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.lt-g{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}.lt-g h4{margin:0 0 10px;font-family:var(--serif);font-size:20px;color:#14284D}",
-    ".lt-steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.lt-steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:15.5px;line-height:1.75}.lt-steps b{display:block;font-family:var(--serif);font-size:20px;color:#14284D;margin-bottom:4px}.lt-steps b::before{content:counter(s);display:inline-block;min-width:1.1em;color:#A87713}",
+    ".lt-steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.lt-steps b{font-variant-numeric:lining-nums}.lt-steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:15.5px;line-height:1.75}.lt-steps b{display:block;font-family:var(--serif);font-size:20px;color:#14284D;margin-bottom:4px}.lt-steps b::before{content:counter(s);display:inline-block;min-width:1.1em;color:#A87713}",
     ".lt-types{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 20px}.lt-types div{display:grid;grid-template-columns:150px 1fr;gap:4px 18px;padding:14px 0}.lt-types div+div{border-top:1px solid #E6EDF2}.lt-types dt{font-family:var(--serif);font-weight:700;font-size:18px;color:#14284D}.lt-types dd{margin:0;font-size:15.5px;line-height:1.75}.lt-types small{display:block;color:#6a5a3c;font-size:14.5px}",
     ".lt-src{font-size:14px!important;margin-top:18px!important}.lt-src a{color:#245A75}",
-    "@media(max-width:900px){.lt-top,.lt-bot{grid-template-columns:minmax(0,1fr)}.lt-steps{grid-template-columns:1fr 1fr}}",
-    "@media(max-width:600px){.lt-title{font-size:31px;letter-spacing:3px;margin-top:18px}.lt-subt{font-size:16px;letter-spacing:1px}.lt-paper{margin:0 -8px;padding:4px 8px 14px}.lt-l{min-height:36px}.lt-fam{column-gap:24px;padding:12px 8px}.lt-sheet{padding:14px 16px 22px}.lt-gs,.lt-steps{grid-template-columns:minmax(0,1fr)}.lt-types div{grid-template-columns:1fr}",
-    ".lt-ie{display:flex;flex-direction:column;gap:14px;padding:18px 8px 18px 26px}.lt-ie>.lt-hub{margin:0;align-self:flex-start;margin-left:-14px}.lt-side{gap:14px}.lt-br,.lt-side.l .lt-br{flex-direction:row;justify-content:flex-start}.lt-side.l .lt-l{flex-direction:row;margin-left:0}.lt-pill{font-size:15px;padding:4px 9px}}",
-    "@media(max-width:374px){.lt-l{font-size:15px;gap:5px;padding:3px 3px}.lt-hub{font-size:17px;padding:7px 10px}.lt-fam,.lt-bot .lt-fam{column-gap:16px;padding:10px 4px}.lt-bot .lt-hub{font-size:17px;padding:7px 10px}.lt-br{gap:12px}.lt-pill{font-size:13px;padding:3px 6px}.lt-ie{padding-left:22px}}",
-    "@media(prefers-reduced-motion:reduce){.lt-l,.lt-fam path{transition:none}}"
+    "@media(max-width:900px){.lt-steps{grid-template-columns:1fr 1fr}}",
+    "@media(max-width:600px){.lt-title{font-size:29px;letter-spacing:4px;margin-top:20px}.lt-subt{font-size:15px}.lt-field{margin:0 -8px}.lt-ear{padding-top:18px}.lt-head{padding-left:4px;padding-right:4px}.lt-l{font-size:15px;padding:5px 10px}.lt-sheet{padding:14px 16px 22px}.lt-gs,.lt-steps{grid-template-columns:minmax(0,1fr)}.lt-types div{grid-template-columns:1fr}}",
+    "@media(prefers-reduced-motion:reduce){.lt-l{transition:none}}"
   ].join("");
   document.head.appendChild(css);
 
-  /* ---------- 家族樹 ---------- */
-  function item(x) {
-    return '<li><button type="button" class="lt-l' + (x[2] ? "" : " off") + '" data-l="' + x[0] + '" aria-pressed="false"><span class="d"></span>' + x[0] + x[1].split(" ").map(flag).join("") + "</button></li>";
+  /* ---------- 禾田：一塊田是一個語系，一株麥穗是一個語族，一粒麥子是一個語言 ---------- */
+  var AWN = '<svg class="lt-awn" viewBox="0 0 90 50" aria-hidden="true"><path d="M45 46V4M44 46Q36 26 30 8M46 46Q54 26 60 8M43 46Q28 32 16 20M47 46Q62 32 74 20"/></svg>';
+  var LEAF = '<svg class="lt-leaf" viewBox="0 0 90 58" aria-hidden="true"><path d="M45 58Q40 32 12 22Q36 24 46 46zM45 58Q50 40 76 32Q54 34 44 50z"/></svg>';
+  function ear(name, langs) {
+    var odd = langs.length % 2;
+    return '<div class="lt-ear"><ul class="lt-head">' + AWN + LEAF + langs.map(function (x, i) {
+      var c = odd && !i ? "top" : (i - odd) % 2 ? "b" : "a";
+      return '<li class="' + c + '"><button type="button" class="lt-l' + (x[2] ? "" : " off") + '" data-l="' + x[0] + '" aria-pressed="false">' + x[0] + "</button></li>";
+    }).join("") + '</ul><h3 class="lt-soil">' + name + "</h3></div>";
   }
-  function list(l) { return '<ul class="lt-list">' + l.map(item).join("") + "</ul>"; }
-  function fam(f) {
-    var h = '<div class="lt-fam' + (f.b ? " lt-ie" : f.half ? " half" : "") + '" style="--c:' + f.c + ";--w:" + f.w + '"><svg aria-hidden="true"></svg><h3 class="lt-hub">' + f.n.replace("－", "－<br>") + "</h3>";
-    if (!f.b) return h + list(f.l) + "</div>";
-    return h + ["l", "r"].map(function (s) {
-      return '<div class="lt-side ' + s + '">' + f.b.filter(function (b) { return b.side === s; }).map(function (b) {
-        return '<div class="lt-br">' + (b.n ? '<span class="lt-pill">' + b.n + "</span>" : "") + list(b.l) + "</div>";
-      }).join("") + "</div>";
-    }).join("") + "</div>";
-  }
-  function by(ids) { return ids.split(" ").map(function (i) { return fam(TREE.filter(function (f) { return f.id === i; })[0]); }).join(""); }
+  function plots(ids) { return '<div class="lt-plot">' + ids.split(" ").map(function (i) { var f = TREE.filter(function (t) { return t.id === i; })[0]; return ear(f.n, f.l); }).join("") + "</div>"; }
+  var ie = TREE[0];
   treeRoot.innerHTML =
-    '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ltWash" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="22"/></filter></svg>' +
-    '<h2 class="lt-title">世界語言家族樹</h2><p class="lt-subt"><span>' + TREE.length + "個代表性語系與語言分支</span></p>" +
-    '<p class="lt-key"><span><i></i>本站有課程</span><span><i class="o"></i>還沒有課程</span><span>點一個語言，看它可以和誰一起學</span></p>' +
-    '<div class="lt-paper"><div class="lt-top">' + by("ie") + '<div class="lt-col">' + by("ural turk mong sino") + '<div class="lt-duo">' + by("kor jap") + "</div></div></div>" +
-    '<div class="lt-bot">' + by("afro an") + '<div class="lt-col">' + by("aa tai") + "</div>" + by("niger tupi kart") + "</div>" +
-    '<p class="lt-foot">旗幟為代表性使用地區；分支為簡化示意。</p></div>';
-
-  function draw(box) {
-    var o = box.getBoundingClientRect(), svg = box.querySelector("svg"), hub = box.querySelector(".lt-hub").getBoundingClientRect(), out = "";
-    if (!o.width) return;
-    function r(e) { var q = e.getBoundingClientRect(); return { l: q.left - o.left, r: q.right - o.left, y: q.top - o.top + q.height / 2 }; }
-    function curve(x1, y1, x2, y2, w) { var m = (x1 + x2) / 2; out += '<path stroke-width="' + w + '" d="M' + [x1, y1].join() + "C" + [m, y1, m, y2, x2, y2].join() + '"/>'; }
-    var h = { l: hub.left - o.left, r: hub.right - o.left, x: hub.left - o.left + hub.width / 2, y: hub.top - o.top + hub.height / 2, b: hub.bottom - o.top, t: hub.top - o.top };
-    function dots(root, x, y, left) { [].forEach.call(root.querySelectorAll(".d"), function (d) { var p = r(d); curve(x, y, left ? p.r - 2 : p.l + 2, p.y, 2); }); }
-    if (box.classList.contains("half")) {
-      [].forEach.call(box.querySelectorAll(".d"), function (d) { var p = r(d), x = h.l + 14; out += '<path stroke-width="2" d="M' + [x, h.b - 6] + "C" + [x - 6, p.y, x - 4, p.y, p.l + 2, p.y] + '"/>'; });
-      svg.innerHTML = out; return;
-    }
-    if (!box.classList.contains("lt-ie")) { dots(box, h.r - 6, h.y, false); svg.innerHTML = out; return; }
-    var narrow = getComputedStyle(box).display === "flex";
-    [].forEach.call(box.querySelectorAll(".lt-br"), function (b) {
-      var left = !narrow && b.parentNode.classList.contains("l"), pill = b.querySelector(".lt-pill"), p;
-      function trunk(x, y, w) {
-        if (narrow) { out += '<path stroke-width="' + w + '" d="M12,' + (h.y) + "V" + (y - 14) + "Q12," + y + " 26," + y + "H" + x + '"/>'; return; }
-        var up = y < h.y, sx = h.x + (left ? -1 : 1) * 16, sy = Math.abs(y - h.y) < 40 ? h.y : (up ? h.t + 8 : h.b - 8);
-        out += '<path stroke-width="' + w + '" d="M' + [sx, sy].join() + "C" + [sx, sy + (y - sy) * .55, sx, y, x, y].join() + '"/>';
-      }
-      if (pill) { p = r(pill); trunk(left ? p.r - 4 : p.l + 4, p.y, 5); dots(b, left ? p.l + 4 : p.r - 4, p.y, left); }
-      else [].forEach.call(b.querySelectorAll(".d"), function (d) { var q = r(d); trunk(left ? q.r - 2 : q.l + 2, q.y, 3); });
-    });
-    svg.innerHTML = out;
-  }
-  var fams = [].slice.call(treeRoot.querySelectorAll(".lt-fam"));
-  function drawAll() { fams.forEach(draw); }
-  if (window.ResizeObserver) { var ro = new ResizeObserver(function (es) { es.forEach(function (e) { draw(e.target); }); }); fams.forEach(function (f) { ro.observe(f); }); }
-  else window.addEventListener("resize", drawAll);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
-  window.addEventListener("hashchange", function () { close(); requestAnimationFrame(drawAll); });
+    '<h2 class="lt-title">語言的禾田</h2><p class="lt-subt">一粒麥子是一種語言，同一株麥穗上的是一家人。<br>這裡有 ' + TREE.length + " 個語系、" + Object.keys(L).length + " 種語言。</p>" +
+    '<p class="lt-key"><span><i></i>熟了：有課程</span><span><i class="o"></i>還青：沒有課程</span><span>點一粒，看它可以和誰一起學</span></p>' +
+    '<div class="lt-field"><div class="lt-plot">' + [4, 5, 0, 6, 1, 2, 3].map(function (i) { return ear(ie.b[i].n || "各自一支", ie.b[i].l); }).join("") + '</div><h3 class="lt-deep">' + ie.n + "<small>以上七株</small></h3>" +
+    plots("sino an afro turk") + plots("ural kor jap tai aa") + plots("niger tupi mong kart") + "</div>" +
+    '<p class="lt-foot">語系分類為簡化整理。</p>';
+  window.addEventListener("hashchange", function () { close(); });
 
   /* ---------- 點選語言 ---------- */
   var sheet = document.createElement("div"), last = null;
