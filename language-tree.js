@@ -143,7 +143,7 @@
     ".lt-head::before{content:'';position:absolute;left:50%;top:30px;bottom:0;width:3px;margin-left:-1.5px;background:#B98F2C}",
     ".lt-head>svg{position:absolute;left:50%;margin-left:-45px;width:90px;fill:none;stroke:#CFA544;stroke-width:1.5;stroke-linecap:round;pointer-events:none}.lt-awn{top:-10px;height:50px}.lt-leaf{bottom:0;height:58px}.lt-head>.lt-leaf path{fill:#A9B56B;stroke:none}",
     ".lt-head li{position:relative;display:flex}.lt-head li.a{justify-content:flex-end}.lt-head li.b{transform:translateY(19px)}.lt-head li.top{grid-column:1/-1;justify-content:center}",
-    ".lt-l{appearance:none;border:0;font:700 16px/1.2 var(--serif);color:#3A2904;background:linear-gradient(180deg,#F3CC68,#E3AE38);min-height:36px;padding:5px 13px;margin:0;white-space:nowrap;cursor:pointer;transition:background .2s}",
+    ".lt-l{display:inline-flex;align-items:center;gap:5px;appearance:none;border:0;font:700 16px/1.2 var(--serif);color:#3A2904;background:linear-gradient(180deg,#F3CC68,#E3AE38);min-height:36px;padding:5px 13px;margin:0;white-space:nowrap;cursor:pointer;transition:background .2s}",
     ".lt-head .a .lt-l{border-radius:4px 20px}.lt-head .b .lt-l{border-radius:20px 4px}.lt-head .top .lt-l{border-radius:20px 20px 8px 8px}",
     ".lt-l.off{background:#DCE5C2;color:#46522A;font-weight:600;box-shadow:inset 0 0 0 1px #A9B87C}",
     ".lt-l:hover{background:#FFE08A}.lt-l.off:hover{background:#EDF3DA}.lt-l:focus-visible,.lt-chip:focus-visible,.lt-x:focus-visible,.lt-seg button:focus-visible,.lt-go:focus-visible{outline:3px solid #245A75;outline-offset:2px}",
@@ -174,6 +174,8 @@
     ".lt-src{font-size:14px!important;margin-top:18px!important}.lt-src a{color:#245A75}",
     "@media(max-width:900px){.lt-steps{grid-template-columns:1fr 1fr}}",
     "@media(max-width:600px){.lt-title{font-size:29px;letter-spacing:4px;margin-top:20px}.lt-subt{font-size:15px}.lt-field{margin:0 -8px}.lt-ear{padding-top:18px}.lt-head{padding-left:4px;padding-right:4px}.lt-l{font-size:15px;padding:5px 10px}.lt-sheet{padding:14px 16px 22px}.lt-gs,.lt-steps{grid-template-columns:minmax(0,1fr)}.lt-types div{grid-template-columns:1fr}}",
+    ".lt-l .lt-flag{width:20px;height:15px;border-radius:2px}.lt-l .lt-flag+.lt-flag{margin-left:-2px}.lt-l.off .lt-flag{opacity:.85}",
+    "@media(max-width:600px){.lt-l{gap:4px}.lt-l .lt-flag{width:17px;height:13px}}",
     "@media(prefers-reduced-motion:reduce){.lt-l{transition:none}}"
   ].join("");
   document.head.appendChild(css);
@@ -185,7 +187,7 @@
     var odd = langs.length % 2;
     return '<div class="lt-ear"><ul class="lt-head">' + AWN + LEAF + langs.map(function (x, i) {
       var c = odd && !i ? "top" : (i - odd) % 2 ? "b" : "a";
-      return '<li class="' + c + '"><button type="button" class="lt-l' + (x[2] ? "" : " off") + '" data-l="' + x[0] + '" aria-pressed="false">' + x[0] + "</button></li>";
+      return '<li class="' + c + '"><button type="button" class="lt-l' + (x[2] ? "" : " off") + '" data-l="' + x[0] + '" aria-pressed="false">' + x[1].split(" ").map(flag).join("") + "<span>" + x[0] + "</span></button></li>";
     }).join("") + '</ul><h3 class="lt-soil">' + name + "</h3></div>";
   }
   function plots(ids) { return '<div class="lt-plot">' + ids.split(" ").map(function (i) { var f = TREE.filter(function (t) { return t.id === i; })[0]; return ear(f.n, f.l); }).join("") + "</div>"; }
